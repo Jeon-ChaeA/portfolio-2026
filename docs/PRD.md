@@ -7,8 +7,10 @@
 
 ## 1. 목표 & 대상
 
-- **목표**: 이직용 포트폴리오. "기획→디자인→구현→자동화를 혼자 end-to-end로 내는
+- **목표**: 개인 포트폴리오 사이트. "기획→디자인→구현→자동화를 혼자 end-to-end로 내는
   프로덕트 엔지니어"임을 **10초 안에** 납득시킨다.
+- **원칙**: "이직/구직 중" 같은 표현은 사이트 어디에도 넣지 않는다. 자신감 있는
+  프로페셔널 사이트로 읽히게 한다(현 직장 노출·구직 티 방지).
 - **대상 독자**: 하이어링 매니저/리크루터 (프로덕트 엔지니어 · AI 애플리케이션/AI 엔지니어 ·
   테크니컬 PM/솔루션 아키텍트).
 - **차별점**: ① 디자인 감각(2024 브랜드 상속한 완성도) ② 작동하는 라이브 AI 데모
@@ -52,7 +54,7 @@
 
 ## 5. 콘텐츠 모델 (`src/lib/profile.ts`)
 
-- `profile`: 이름, 포지션, 태그라인, 이메일, 링크, 구직 상태.
+- `profile`: 이름, 포지션, 태그라인, 이메일, 링크.
 - `caseStudies[]`: id, index, title, summary, **role / decision / result**, stack[], thumb, href?.
 - `about`: lead, body[], practice[](4축).
 - `assistantContext`: AI 데모 근거 텍스트(사실 기반).
@@ -63,7 +65,7 @@
 
 - Next.js 16(App Router) · React 19 · TypeScript · Tailwind v4.
 - 폰트: Pretendard(CDN/self-host), EB Garamond(next/font), 투사회보체(self-host, 라이선스 확인).
-- 모션: `motion/react`(절제), reduced-motion 대응.
+- 모션(2026 네이티브, 선택 Ⓒ): **CSS 스크롤 기반 애니메이션** + **Lenis**(스무스 스크롤) + **View Transitions API**, 보조로 `motion/react`. 램프 라이트온은 2D(CSS 글로우). 3D·GSAP 미사용. reduced-motion 대응.
 - 아이콘: `@phosphor-icons/react`.
 - 배포: **Vercel**. 환경변수 `ANTHROPIC_API_KEY`(필수), `ANTHROPIC_MODEL`(선택).
 - 레포: github.com/Jeon-ChaeA/portfolio-2026.

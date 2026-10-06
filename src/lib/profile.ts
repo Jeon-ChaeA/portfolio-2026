@@ -12,8 +12,7 @@ export const profile = {
   // 히어로 서브 카피 (20단어 이내).
   tagline:
     "기획부터 디자인, 구현, 자동화까지 혼자 끝까지 냅니다. AI 제품을 아이디어에서 배포까지.",
-  available: true, // 구직 중 표시 on/off
-  email: "ahwon7@naver.com", // TODO: 이직용 메일이 따로 있으면 교체
+  email: "ahwon7@naver.com", // TODO: 연락용 메일이 따로 있으면 교체
   github: "https://github.com/Jeon-ChaeA",
   // TODO: 링크드인/블로그 등 추가·교체
   links: [
@@ -110,7 +109,7 @@ export const assistantContext = `
 - 포지션: ${profile.role}
 - 한 줄 소개: ${profile.tagline}
 - 강점: 기획→디자인→구현→자동화를 혼자 end-to-end로 수행. 최근 LLM 기반 제품에 집중.
-- 관심 직무: 프로덕트 엔지니어, AI 애플리케이션/AI 엔지니어, 테크니컬 PM/솔루션 아키텍트.
+- 핵심 분야: 프로덕트 엔지니어링, AI 애플리케이션 개발, 기술 기획·아키텍처.
 - 기술: React, Next.js, TypeScript, Tailwind, Claude API, Vercel, HTML/CSS/JS, Three.js, Figma.
 
 [주요 프로젝트]
@@ -124,7 +123,7 @@ ${caseStudies.map((c) => `- ${c.title}: ${c.summary} (역할: ${c.role} / 결과
 
 /** 데모 입력창 아래 제안 질문. */
 export const sampleQuestions = [
-  "어떤 직무를 찾고 있나요?",
+  "어떤 프로덕트를 만들었나요?",
   "AI 관련 경험을 알려주세요.",
   "가장 자신 있는 프로젝트는?",
 ];

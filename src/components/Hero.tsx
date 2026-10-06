@@ -6,18 +6,12 @@ export function Hero() {
       id="top"
       className="mx-auto flex min-h-[100dvh] max-w-6xl flex-col justify-center px-5 pt-24 pb-16"
     >
-      {profile.available && (
-        <div
-          className="rise mb-8 flex w-fit items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-xs text-muted"
-          style={{ animationDelay: "0ms" }}
-        >
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-          </span>
-          구직 중 · {profile.role}
-        </div>
-      )}
+      <p
+        className="rise mb-6 font-mono text-sm tracking-wide text-muted"
+        style={{ animationDelay: "0ms" }}
+      >
+        {profile.role}
+      </p>
 
       <h1
         className="rise max-w-[18ch] text-balance text-[2.6rem] font-semibold leading-[1.06] tracking-tight sm:text-6xl md:text-7xl"

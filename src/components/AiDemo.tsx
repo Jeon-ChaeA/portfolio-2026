@@ -60,7 +60,7 @@ export function AiDemo() {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               maxLength={500}
-              placeholder="예: 어떤 직무를 찾고 있나요?"
+              placeholder="예: 어떤 프로덕트를 만들었나요?"
               className="min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-faint"
             />
             <button
