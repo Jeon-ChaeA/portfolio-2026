@@ -55,8 +55,8 @@
 --line:        rgba(18,19,24,0.10)   /* 구분선·보더 */
 --line-strong: rgba(18,19,24,0.20)
 
---cobalt:      #002bc8   /* 주 브랜드/인터랙션 */
---cobalt-hover:#0a38e0
+--cobalt:      #1e3a8c   /* 주 브랜드/인터랙션 — 2024 #002bc8 톤다운(눈 편하게) */
+--cobalt-hover:#2a47a0
 --lamp:        #fdd04f   /* "빛" 하이라이트 — 그래픽 전용 */
 ```
 
