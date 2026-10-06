@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Dark theme locked: a developer portfolio reads as technical in dark, and a
-   single mode avoids the "walked into a different site" flip mid-scroll.
-   ponytail: locked dark; add a light palette + toggle only if a brief needs it. */
+/* 라이트 단일 모드. 2024 브랜드 상속: 코발트 + 램프옐로우. (DESIGN.md §3) */
 :root {
-  --bg: #0a0a0b;
-  --bg-elev: #131316;
-  --fg: #f5f5f4;
-  --muted: #a1a1aa;
-  --faint: #71717a;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --accent: #c6f24e;
-  --accent-fg: #11130a;
+  --bg: #f7f6f3; /* 따뜻한 off-white */
+  --bg-elev: #ffffff; /* 카드·입력 표면 */
+  --fg: #121318; /* 주 텍스트 (살짝 블루 블랙) */
+  --muted: #585862;
+  --faint: #9a9aa3;
+  --border: rgba(18, 19, 24, 0.1);
+  --border-strong: rgba(18, 19, 24, 0.2);
+  --accent: #002bc8; /* 코발트 — 유일한 인터랙션 색 */
+  --accent-hover: #0a38e0;
+  --accent-fg: #ffffff; /* 코발트 위 텍스트 */
+  --lamp: #fdd04f; /* "빛" 하이라이트 — 그래픽 전용, 텍스트 X */
 }
 
 @theme inline {
@@ -24,9 +24,12 @@
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-lamp: var(--lamp);
+  /* 본문·UI = Pretendard(CDN). 라벨·숫자 = EB Garamond(라틴) → Pretendard(한글) 폴백. */
+  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  --font-mono: var(--font-eb-garamond), "Pretendard Variable", Georgia, serif;
 }
 
 html {
@@ -37,16 +40,16 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--lamp);
+  color: var(--fg);
 }
 
-/* Entry fade-up for the hero; collapses to instant under reduced motion. */
+/* 히어로 진입 페이드업. reduced-motion이면 즉시 표시. */
 @keyframes rise {
   from {
     opacity: 0;
