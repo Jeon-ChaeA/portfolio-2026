@@ -83,10 +83,10 @@ export function AiDemo() {
         </div>
 
         <div className="demo-card mt-10 overflow-hidden rounded-2xl bg-[#121318] p-3 text-white shadow-[0_28px_80px_rgba(18,19,24,0.12)] sm:p-5 lg:p-6">
-          <div className="demo-windowbar flex items-center justify-between gap-4 px-2 pb-4 sm:px-3 sm:pb-5">
+          <div className="demo-windowbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 pb-4 sm:px-3 sm:pb-5">
             <div className="flex min-w-0 items-center gap-3">
               <Sparkle aria-hidden="true" size={16} weight="fill" className="shrink-0 text-lamp" />
-              <span className="truncate font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
+              <span className="font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
             </div>
             <span className="flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/65 sm:text-[10px]">
               PREPARED Q&A <span className="size-1.5 rounded-full bg-lamp" />

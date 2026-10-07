@@ -100,12 +100,12 @@ export function Work() {
           <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {archivedWork.map((item, index) => (
               <li key={item.title} className="border-t border-white/15">
-                <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center justify-between gap-4 py-3 transition-colors hover:text-lamp focus-visible:text-lamp">
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 flex-col items-start gap-2 py-3 transition-colors hover:text-lamp focus-visible:text-lamp lg:flex-row lg:items-start lg:justify-between">
                   <span className="flex min-w-0 items-baseline gap-3">
                     <span className="font-mono text-[10px] tabular-nums text-white/55">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="truncate text-sm font-medium">{item.title}</span>
+                    <span className="text-sm font-medium">{item.title}</span>
                   </span>
-                  <span className="flex max-w-[46%] shrink-0 items-center gap-2 truncate font-mono text-[9px] tracking-[0.07em] text-white/55 group-hover:text-lamp">
+                  <span className="flex max-w-full items-center gap-2 font-mono text-[9px] tracking-[0.07em] text-white/55 group-hover:text-lamp">
                     {item.category}<ArrowUpRight aria-hidden="true" size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </a>
