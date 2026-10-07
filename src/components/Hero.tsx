@@ -28,10 +28,8 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 py-8 md:grid-cols-12">
         <div className="md:col-span-7">
-          <h1 className="text-7xl font-black leading-[0.96] tracking-tight sm:text-8xl md:text-[7.5rem]">
-            기획부터
-            <br />
-            <span className="text-accent">배포까지</span>
+          <h1 className="whitespace-nowrap text-[1.9rem] font-black leading-none tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+            I turn ideas <span className="text-accent">on.</span>
           </h1>
 
           {/* end to end (F) */}
@@ -73,8 +71,7 @@ export function Hero() {
       </div>
 
       {/* 하단 코너 라벨 (F) */}
-      <div className="flex items-center justify-between font-mono text-[0.72rem] tracking-wide text-faint">
-        <span>전채아 · Product Engineer</span>
+      <div className="flex items-center justify-end font-mono text-[0.72rem] tracking-wide text-faint">
         <span>01</span>
       </div>
 

@@ -153,12 +153,36 @@ body {
   animation: lamp-on 1.3s ease-out 0.35s both;
 }
 
+/* 램프 "켜짐" 따뜻한 빛 — opening에서 왼쪽으로 번짐 */
+.lamp-warm {
+  background: radial-gradient(
+    circle,
+    rgba(255, 207, 133, 0.6) 0%,
+    rgba(255, 207, 133, 0.22) 38%,
+    transparent 70%
+  );
+  filter: blur(16px);
+  animation: lamp-ignite 1.6s ease-out 0.5s both;
+}
+
+@keyframes lamp-ignite {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .rise,
-  .lamp-on {
+  .lamp-on,
+  .lamp-warm {
     animation: none;
   }
 }

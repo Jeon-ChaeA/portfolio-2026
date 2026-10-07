@@ -28,7 +28,7 @@ export function LampStage() {
   const reduce = useReducedMotion();
   if (reduce) return <Shapes />;
   return (
-    <div className="relative h-[48vh] min-h-[340px] w-full cursor-grab touch-none active:cursor-grabbing">
+    <div className="relative h-[60vh] min-h-[420px] w-full cursor-grab touch-none active:cursor-grabbing">
       <LampCanvas />
     </div>
   );
