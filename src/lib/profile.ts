@@ -134,8 +134,8 @@ export const interfaceStudies: InterfaceStudy[] = [
 export const about = {
   lead: "저는 경계를 나눠 일하지 않습니다.",
   body: [
-    "그래픽 디자인으로 익힌 색과 타이포그래피를 웹의 정보 위계와 화면 밀도에 맞게 다시 설계합니다. 보기 좋은 조형이 실제 사용 흐름 속에서도 작동하게 만드는 것이 제 강점입니다.",
-    "2024 포트폴리오에서는 Three.js 램프와 GSAP 모션을 구현했고, Journee 팀 프로젝트에서는 UI/UX 디자인부터 여행 계획 인터랙션과 공공 API 연동까지 맡았습니다.",
+    "대전예술고등학교 미술과에서 시각 언어를 익히고, VMD와 그래픽 디자인 실무를 거쳐 웹 UI와 프론트엔드로 활동 범위를 넓혔습니다.",
+    "색과 타이포그래피를 정보 위계와 화면 밀도로 풀어내고, 그 디자인이 실제 사용 흐름에서도 작동하도록 구현하는 프로덕트 엔지니어입니다.",
   ],
   strengths: [
     {
@@ -156,6 +156,33 @@ export const about = {
       description: "Journee 팀 프로젝트에서 UI/UX와 일러스트를 디자인하고, 여행 계획 모달·인터랙션과 공공 API 연동을 구현했습니다.",
       proof: "JOURNEE · TEAM PROJECT",
     },
+  ],
+  career: [
+    {
+      period: "2022—2024",
+      organization: "주식회사 디자인더한",
+      role: "VMD",
+      detail: "통신업계 VMD 업무 · 그래픽 디자인 · 일정과 이슈 정리",
+    },
+    {
+      period: "2022",
+      organization: "주식회사 카우인큐베이팅",
+      role: "주임 · 디자인",
+      detail: "11.6만·5.2만 팔로워 계정 운영 · SNS 광고 콘텐츠 · 팝업 · 요식업 브랜딩 · BI 및 판촉물 디자인",
+    },
+  ],
+  education: [
+    { period: "2019—2025", organization: "대전과학기술대학교", detail: "유아교육과 졸업" },
+    { period: "2016—2019", organization: "대전예술고등학교", detail: "미술과 졸업" },
+  ],
+  training: [
+    { period: "2024—2025", organization: "대전그린컴퓨터아트학원", detail: "스마트웹&콘텐츠개발 프론트엔드 과정" },
+    { period: "2024", organization: "강남 그린컴퓨터아트학원", detail: "웹퍼블리싱 & 웹개발 기초 · 42시간" },
+  ],
+  certifications: [
+    "유치원정교사 2급 · 2022",
+    "MOS Excel 2016 · 2021",
+    "MOS PowerPoint 2016 · 2021",
   ],
 };
 

@@ -57,6 +57,78 @@ export function About() {
             ))}
           </ol>
         </div>
+
+        <div className="about-background mt-16 border-t border-border pt-7 sm:mt-24 sm:pt-9">
+          <div className="about-background-heading mb-8 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] tracking-[0.1em] text-accent">BACKGROUND / EXPERIENCE & STUDY</p>
+              <h3 className="mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">지금의 시선을 만든 경험</h3>
+            </div>
+            <p className="max-w-[34ch] break-keep text-sm leading-6 text-muted sm:text-right">시각 디자인 실무에서 프론트엔드까지 이어진 이력을 간결하게 정리했습니다.</p>
+          </div>
+
+          <div className="about-background-grid grid gap-10 lg:grid-cols-2 lg:gap-14">
+            <section className="about-career" aria-labelledby="about-career-heading">
+              <h4 id="about-career-heading" className="mb-4 flex items-center gap-3 text-sm font-semibold">
+                <span className="size-2 rounded-full bg-accent" />경력
+              </h4>
+              <ol className="about-career-list border-l border-border-strong">
+                {about.career.map((item) => (
+                  <li key={item.organization} className="about-career-item relative grid gap-1 pb-6 pl-5 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-x-4">
+                    <span aria-hidden="true" className="absolute -left-[4px] top-1.5 size-2 rounded-full bg-accent ring-4 ring-bg" />
+                    <span className="font-mono text-[10px] tabular-nums tracking-[0.04em] text-accent sm:pt-1">{item.period}</span>
+                    <div>
+                      <p className="font-semibold tracking-[-0.02em]">{item.organization}<span className="ml-2 text-sm font-normal text-muted">{item.role}</span></p>
+                      <p className="mt-1.5 break-keep text-sm leading-6 text-muted">{item.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <div className="about-education-credentials grid gap-8 sm:grid-cols-2 sm:gap-7">
+              <section aria-labelledby="about-education-heading">
+                <h4 id="about-education-heading" className="mb-4 flex items-center gap-3 text-sm font-semibold">
+                  <span className="size-2 rounded-full bg-accent" />학력
+                </h4>
+                <ul className="about-education-list space-y-4">
+                  {about.education.map((item) => (
+                    <li key={item.organization} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-border pt-3">
+                      <span className="font-mono text-[10px] tabular-nums text-muted">{item.period}</span>
+                      <div>
+                        <p className="text-sm font-medium">{item.organization}</p>
+                        <p className="mt-1 text-xs leading-5 text-muted">{item.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <div className="about-learning">
+                <section aria-labelledby="about-training-heading">
+                  <h4 id="about-training-heading" className="mb-4 flex items-center gap-3 text-sm font-semibold">
+                    <span className="size-2 rounded-full bg-accent" />교육
+                  </h4>
+                  <ul className="about-training-list space-y-3">
+                    {about.training.map((item) => (
+                      <li key={item.organization} className="border-t border-border pt-3">
+                        <p className="font-mono text-[10px] tabular-nums text-muted">{item.period}</p>
+                        <p className="mt-1 text-sm font-medium">{item.organization}</p>
+                        <p className="mt-1 text-xs leading-5 text-muted">{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+                <section className="about-certifications mt-7" aria-labelledby="about-certifications-heading">
+                  <h4 id="about-certifications-heading" className="mb-3 text-xs font-semibold text-muted">자격</h4>
+                  <ul className="flex flex-wrap gap-2">
+                    {about.certifications.map((item) => <li key={item} className="rounded-full border border-border px-2.5 py-1 font-mono text-[9px] leading-4 text-muted">{item}</li>)}
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
