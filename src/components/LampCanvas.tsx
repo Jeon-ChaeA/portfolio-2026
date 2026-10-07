@@ -32,13 +32,18 @@ function Lamp() {
       mats.forEach((m) => {
         const mat = m as THREE.MeshPhysicalMaterial;
         if (/glass/i.test(mat.name || "")) {
-          // 반투명 유리 — envelope는 보이고 안의 필라멘트도 비침
-          mat.transparent = true;
-          mat.opacity = 0.55;
-          mat.depthWrite = false;
-          if ("transmission" in mat) mat.transmission = 0.45;
-          mat.roughness = 0.15;
-          mat.needsUpdate = true;
+          // 반투명 유리 — 연한 노란색으로 은은하게 빛나는 전구 유리
+          const gm = mat as THREE.MeshStandardMaterial;
+          gm.color = new THREE.Color("#ffeec2");
+          gm.emissive = new THREE.Color("#ffe3a0");
+          gm.emissiveIntensity = 1.3;
+          gm.toneMapped = false;
+          gm.transparent = true;
+          gm.opacity = 0.55;
+          gm.depthWrite = false;
+          if ("transmission" in gm) gm.transmission = 0.4;
+          gm.roughness = 0.18;
+          gm.needsUpdate = true;
         }
         // 금속(스프링 등) 거칠게 — 전구 반사 번쩍임 방지
         if (/metal/i.test(mat.name || "")) {
