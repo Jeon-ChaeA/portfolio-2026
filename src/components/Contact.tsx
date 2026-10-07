@@ -1,5 +1,6 @@
 import { profile } from "@/lib/profile";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { PhoneCopyButton } from "./PhoneCopyButton";
 import { Reveal } from "./Reveal";
 
 export function Contact() {
@@ -14,24 +15,31 @@ export function Contact() {
             </div>
 
             <div className="contact-topline flex items-center justify-between gap-6 border-b border-accent-fg/20 pb-5">
-              <span className="contact-eyebrow font-mono text-xs tracking-[0.06em] text-accent-fg/75">CONTACT / OPEN FOR A GOOD IDEA</span>
+              <span className="contact-eyebrow font-mono text-xs tracking-[0.06em] text-accent-fg/75">CONTACT / CAREER OPPORTUNITIES</span>
               <span className="contact-coordinate hidden font-mono text-[10px] tracking-[0.08em] text-accent-fg/55 sm:block">SEJONG · KR</span>
             </div>
 
             <div className="contact-content mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
               <div className="contact-copy lg:col-span-8">
-                <h2 className="contact-title max-w-[12ch] break-keep text-[clamp(2.8rem,8.4vw,7rem)] font-black leading-[0.94] tracking-[-0.07em]">
-                  함께 만들 게 있다면<span className="text-lamp">,</span><br />
-                  <span className="contact-title-accent text-lamp">연락 주세요.</span>
+                <p className="contact-role mb-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-accent-fg/70 sm:mb-7 sm:text-xs">
+                  <span aria-hidden="true" className="size-1.5 rounded-full bg-lamp" />
+                  DESIGN × DEVELOPMENT / OPEN TO DIFFERENT ROLES
+                </p>
+                <h2 className="contact-title max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.055em]">
+                  디자인과 개발을 잇는<br />
+                  <span className="contact-title-accent text-lamp">경험으로 기여하고 싶습니다.</span>
                 </h2>
-                <p className="contact-note mt-6 max-w-[36ch] break-keep text-sm leading-6 text-accent-fg/75 sm:text-base sm:leading-7">좋은 문제를 함께 정의하고, 실제로 쓰이는 제품까지 만들어 보고 싶어요.</p>
+                <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg/75 sm:mt-7 sm:text-base sm:leading-7">사용자 문제를 세심하게 풀어내는 팀에서, 시각 디자인과 웹 개발 경험으로 기여하고 싶습니다. 채용 관련 연락은 이메일로 부탁드립니다.</p>
               </div>
 
               <div className="contact-actions lg:col-span-4 lg:pb-1">
-                <a href={`mailto:${profile.email}`} className="contact-email group flex min-h-14 items-center justify-between gap-4 border-b border-accent-fg/45 py-3 text-sm font-medium transition-colors hover:border-lamp hover:text-lamp focus-visible:text-lamp sm:text-base">
+                <p className="mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">EMAIL / 채용 문의</p>
+                <a href={`mailto:${profile.email}?subject=${encodeURIComponent("채용 관련 연락드립니다")}`} aria-label={`${profile.email}로 이메일 보내기`} className="contact-email group flex min-h-14 items-center justify-between gap-4 border-b border-accent-fg/45 py-3 text-sm font-medium transition-colors hover:border-lamp hover:text-lamp focus-visible:text-lamp sm:text-base">
                   <span className="break-all">{profile.email}</span>
                   <ArrowUpRight aria-hidden="true" size={20} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </a>
+                <p className="mt-5 mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">PHONE / 연락처</p>
+                <PhoneCopyButton />
                 <ul className="contact-links mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
                   {profile.links.map((link) => (
                     <li key={link.href}>
@@ -44,9 +52,9 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="contact-bottom mt-12 flex items-center justify-between gap-4 border-t border-accent-fg/20 pt-4 font-mono text-[9px] tracking-[0.1em] text-accent-fg/55 sm:mt-16 sm:text-[10px]">
+            <div className="contact-bottom mt-10 flex flex-col items-start gap-2 border-t border-accent-fg/20 pt-4 font-mono text-[9px] tracking-[0.1em] text-accent-fg/55 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[10px]">
               <span>IDEA → INTERFACE → IMPACT</span>
-              <span>LET&apos;S MAKE IT REAL <span aria-hidden="true" className="text-lamp">✳</span></span>
+              <span>OPEN TO NEW OPPORTUNITIES <span aria-hidden="true" className="text-lamp">✳</span></span>
             </div>
           </div>
         </Reveal>
