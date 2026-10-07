@@ -32,16 +32,25 @@ function Lamp() {
       mats.forEach((m) => {
         const mat = m as THREE.MeshPhysicalMaterial;
         if (/glass/i.test(mat.name || "")) {
-          mat.transparent = false;
-          mat.opacity = 1;
-          mat.depthWrite = true;
-          if ("transmission" in mat) mat.transmission = 0;
+          mat.transparent = true;
+          mat.opacity = 0.35;
+          mat.depthWrite = false;
+          if ("transmission" in mat) mat.transmission = 0.8;
+          mat.roughness = 0.1;
           mat.needsUpdate = true;
         }
         // 금속(스프링 등) 거칠게 — 전구 반사 번쩍임 방지
         if (/metal/i.test(mat.name || "")) {
           (mat as THREE.MeshStandardMaterial).roughness = 0.6;
           mat.needsUpdate = true;
+        }
+        // 실제 빛나는 전구 발광부(Bulb_Light_Mat) — 즉시 밝게
+        if (/light/i.test(mat.name || "")) {
+          const lm = mat as THREE.MeshStandardMaterial;
+          lm.emissive = new THREE.Color("#ffba4e");
+          lm.emissiveIntensity = 9;
+          lm.toneMapped = false;
+          lm.needsUpdate = true;
         }
       });
 
@@ -54,7 +63,7 @@ function Lamp() {
       } else if (/inner_glass/i.test(mesh.name)) {
         const mat = mesh.material as THREE.MeshStandardMaterial;
         mat.emissive = new THREE.Color("#ffcf8a");
-        mat.emissiveIntensity = 3.5; // 즉시 밝게
+        mat.emissiveIntensity = 2; // 갓 안쪽 은은하게
         mat.toneMapped = false;
         mat.needsUpdate = true;
       }
@@ -66,7 +75,7 @@ function Lamp() {
       if (maxY - y < 0.1) {
         const mat = mesh.material as THREE.MeshStandardMaterial;
         mat.emissive = new THREE.Color("#ffb84a");
-        mat.emissiveIntensity = 6.5; // 즉시 밝게
+        mat.emissiveIntensity = 2; // 소켓/베이스는 은은하게 (실제 빛은 Bulb_Light)
         mat.toneMapped = false;
         mat.needsUpdate = true;
       }
@@ -112,11 +121,11 @@ export default function LampCanvas() {
       </Suspense>
       <EffectComposer>
         <Bloom
-          luminanceThreshold={1.5}
+          luminanceThreshold={1.7}
           luminanceSmoothing={0.25}
-          intensity={0.55}
+          intensity={0.5}
           mipmapBlur
-          radius={0.5}
+          radius={0.45}
         />
       </EffectComposer>
     </Canvas>
