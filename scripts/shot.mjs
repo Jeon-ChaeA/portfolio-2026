@@ -16,6 +16,11 @@ try {
   /* animated sites may never settle; screenshot anyway */
 }
 await p.waitForTimeout(Number(process.argv[7]) || 2800);
+const sel = process.argv[8];
+if (sel) {
+  await p.evaluate((s) => document.querySelector(s)?.scrollIntoView({ block: "start" }), sel);
+  await p.waitForTimeout(1200);
+}
 await p.screenshot({ path: out });
 await b.close();
 console.log("shot ->", out);
