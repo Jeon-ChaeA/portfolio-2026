@@ -28,27 +28,42 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 py-8 md:grid-cols-12">
         <div className="md:col-span-7">
-          <h1 className="whitespace-nowrap text-[1.9rem] font-black leading-none tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1
+            className="rise whitespace-nowrap text-[1.9rem] font-black leading-none tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+            style={{ animationDelay: "60ms" }}
+          >
             I turn ideas <span className="text-accent">on.</span>
           </h1>
 
           {/* end to end (F) */}
-          <p className="mt-7 font-mono text-lg italic text-fg">
+          <p
+            className="rise mt-7 font-mono text-lg italic text-fg"
+            style={{ animationDelay: "140ms" }}
+          >
             end to end<span className="align-super text-accent">*</span>
           </p>
 
           {/* 글래스 pill (G) */}
-          <div className="mt-7 inline-flex flex-wrap items-center gap-5 rounded-full border border-border bg-fg/[0.04] px-5 py-2 font-mono text-xs text-muted backdrop-blur sm:text-sm">
+          <div
+            className="rise mt-7 inline-flex flex-wrap items-center gap-5 rounded-full border border-border bg-fg/[0.04] px-5 py-2 font-mono text-xs text-muted backdrop-blur sm:text-sm"
+            style={{ animationDelay: "210ms" }}
+          >
             <span className="text-fg">VOL.01</span>
             <span>기획 · 디자인 · 구현 · 자동화</span>
             <span className="text-fg">2026</span>
           </div>
 
-          <p className="mt-7 max-w-[46ch] whitespace-pre-line leading-relaxed text-muted">
+          <p
+            className="rise mt-7 max-w-[46ch] whitespace-pre-line leading-relaxed text-muted"
+            style={{ animationDelay: "280ms" }}
+          >
             {profile.tagline}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div
+            className="rise mt-8 flex flex-wrap items-center gap-3"
+            style={{ animationDelay: "350ms" }}
+          >
             <a
               href="#work"
               className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"

@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   useGLTF,
   PresentationControls,
@@ -10,25 +10,45 @@ import {
   Center,
 } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useRef } from "react";
 
 function Lamp() {
   const { scene } = useGLTF("/lamp.glb", true);
+  // 로드 시 "켜지는" 애니메이션용
+  const litMats = useRef<{ mat: THREE.MeshStandardMaterial; target: number }[]>(
+    [],
+  );
+  const bulbLight = useRef<THREE.PointLight | null>(null);
+  const t = useRef(0);
+
+  useFrame((_, delta) => {
+    t.current += delta;
+    // 0.5s 대기 후 1.3s 동안 서서히 켜짐
+    const p = Math.min(1, Math.max(0, (t.current - 0.5) / 1.3));
+    const eased = p * p * (3 - 2 * p);
+    for (const { mat, target } of litMats.current)
+      mat.emissiveIntensity = target * eased;
+    if (bulbLight.current) bulbLight.current.intensity = 0.9 * eased;
+  });
 
   useEffect(() => {
+    litMats.current = [];
     // 이전 시도의 필라멘트 제거(캐시 대비)
     const oldFil = scene.getObjectByName("procedural-filament");
     oldFil?.parent?.remove(oldFil);
 
+    scene.updateMatrixWorld(true);
+    const bulbs: { mesh: THREE.Mesh; y: number }[] = [];
+
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
+      // 유리는 불투명 유지(박스 방지)
       const mats = Array.isArray(mesh.material)
         ? mesh.material
         : [mesh.material];
       mats.forEach((m) => {
         const mat = m as THREE.MeshPhysicalMaterial;
-        // 유리는 불투명 유지(박스 방지)
         if (/glass/i.test(mat.name || "")) {
           mat.transparent = false;
           mat.opacity = 1;
@@ -36,26 +56,48 @@ function Lamp() {
           if ("transmission" in mat) mat.transmission = 0;
           mat.needsUpdate = true;
         }
+        // 금속(스프링 등) 거칠게 — 전구 반사 번쩍임 방지
+        if (/metal/i.test(mat.name || "")) {
+          (mat as THREE.MeshStandardMaterial).roughness = 0.6;
+          mat.needsUpdate = true;
+        }
       });
 
-      // 전구 발광 — 따뜻한 빛
       if (/bulb/i.test(mesh.name)) {
+        // 재질 복제(공유 재질 발광 번짐 방지) + 발광 초기화
+        mesh.material = (mesh.material as THREE.Material).clone();
+        (mesh.material as THREE.MeshStandardMaterial).emissiveIntensity = 0;
+        const box = new THREE.Box3().setFromObject(mesh);
+        bulbs.push({ mesh, y: (box.min.y + box.max.y) / 2 });
+      } else if (/inner_glass/i.test(mesh.name)) {
         const mat = mesh.material as THREE.MeshStandardMaterial;
-        mat.emissive = new THREE.Color("#ffb84a");
-        mat.emissiveIntensity = 4;
+        mat.emissive = new THREE.Color("#ffcf8a");
+        mat.emissiveIntensity = 0;
         mat.toneMapped = false;
         mat.needsUpdate = true;
-        if (!mesh.children.some((c) => (c as THREE.Light).isLight)) {
-          mesh.add(new THREE.PointLight("#ffbf70", 0.6, 0.5, 2));
-        }
-      } else if (/inner_glass|inner/i.test(mesh.name)) {
-        const mat = mesh.material as THREE.MeshStandardMaterial;
-        mat.emissive = new THREE.Color("#ffd9a0");
-        mat.emissiveIntensity = 0.8;
-        mat.toneMapped = false;
-        mat.needsUpdate = true;
+        litMats.current.push({ mat, target: 1.8 });
       }
     });
+
+    // 갓(상단)에 있는 전구만 발광 (처음엔 꺼둠 → useFrame에서 서서히 켜짐)
+    const maxY = Math.max(...bulbs.map((b) => b.y));
+    bulbs.forEach(({ mesh, y }) => {
+      if (maxY - y < 0.1) {
+        const mat = mesh.material as THREE.MeshStandardMaterial;
+        mat.emissive = new THREE.Color("#ffb84a");
+        mat.emissiveIntensity = 0;
+        mat.toneMapped = false;
+        mat.needsUpdate = true;
+        litMats.current.push({ mat, target: 4 });
+      }
+    });
+    // 포인트 라이트는 쓰지 않음(접힌 팔/스프링까지 비춰서) — 발광만으로 표현
+    const existing = bulbs
+      .map((b) => b.mesh.children.find((c) => (c as THREE.Light).isLight))
+      .find(Boolean) as THREE.PointLight | undefined;
+    if (existing) existing.intensity = 0;
+    bulbLight.current = null;
+    t.current = 0; // 리로드 시 애니메이션 재시작
   }, [scene]);
 
   // 갓이 왼쪽 + opening(켜진 전구)이 보이는 3/4 (이미지 #12). 부모 그룹에서 좌우 미러.
@@ -74,14 +116,8 @@ export default function LampCanvas() {
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[4, 6, 5]} intensity={1.2} />
-      <pointLight
-        position={[-1.5, 1, 2]}
-        intensity={6}
-        distance={10}
-        color="#ffd27a"
-      />
+      <ambientLight intensity={0.75} />
+      <directionalLight position={[4, 6, 5]} intensity={1.3} />
       <Suspense fallback={null}>
         <PresentationControls
           snap={true}
@@ -94,15 +130,15 @@ export default function LampCanvas() {
             </Center>
           </Bounds>
         </PresentationControls>
-        <Environment preset="city" />
+        <Environment preset="city" environmentIntensity={0.5} />
       </Suspense>
       <EffectComposer>
         <Bloom
-          luminanceThreshold={1.45}
-          luminanceSmoothing={0.25}
-          intensity={0.5}
+          luminanceThreshold={2}
+          luminanceSmoothing={0.2}
+          intensity={0.45}
           mipmapBlur
-          radius={0.5}
+          radius={0.45}
         />
       </EffectComposer>
     </Canvas>
