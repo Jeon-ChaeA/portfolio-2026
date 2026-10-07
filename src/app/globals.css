@@ -15,6 +15,37 @@
   --lamp: #fdd04f; /* "빛" 하이라이트 — 그래픽 전용, 텍스트 X */
 }
 
+/* 다크 모드 토큰 (토글: data-theme="dark" / 시스템 기본) */
+:root[data-theme="dark"] {
+  --bg: #141318;
+  --bg-elev: #1e1d24;
+  --fg: #f4f2ec;
+  --muted: rgba(244, 242, 236, 0.62);
+  --faint: rgba(244, 242, 236, 0.4);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --accent: #5c7cff; /* 다크에선 코발트를 밝게 (가독성) */
+  --accent-hover: #7089ff;
+  --accent-fg: #0d1020;
+  --lamp: #fdd04f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141318;
+    --bg-elev: #1e1d24;
+    --fg: #f4f2ec;
+    --muted: rgba(244, 242, 236, 0.62);
+    --faint: rgba(244, 242, 236, 0.4);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --accent: #5c7cff;
+    --accent-hover: #7089ff;
+    --accent-fg: #0d1020;
+    --lamp: #fdd04f;
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-elev: var(--bg-elev);
@@ -27,9 +58,9 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-fg: var(--accent-fg);
   --color-lamp: var(--lamp);
-  /* 본문·UI = Pretendard(CDN). 라벨·숫자 = EB Garamond(라틴) → Pretendard(한글) 폴백. */
-  --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
-  --font-mono: var(--font-eb-garamond), "Pretendard Variable", Georgia, serif;
+  /* 본문·UI = Wanted Sans. 라벨·숫자·메타 = JetBrains Mono(라틴) → Wanted Sans(한글) 폴백. */
+  --font-sans: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "Wanted Sans Variable", ui-monospace, monospace;
 }
 
 html {
@@ -74,20 +105,39 @@ body {
   aspect-ratio: 1052 / 598;
 }
 
+/* 색블록 위 버전 — 밝은 색으로 */
+.hero-title-on {
+  -webkit-mask: url("/hero-title.svg") no-repeat center / contain;
+  mask: url("/hero-title.svg") no-repeat center / contain;
+  background-color: #fdfcf8;
+  aspect-ratio: 1052 / 598;
+}
+
 /* 램프: 흰 배경 PNG를 multiply로 — 흰색은 사라지고 검은 램프 + 전구 글로우만 */
 .lamp-img {
   mix-blend-mode: multiply;
 }
 
-/* 램프 "빛 켜짐" 글로우 (램프옐로우) */
+/* 램프 전구 "빛 켜짐" — 전구 주변에만 타이트하게(블롭 금지) */
 .lamp-glow {
   background: radial-gradient(
     circle,
-    rgba(253, 208, 79, 0.5) 0%,
-    rgba(253, 208, 79, 0.16) 36%,
-    transparent 70%
+    rgba(253, 208, 79, 0.7) 0%,
+    rgba(253, 208, 79, 0.3) 26%,
+    transparent 58%
   );
-  filter: blur(6px);
+  filter: blur(3px);
+}
+
+/* 접지 그림자 — 램프가 책상 위에 놓인 느낌 */
+.lamp-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(18, 19, 24, 0.2) 0%,
+    rgba(18, 19, 24, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(5px);
 }
 
 @keyframes lamp-on {

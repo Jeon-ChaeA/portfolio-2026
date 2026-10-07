@@ -1,4 +1,3 @@
-import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { AiDemo } from "@/components/AiDemo";
 import { Work } from "@/components/Work";
@@ -8,7 +7,6 @@ import { Contact, Footer } from "@/components/Contact";
 export default function Home() {
   return (
     <>
-      <Nav />
       <main className="flex-1">
         <Hero />
         <AiDemo />

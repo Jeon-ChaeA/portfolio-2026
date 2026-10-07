@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { EB_Garamond } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-// 라틴 디스플레이/숫자/라벨용. 2024 브랜드 상속.
-const ebGaramond = EB_Garamond({
-  variable: "--font-eb-garamond",
+// 라벨·숫자·메타용 모노 (2026 테크니컬 감성).
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -19,12 +18,19 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${ebGaramond.variable} h-full antialiased`}>
+    <html lang="ko" className={`${jetbrains.variable} h-full antialiased`}>
       <head>
-        {/* Pretendard: 한글 본문·UI. 2024와 동일한 dynamic-subset CDN. */}
+        {/* 테마 깜빡임(FOUC) 방지 — 페인트 전에 data-theme 설정 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();",
+          }}
+        />
+        {/* Wanted Sans: 한글+라틴 본문·UI (2026 모던 그로테스크, OFL). */}
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+          href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
         />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-fg">
