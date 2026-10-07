@@ -32,7 +32,7 @@ export function Contact() {
                 <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg/75 sm:mt-7 sm:text-base sm:leading-7">
                   웹 서비스와 사내 AI 자동화 도구를 개발한 경험을 바탕으로, 사용자와 조직에 필요한 기능을 끝까지 구현하며 팀의 목표에 기여하고 싶습니다.
                   <br /><br />
-                  채용 관련 연락은 이메일로 부탁드립니다.
+                  채용 관련 연락은 이메일 또는 연락처로 부탁드립니다.
                 </p>
               </div>
 
