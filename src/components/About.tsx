@@ -38,7 +38,7 @@ export function About() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-2 font-mono text-[8px] tracking-[0.06em] text-faint sm:text-[9px]">CHAE A JEON / 2026</figcaption>
+                <figcaption className="mt-2 font-mono text-[8px] tracking-[0.06em] text-faint sm:text-[9px]">CHAE A JEON / 2000</figcaption>
               </figure>
               <div className="about-story-copy min-w-0">
                 <p className="about-manifesto border-l-2 border-accent pl-4 text-sm font-medium leading-[1.8] tracking-[-0.02em] sm:pl-5 sm:text-base sm:leading-[1.85]">
@@ -55,10 +55,10 @@ export function About() {
         <div className="about-proof mt-16 border-t border-border sm:mt-24">
           <div className="about-proof-heading grid gap-4 py-6 sm:grid-cols-[1fr_auto] sm:items-end sm:py-8">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.1em] text-accent">DESIGN MADE TANGIBLE / SELECTED PROOF</p>
-              <h3 className="mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">강점은 실제 작업에서 드러납니다</h3>
+              <p className="font-mono text-[10px] tracking-[0.1em] text-accent">HOW I DESIGN & BUILD</p>
+              <h3 className="mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">시각 언어를 쓰이는 화면으로</h3>
             </div>
-            <p className="max-w-[33ch] break-keep text-sm leading-6 text-muted sm:text-right">시각 언어를 만들고, 움직임을 설계하고, 사용 가능한 화면으로 완성한 기록입니다.</p>
+            <p className="max-w-[33ch] break-keep text-sm leading-6 text-muted sm:text-right">화면의 인상을 설계하는 데서 멈추지 않고, 사용자의 흐름과 실제 기능까지 연결합니다.</p>
           </div>
 
           <ol className="about-proof-list border-y border-border">

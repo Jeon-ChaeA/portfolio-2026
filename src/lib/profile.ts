@@ -141,26 +141,26 @@ export const about = {
   strengths: [
     {
       label: "VISUAL TRANSLATION",
-      title: "그래픽 감각을 웹의 위계로",
-      description: "색과 타이포그래피를 웹 화면의 정보 구조와 간격으로 다시 설계합니다. 그래픽 작업의 조형성을 사용자가 읽고 움직이는 화면으로 옮깁니다.",
+      title: "시각 감각을 정보 구조로",
+      description: "미술과 VMD 경험을 바탕으로 색·타이포그래피·간격을 조율해, 정보가 먼저 읽히고 다음 행동이 자연스럽게 이어지는 화면을 설계합니다.",
       proof: "DESIGN ARCHIVE · 2022—2026",
     },
     {
       label: "INTERACTION DESIGN",
-      title: "화면의 캐릭터를 움직임으로",
-      description: "2024 포트폴리오의 3D 램프, 커스텀 커서, GSAP 모션을 직접 연결해 탐색 흐름에 개성을 더했습니다.",
+      title: "브랜드 인상을 움직임으로",
+      description: "2024 포트폴리오에서 3D 조명과 커스텀 커서, GSAP 모션을 직접 구현해 시각 콘셉트가 사이트 탐색 경험으로 이어지게 했습니다.",
       proof: "PORTFOLIO · 2024",
     },
     {
       label: "UI/UX TO IMPLEMENTATION",
-      title: "사용 흐름을 인터랙션까지",
-      description: "Journee 팀 프로젝트에서 UI/UX와 일러스트를 디자인하고, 여행 계획 모달·인터랙션과 공공 API 연동을 구현했습니다.",
+      title: "기획한 흐름을 실제 기능으로",
+      description: "Journee 팀 프로젝트에서 UI/UX와 일러스트를 디자인하고 여행 계획 모달, 인터랙션, 공공 API 연동까지 구현했습니다.",
       proof: "JOURNEE · TEAM PROJECT",
     },
     {
       label: "USER-CENTERED DESIGN",
-      title: "피드백으로 화면을 다듬습니다",
-      description: "한국우편사업진흥원과 서울어린이대공원 프로젝트에서 사용자 관점으로 정보를 살피고, 피드백과 사용성 테스트를 반영해 화면을 개선했습니다.",
+      title: "사용자 반응으로 완성도를 높입니다",
+      description: "한국우편사업진흥원과 서울어린이대공원 프로젝트에서 정보를 사용자 관점으로 살피고, 피드백과 사용성 테스트를 반영해 화면을 개선했습니다.",
       proof: "PUBLIC WEB · USER FEEDBACK",
     },
   ],
@@ -168,7 +168,7 @@ export const about = {
     {
       period: "2025—현재",
       organization: "시버리솔루션스(주)",
-      role: "프로",
+      role: "프로페셔널",
       detail: "회사 홈페이지 · 사내 AI 자동화 도구 개발",
       highlights: [
         { label: "웹디자인", items: ["FAH3 헬기 운항관리시스템", "RadwlA", "드론활동관리시스템"] },
@@ -193,7 +193,7 @@ export const about = {
       period: "2019.07—2022.02",
       organization: "대전과학기술대학교 총학생회",
       role: "부장 · 부총학생회장",
-      detail: "총학생회 활동을 통해 구성원과 협업하고 행사와 조직 운영을 맡았습니다.",
+      detail: "총학생회 활동을 통해 구성원과 협업하고, 행사와 조직 운영을 담당했습니다.",
     },
   ],
   education: [
@@ -204,6 +204,7 @@ export const about = {
   training: [
     { period: "2024—2025", organization: "대전그린컴퓨터아트학원", detail: "스마트웹&콘텐츠개발 프론트엔드 과정" },
     { period: "2024", organization: "강남 그린컴퓨터아트학원", detail: "웹퍼블리싱 & 웹개발 기초 · 42시간" },
+    { period: "2022.02—2022.07", organization: "대전그린컴퓨터아트학원", detail: "편집출판디자인 양성과정 · Illustrator · Photoshop · InDesign · 720시간" },
   ],
   certifications: [
     "유치원정교사 2급 · 2022",
