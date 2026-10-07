@@ -69,24 +69,25 @@ export function Design() {
   }, [active, hasFocus, isHovered, isPaused]);
 
   return (
-    <section id="design" className="scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <div className="flex items-end justify-between gap-6 border-b border-border pb-6">
-          <div>
-            <h2 className="text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
+    <section id="design" className="design-section scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
+      <div className="design-container mx-auto w-full max-w-[1200px]">
+        <div className="design-header flex items-end justify-between gap-6 border-b border-border pb-6">
+          <div className="design-header-text">
+            <h2 className="design-title text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
               디자인 아카이브
             </h2>
-            <p className="mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
+            <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
               브랜드부터 포스터, 책, 메뉴판까지. 매체에 맞는 시각 언어를 직접
               설계한 그래픽 디자인 작업들입니다.
             </p>
           </div>
-          <span className="hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
+          <span className="design-years hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
             2022-2026
           </span>
         </div>
 
         <div
+          className="design-viewer"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocusCapture={() => setHasFocus(true)}
@@ -95,7 +96,7 @@ export function Design() {
           }}
         >
           <div
-            className="relative mx-[-24px] h-[470px] cursor-grab touch-pan-y select-none overflow-hidden before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] active:cursor-grabbing sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
+            className="design-stage relative mx-[-24px] h-[470px] cursor-grab touch-pan-y select-none overflow-hidden before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] active:cursor-grabbing sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
             onPointerDown={(event) => {
               dragX.current = event.clientX;
               didDrag.current = false;
@@ -131,7 +132,7 @@ export function Design() {
                   aria-label={`${index + 1}번 디자인: ${artwork.title}${offset === 0 ? ", 선택됨" : ", 선택하기"}`}
                   aria-current={offset === 0 ? "true" : undefined}
                   tabIndex={visible ? 0 : -1}
-                  className={`absolute left-1/2 top-1/2 flex h-[360px] w-[146px] items-center justify-center overflow-hidden rounded-xl bg-bg-elev shadow-[0_12px_40px_rgba(20,30,60,0.10)] transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none sm:h-[505px] sm:w-[205px] ${offset === 0 ? "ring-1 ring-accent/15" : ""} ${visible ? "" : "pointer-events-none"}`}
+                  className={`design-slide absolute left-1/2 top-1/2 flex h-[360px] w-[146px] items-center justify-center overflow-hidden rounded-xl bg-bg-elev shadow-[0_12px_40px_rgba(20,30,60,0.10)] transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none sm:h-[505px] sm:w-[205px] ${offset === 0 ? "ring-1 ring-accent/15" : ""} ${visible ? "" : "pointer-events-none"}`}
                   style={{
                     transform: p
                       ? `translate(calc(-50% + ${p.x}px), calc(-50% + ${p.y}px)) scale(${p.s})`
@@ -142,41 +143,41 @@ export function Design() {
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={artwork.image} alt={`${artwork.title} ${artwork.type}`} draggable={false} loading={Math.abs(offset) < 2 ? "eager" : "lazy"} className="h-full w-full object-contain" />
+                  <img src={artwork.image} alt={`${artwork.title} ${artwork.type}`} draggable={false} loading={Math.abs(offset) < 2 ? "eager" : "lazy"} className="design-image h-full w-full object-contain" />
                 </button>
               );
             })}
           </div>
 
-          <div className="-mt-8 text-center sm:-mt-10">
-            <p className="font-mono text-[11px] tracking-[0.1em] text-faint">
+          <div className="design-caption -mt-8 text-center sm:-mt-10">
+            <p className="design-caption-type font-mono text-[11px] tracking-[0.1em] text-faint">
               {artworks[active].type.toUpperCase()}
             </p>
-            <h3 className="mt-1.5 break-keep text-lg font-semibold tracking-[-0.025em] sm:text-xl">
+            <h3 className="design-caption-title mt-1.5 break-keep text-lg font-semibold tracking-[-0.025em] sm:text-xl">
               {artworks[active].title}
             </h3>
           </div>
 
-          <div className="mt-7 flex items-center justify-between gap-4 border-t border-border pt-5">
-            <span className="font-mono text-[10px] tracking-[0.08em] text-faint">
+          <div className="design-controls mt-7 flex items-center justify-between gap-4 border-t border-border pt-5">
+            <span className="design-hint font-mono text-[10px] tracking-[0.08em] text-faint">
               DRAG OR SWIPE
             </span>
-            <div className="flex items-center gap-3">
-              <span className="mr-1 font-mono text-xs tabular-nums text-muted">
+            <div className="design-nav flex items-center gap-3">
+              <span className="design-counter mr-1 font-mono text-xs tabular-nums text-muted">
                 {String(active + 1).padStart(2, "0")}
-                <span className="text-faint"> / {String(artworks.length).padStart(2, "0")}</span>
+                <span className="design-counter-total text-faint"> / {String(artworks.length).padStart(2, "0")}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setIsPaused((paused) => !paused)}
                 aria-label={isPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"}
                 title={isPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"}
-                className="flex size-10 items-center justify-center rounded-full border border-border font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="design-pause flex size-10 items-center justify-center rounded-full border border-border font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {isPaused ? "▶" : "Ⅱ"}
               </button>
-              <button type="button" onClick={() => move(-1)} aria-label="이전 디자인" className="flex size-10 items-center justify-center rounded-full border border-border text-lg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
-              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="flex size-10 items-center justify-center rounded-full bg-accent text-lg text-accent-fg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
+              <button type="button" onClick={() => move(-1)} aria-label="이전 디자인" className="design-prev flex size-10 items-center justify-center rounded-full border border-border text-lg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
+              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="design-next flex size-10 items-center justify-center rounded-full bg-accent text-lg text-accent-fg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
             </div>
           </div>
         </div>

@@ -29,23 +29,23 @@ export function WorkArtwork({ id, index }: { id: string; index: string }) {
   return (
     <div
       aria-hidden="true"
-      className="relative isolate aspect-[4/3] overflow-hidden rounded-xl border border-border bg-[#f0eee8] p-5 text-[#121318] sm:p-8 lg:p-10"
+      className="work-artwork relative isolate aspect-[4/3] overflow-hidden rounded-xl border border-border bg-[#f0eee8] p-5 text-[#121318] sm:p-8 lg:p-10"
     >
-      <div className="absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(18,19,24,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(18,19,24,0.045)_1px,transparent_1px)] [background-size:32px_32px]" />
-      <div className="flex items-start justify-between font-mono text-[9px] tracking-[0.12em] text-[#585862] sm:text-[10px]">
+      <div className="work-artwork-grid absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(rgba(18,19,24,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(18,19,24,0.045)_1px,transparent_1px)] [background-size:32px_32px]" />
+      <div className="work-artwork-meta flex items-start justify-between font-mono text-[9px] tracking-[0.12em] text-[#585862] sm:text-[10px]">
         <span>{piece.eyebrow}</span>
         <span>{index} / 03</span>
       </div>
-      <div className="absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
-        <div className={`absolute h-[62%] aspect-square ${piece.shape} ${piece.color} opacity-90 transition-transform duration-700 group-hover:scale-105`} />
-        <div className="absolute h-[74%] aspect-square rounded-full border border-[#121318]/15" />
-        <div className="absolute h-[87%] aspect-square rounded-full border border-[#121318]/10" />
+      <div className="work-artwork-shapes absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
+        <div className={`work-artwork-shape absolute h-[62%] aspect-square ${piece.shape} ${piece.color} opacity-90 transition-transform duration-700 group-hover:scale-105`} />
+        <div className="work-artwork-ring absolute h-[74%] aspect-square rounded-full border border-[#121318]/15" />
+        <div className="work-artwork-ring absolute h-[87%] aspect-square rounded-full border border-[#121318]/10" />
       </div>
-      <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-8 sm:bottom-8 lg:inset-x-10 lg:bottom-10">
-        <h3 className="whitespace-pre-line text-[clamp(1.8rem,6vw,4.6rem)] font-black leading-[0.88] tracking-[-0.065em] sm:text-[clamp(2.6rem,5vw,4.6rem)]">
+      <div className="work-artwork-caption absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-8 sm:bottom-8 lg:inset-x-10 lg:bottom-10">
+        <h3 className="work-artwork-display whitespace-pre-line text-[clamp(1.8rem,6vw,4.6rem)] font-black leading-[0.88] tracking-[-0.065em] sm:text-[clamp(2.6rem,5vw,4.6rem)]">
           {piece.display}
         </h3>
-        <span className="shrink-0 pb-1 font-mono text-[8px] tracking-[0.08em] text-[#585862] sm:text-[10px]">
+        <span className="work-artwork-note shrink-0 pb-1 font-mono text-[8px] tracking-[0.08em] text-[#585862] sm:text-[10px]">
           {piece.note}
         </span>
       </div>

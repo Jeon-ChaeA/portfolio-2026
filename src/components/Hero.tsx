@@ -46,56 +46,56 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100dvh] flex-col overflow-hidden px-6 pb-6 pt-24 sm:px-10 sm:pb-8 sm:pt-28 lg:px-12 lg:pt-24"
+      className="hero-section relative flex min-h-[100dvh] flex-col overflow-hidden px-6 pb-6 pt-24 sm:px-10 sm:pb-8 sm:pt-28 lg:px-12 lg:pt-24"
     >
       <NavPill />
 
       {/* 상단 코너 라벨 (F) */}
-      <div className="mx-auto flex w-full max-w-[1280px] items-start justify-between font-mono text-[10px] leading-[1.8] tracking-[0.06em] text-muted sm:text-xs">
+      <div className="hero-corner hero-corner-top mx-auto flex w-full max-w-[1280px] items-start justify-between font-mono text-[10px] leading-[1.8] tracking-[0.06em] text-muted sm:text-xs">
         <span>
-          <strong className="font-sans text-[15px] font-semibold tracking-normal text-fg sm:text-base">전채아</strong>
+          <strong className="hero-name font-sans text-[15px] font-semibold tracking-normal text-fg sm:text-base">전채아</strong>
           <br />
           PRODUCT ENGINEER
         </span>
-        <span className="text-right">
+        <span className="hero-corner-meta text-right">
           2026
           <br />
           SEJONG, KR
         </span>
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-5 pb-5 pt-9 sm:gap-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-10 xl:gap-12">
-        <div className="min-w-0 lg:col-span-7">
+      <div className="hero-main mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-5 pb-5 pt-9 sm:gap-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-10 xl:gap-12">
+        <div className="hero-copy min-w-0 lg:col-span-7">
           <h1
-            className="rise whitespace-nowrap text-[clamp(2rem,9.2vw,3.4rem)] font-black leading-[1.08] tracking-[-0.045em] sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
+            className="hero-headline rise whitespace-nowrap text-[clamp(2rem,9.2vw,3.4rem)] font-black leading-[1.08] tracking-[-0.045em] sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
             style={{ animationDelay: "60ms" }}
           >
-            I turn ideas <span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className={`transition-colors motion-reduce:transition-none ${lampOn ? "text-lamp" : "text-accent"}`}>on.</span>
+            I turn ideas <span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className={`hero-headline-on transition-colors motion-reduce:transition-none ${lampOn ? "text-lamp" : "text-accent"}`}>on.</span>
           </h1>
 
           <p
-            className="rise mt-5 font-mono text-[15px] italic leading-relaxed tracking-[-0.02em] text-fg sm:text-lg lg:mt-6 lg:text-xl"
+            className="hero-subhead rise mt-5 font-mono text-[15px] italic leading-relaxed tracking-[-0.02em] text-fg sm:text-lg lg:mt-6 lg:text-xl"
             style={{ animationDelay: "140ms" }}
           >
-            from design to launch<span aria-hidden="true" className="align-super text-accent">*</span>
+            from design to launch<span aria-hidden="true" className="hero-asterisk align-super text-accent">*</span>
           </p>
 
           <div
-            className="rise mt-5 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-border bg-fg/[0.04] px-3.5 py-2 font-mono text-[10px] leading-5 text-muted backdrop-blur min-[375px]:text-[11px] sm:mt-6 sm:gap-x-5 sm:px-5 sm:py-2.5 sm:text-xs"
+            className="hero-meta rise mt-5 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-border bg-fg/[0.04] px-3.5 py-2 font-mono text-[10px] leading-5 text-muted backdrop-blur min-[375px]:text-[11px] sm:mt-6 sm:gap-x-5 sm:px-5 sm:py-2.5 sm:text-xs"
             style={{ animationDelay: "210ms" }}
           >
-            <span className="text-fg">VOL.02</span>
+            <span className="hero-meta-item text-fg">VOL.02</span>
             <span>기획 · 디자인 · 구현 · 자동화</span>
-            <span className="text-fg">2026</span>
+            <span className="hero-meta-item text-fg">2026</span>
           </div>
 
           <p
-            className="rise mt-6 max-w-[36rem] whitespace-pre-line break-keep text-[15px] leading-[1.85] tracking-[-0.025em] text-muted sm:mt-8 sm:text-base lg:text-[17px] xl:text-lg"
+            className="hero-tagline rise mt-6 max-w-[36rem] whitespace-pre-line break-keep text-[15px] leading-[1.85] tracking-[-0.025em] text-muted sm:mt-8 sm:text-base lg:text-[17px] xl:text-lg"
             style={{ animationDelay: "280ms" }}
           >
             {profile.tagline.split(/(디자인 경험|실제로 쓰이는 AI 제품|기획부터 구현과 배포|전채아)/g).map((text, index) =>
               index % 2 === 1 ? (
-                <strong key={index} className={`font-semibold ${text === profile.name ? "text-accent" : "text-fg"}`}>
+                <strong key={index} className={`hero-tagline-em font-semibold ${text === profile.name ? "text-accent" : "text-fg"}`}>
                   {text}
                 </strong>
               ) : text,
@@ -103,40 +103,40 @@ export function Hero() {
           </p>
 
           <div
-            className="rise mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-7 sm:gap-x-9"
+            className="hero-actions rise mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-7 sm:gap-x-9"
             style={{ animationDelay: "350ms" }}
           >
             <a
               href="#work"
-              className="group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
+              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
             >
               작업 보기
-              <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
+              <span aria-hidden="true" className="hero-cta-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
             </a>
             <a
               href="#demo"
-              className="group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
+              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
             >
               AI 데모 써보기
-              <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
+              <span aria-hidden="true" className="hero-cta-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
             </a>
           </div>
         </div>
 
         {/* 램프 3D (드래그로 회전) */}
-        <div className="mx-auto w-full max-w-[420px] min-w-0 lg:col-span-5 lg:max-w-none">
+        <div className="hero-lamp mx-auto w-full max-w-[420px] min-w-0 lg:col-span-5 lg:max-w-none">
           <LampStage isOn={lampOn} durationMs={durationMs} onModelReady={onLampReady} onToggle={toggleLamp} />
         </div>
       </div>
 
       {/* 하단 코너 라벨 (F) */}
-      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-end font-mono text-[11px] tracking-wide text-muted">
+      <div className="hero-corner hero-corner-bottom mx-auto flex w-full max-w-[1280px] items-center justify-end font-mono text-[11px] tracking-wide text-muted">
         <span>01</span>
       </div>
 
       <CircleBadge
         id="hero-badge"
-        className="absolute bottom-16 right-8 hidden text-fg/60 xl:block"
+        className="hero-badge absolute bottom-16 right-8 hidden text-fg/60 xl:block"
       />
     </section>
   );
