@@ -164,6 +164,12 @@ export const about = {
       organization: "시버리솔루션스(주)",
       role: "프로",
       detail: "회사 홈페이지 · 사내 AI 자동화 도구 개발",
+      highlights: [
+        { label: "웹디자인", items: ["FAH3 헬기 운항관리시스템", "RadwlA", "드론활동관리시스템"] },
+        { label: "단독 수행", items: ["회사 내·외부 홈페이지 디자인 및 개발"] },
+        { label: "공동 개발", items: ["KIDCA 홈페이지", "충청연구원 홈페이지"] },
+        { label: "전시", items: ["각종 전시회 기획"] },
+      ],
     },
     {
       period: "2022—2024",
@@ -191,6 +197,9 @@ export const about = {
     "유치원정교사 2급 · 2022",
     "MOS Excel 2016 · 2021",
     "MOS PowerPoint 2016 · 2021",
+  ],
+  awards: [
+    { period: "2026", name: "Kookmin AI Builder Challenge", award: "최우수상", rank: "2등" },
   ],
 };
 

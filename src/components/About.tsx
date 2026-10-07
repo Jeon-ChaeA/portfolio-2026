@@ -98,6 +98,20 @@ export function About() {
                     <div>
                       <p className="font-semibold tracking-[-0.02em]">{item.organization}<span className="ml-2 text-sm font-normal text-muted">{item.role}</span></p>
                       <p className="mt-1.5 break-keep text-sm leading-6 text-muted">{item.detail}</p>
+                      {"highlights" in item && item.highlights && (
+                        <dl className="about-career-highlights mt-4 space-y-3 border-t border-border pt-3">
+                          {item.highlights.map((highlight) => (
+                            <div key={highlight.label} className="grid gap-1 sm:grid-cols-[5.25rem_minmax(0,1fr)] sm:gap-3">
+                              <dt className="font-mono text-[9px] tracking-[0.04em] text-accent sm:pt-0.5">{highlight.label}</dt>
+                              <dd>
+                                <ul className="space-y-1">
+                                  {highlight.items.map((value) => <li key={value} className="break-keep text-sm leading-6 text-muted">{value}</li>)}
+                                </ul>
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
                     </div>
                   </li>
                 ))}
@@ -141,6 +155,21 @@ export function About() {
                   <h4 id="about-certifications-heading" className="mb-3 text-xs font-semibold text-muted">자격</h4>
                   <ul className="flex flex-wrap gap-2">
                     {about.certifications.map((item) => <li key={item} className="rounded-full border border-border px-2.5 py-1 font-mono text-[9px] leading-4 text-muted">{item}</li>)}
+                  </ul>
+                </section>
+                <section className="about-awards mt-7" aria-labelledby="about-awards-heading">
+                  <h4 id="about-awards-heading" className="mb-3 text-xs font-semibold text-muted">수상</h4>
+                  <ul className="space-y-3">
+                    {about.awards.map((item) => (
+                      <li key={item.name} className="border-l-2 border-accent bg-bg-elev px-4 py-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="font-mono text-[10px] tabular-nums text-muted">{item.period}</span>
+                          <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] tracking-[0.05em] text-accent-fg">{item.rank}</span>
+                        </div>
+                        <p className="mt-2 text-sm font-semibold leading-5">{item.name}</p>
+                        <p className="mt-1 text-xs text-muted">{item.award}</p>
+                      </li>
+                    ))}
                   </ul>
                 </section>
               </div>
