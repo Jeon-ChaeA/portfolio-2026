@@ -1,108 +1,108 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { caseStudies } from "@/lib/profile";
 import { Reveal } from "./Reveal";
 
 export function Work() {
   return (
-    <section id="work" className="mx-auto max-w-6xl px-5 py-28 md:py-36">
-      {/* 섹션 헤더 */}
-      <div className="mb-16 flex items-end justify-between border-b border-border pb-6">
-        <h2 className="text-4xl font-black tracking-tight sm:text-5xl">
-          선택한 작업
-        </h2>
-        <span className="hidden font-mono text-xs tracking-wide text-faint sm:block">
-          SELECTED WORK / 002
-        </span>
-      </div>
+    <section
+      id="work"
+      className="scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
+    >
+      <div className="mx-auto w-full max-w-[1200px]">
+        {/* 헤더 */}
+        <div className="flex items-end justify-between gap-6 border-b border-border pb-6">
+          <h2 className="text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
+            선택한 작업
+          </h2>
+          <span className="hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
+            SELECTED WORK
+          </span>
+        </div>
 
-      <div className="space-y-24 md:space-y-32">
-        {caseStudies.map((c, i) => {
-          const imgRight = i % 2 === 1;
-          return (
-            <Reveal key={c.id} delay={i * 0.04}>
-              <article className="grid gap-8 md:grid-cols-12 md:gap-12">
-                {/* 이미지 */}
-                <div
-                  className={`order-2 md:col-span-6 ${
-                    imgRight ? "md:order-2" : "md:order-1"
-                  }`}
-                >
-                  {/* TODO: picsum → public/ 실제 스크린샷으로 교체 */}
-                  <img
-                    src={c.thumb}
-                    alt={`${c.title} 미리보기`}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full rounded-2xl border border-border object-cover"
-                  />
-                </div>
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          {caseStudies.map((c, i) => {
+            const imgRight = i % 2 === 1;
+            return (
+              <Reveal key={c.id} delay={i * 0.04}>
+                <article className="grid gap-7 lg:grid-cols-12 lg:gap-12">
+                  {/* 이미지 */}
+                  <div
+                    className={`${imgRight ? "lg:order-2" : "lg:order-1"} lg:col-span-6`}
+                  >
+                    {/* TODO: picsum → public/ 실제 스크린샷 */}
+                    <img
+                      src={c.thumb}
+                      alt={`${c.title} 미리보기`}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full rounded-xl border border-border object-cover"
+                    />
+                  </div>
 
-                {/* 내용 */}
-                <div
-                  className={`order-1 flex flex-col justify-center md:col-span-6 ${
-                    imgRight ? "md:order-1" : "md:order-2"
-                  }`}
-                >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-sm text-accent">
-                      {c.index}
-                    </span>
-                    <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  {/* 내용 */}
+                  <div
+                    className={`${imgRight ? "lg:order-1" : "lg:order-2"} flex flex-col justify-center lg:col-span-6`}
+                  >
+                    <div className="flex items-baseline gap-3 font-mono text-sm">
+                      <span className="text-accent">{c.index}</span>
+                      <span className="text-faint">/ {c.stack[0]}</span>
+                    </div>
+
+                    <h3 className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-bold leading-[1.15] tracking-[-0.025em]">
                       {c.href ? (
                         <a
                           href={c.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 transition-colors hover:text-accent"
+                          className="underline decoration-border-strong decoration-1 underline-offset-[6px] transition-colors hover:text-accent hover:decoration-accent"
                         >
                           {c.title}
-                          <ArrowUpRight size={20} className="text-faint" />
+                          <span aria-hidden="true" className="ml-1 text-faint">
+                            ↗
+                          </span>
                         </a>
                       ) : (
                         c.title
                       )}
                     </h3>
+
+                    <p className="mt-4 max-w-[48ch] break-keep leading-[1.8] text-muted">
+                      {c.summary}
+                    </p>
+
+                    <dl className="mt-7 space-y-3.5 border-t border-border pt-6 text-sm">
+                      {[
+                        { k: "역할", v: c.role, accent: false },
+                        { k: "기술 선택", v: c.decision, accent: false },
+                        { k: "결과", v: c.result, accent: true },
+                      ].map((row) => (
+                        <div key={row.k} className="flex gap-4">
+                          <dt className="w-16 shrink-0 font-mono text-xs leading-6 text-faint">
+                            {row.k}
+                          </dt>
+                          <dd
+                            className={`break-keep leading-6 ${row.accent ? "font-semibold text-accent" : "text-muted"}`}
+                          >
+                            {row.v}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {c.stack.map((s) => (
+                        <li
+                          key={s}
+                          className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-faint"
+                        >
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  <p className="mt-4 max-w-[52ch] leading-relaxed text-muted">
-                    {c.summary}
-                  </p>
-
-                  <dl className="mt-7 space-y-3 border-t border-border pt-6 text-sm">
-                    <div className="flex gap-4">
-                      <dt className="w-20 shrink-0 font-mono text-xs text-faint">
-                        역할
-                      </dt>
-                      <dd className="text-muted">{c.role}</dd>
-                    </div>
-                    <div className="flex gap-4">
-                      <dt className="w-20 shrink-0 font-mono text-xs text-faint">
-                        기술 선택
-                      </dt>
-                      <dd className="text-muted">{c.decision}</dd>
-                    </div>
-                    <div className="flex gap-4">
-                      <dt className="w-20 shrink-0 font-mono text-xs text-faint">
-                        결과
-                      </dt>
-                      <dd className="font-semibold text-accent">{c.result}</dd>
-                    </div>
-                  </dl>
-
-                  <ul className="mt-6 flex flex-wrap gap-2">
-                    {c.stack.map((s) => (
-                      <li
-                        key={s}
-                        className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-faint"
-                      >
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

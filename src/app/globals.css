@@ -102,93 +102,11 @@ button:focus-visible {
   animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* 히어로 타이틀: 투사회보체 아웃라인 SVG를 mask로 — 색은 토큰(--fg)에서 상속.
-   (라이선스상 @font-face 불가 → 이미지로 사용) */
-.hero-title {
-  -webkit-mask: url("/hero-title.svg") no-repeat center / contain;
-  mask: url("/hero-title.svg") no-repeat center / contain;
-  background-color: var(--fg);
-  aspect-ratio: 1052 / 598;
-}
-
-/* 색블록 위 버전 — 밝은 색으로 */
-.hero-title-on {
-  -webkit-mask: url("/hero-title.svg") no-repeat center / contain;
-  mask: url("/hero-title.svg") no-repeat center / contain;
-  background-color: #fdfcf8;
-  aspect-ratio: 1052 / 598;
-}
-
-/* 램프: 흰 배경 PNG를 multiply로 — 흰색은 사라지고 검은 램프 + 전구 글로우만 */
-.lamp-img {
-  mix-blend-mode: multiply;
-}
-
-/* 램프 전구 "빛 켜짐" — 전구 주변에만 타이트하게(블롭 금지) */
-.lamp-glow {
-  background: radial-gradient(
-    circle,
-    rgba(253, 208, 79, 0.7) 0%,
-    rgba(253, 208, 79, 0.3) 26%,
-    transparent 58%
-  );
-  filter: blur(3px);
-}
-
-/* 접지 그림자 — 램프가 책상 위에 놓인 느낌 */
-.lamp-shadow {
-  background: radial-gradient(
-    ellipse at center,
-    rgba(18, 19, 24, 0.2) 0%,
-    rgba(18, 19, 24, 0.08) 45%,
-    transparent 72%
-  );
-  filter: blur(5px);
-}
-
-@keyframes lamp-on {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.lamp-on {
-  animation: lamp-on 1.3s ease-out 0.35s both;
-}
-
-/* 램프 "켜짐" 따뜻한 빛 — opening에서 왼쪽으로 번짐 */
-.lamp-warm {
-  background: radial-gradient(
-    circle,
-    rgba(255, 207, 133, 0.6) 0%,
-    rgba(255, 207, 133, 0.22) 38%,
-    transparent 70%
-  );
-  filter: blur(16px);
-  animation: lamp-ignite 1.6s ease-out 0.5s both;
-}
-
-@keyframes lamp-ignite {
-  from {
-    opacity: 0;
-    transform: scale(0.75);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise,
-  .lamp-on,
-  .lamp-warm {
+  .rise {
     animation: none;
   }
 }
