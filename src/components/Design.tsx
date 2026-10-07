@@ -71,9 +71,10 @@ export function Design() {
   return (
     <section id="design" className="design-section scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
       <div className="design-container mx-auto w-full max-w-[1200px]">
-        <div className="design-header flex items-end justify-between gap-6 border-b border-border pb-6">
+        <div className="design-header mb-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="design-header-text">
-            <h2 className="design-title text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
+            <span className="design-eyebrow font-mono text-xs tracking-[0.06em] text-muted">DESIGN / VISUAL ARCHIVE</span>
+            <h2 className="design-title mt-4 text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
               디자인 아카이브
             </h2>
             <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
@@ -81,9 +82,7 @@ export function Design() {
               설계한 그래픽 디자인 작업들입니다.
             </p>
           </div>
-          <span className="design-years hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
-            2022-2026
-          </span>
+          <p className="design-years font-mono text-xs tracking-[0.08em] text-muted sm:mb-2 sm:text-right">2022 <span className="text-accent">—</span> 2026<br /><span className="mt-1 inline-block text-[9px] text-faint">YEARS OF PRACTICE</span></p>
         </div>
 
         <div

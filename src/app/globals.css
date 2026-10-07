@@ -9,10 +9,13 @@
   --faint: #9a9aa3;
   --border: rgba(18, 19, 24, 0.1);
   --border-strong: rgba(18, 19, 24, 0.2);
-  --accent: #1e3a8c; /* 톤다운 코발트 — 2024 #002bc8 계열, 명도↓ 채도↓로 눈 편하게 */
-  --accent-hover: #2a47a0;
+  --accent: #4263eb; /* 라이트·다크 공통 브랜드 블루 */
+  --accent-hover: #5478f2;
   --accent-fg: #ffffff; /* 코발트 위 텍스트 */
   --lamp: #fdd04f; /* 램프와 메인 on. 점등 색상 */
+  --work-bg: #121318;
+  --demo-surface: #f7f6f3;
+  --demo-surface-fg: #121318;
 }
 
 /* 다크 모드 토큰 (토글: data-theme="dark" / 시스템 기본) */
@@ -24,10 +27,13 @@
   --faint: rgba(244, 242, 236, 0.4);
   --border: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.24);
-  --accent: #5c7cff; /* 다크에선 코발트를 밝게 (가독성) */
-  --accent-hover: #7089ff;
-  --accent-fg: #0d1020;
+  --accent: #4263eb;
+  --accent-hover: #5478f2;
+  --accent-fg: #ffffff;
   --lamp: #fdd04f;
+  --work-bg: #211f28;
+  --demo-surface: #1e1d24;
+  --demo-surface-fg: #f4f2ec;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,10 +45,13 @@
     --faint: rgba(244, 242, 236, 0.4);
     --border: rgba(255, 255, 255, 0.12);
     --border-strong: rgba(255, 255, 255, 0.24);
-    --accent: #5c7cff;
-    --accent-hover: #7089ff;
-    --accent-fg: #0d1020;
+    --accent: #4263eb;
+    --accent-hover: #5478f2;
+    --accent-fg: #ffffff;
     --lamp: #fdd04f;
+    --work-bg: #211f28;
+    --demo-surface: #1e1d24;
+    --demo-surface-fg: #f4f2ec;
   }
 }
 

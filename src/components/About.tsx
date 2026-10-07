@@ -1,56 +1,61 @@
+import { ArrowDownRight } from "@phosphor-icons/react/dist/ssr";
 import { about } from "@/lib/profile";
 import { Reveal } from "./Reveal";
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="about-section scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
-    >
+    <section id="about" className="about-section scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
       <div className="about-container mx-auto w-full max-w-[1200px]">
-        {/* 헤더 */}
-        <div className="about-header flex items-end justify-between gap-6 border-b border-border pb-6">
-          <h2 className="about-title text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
-            소개
-          </h2>
-          <span className="about-eyebrow hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
-            ABOUT
-          </span>
+        <div className="about-topline mb-12 flex items-center justify-between gap-6 border-b border-border pb-5 sm:mb-16">
+          <p className="about-eyebrow font-mono text-xs tracking-[0.06em] text-muted">ABOUT / HOW I WORK</p>
+          <span className="about-caption text-right font-mono text-[9px] tracking-[0.08em] text-faint sm:text-xs">DESIGN SENSIBILITY → PRODUCT ENGINEERING</span>
         </div>
 
-        <div className="about-grid mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="about-text lg:col-span-7">
-            <Reveal>
-              <p className="about-lead max-w-[20ch] break-keep text-[clamp(1.6rem,3.2vw,2.25rem)] font-bold leading-[1.25] tracking-[-0.025em]">
-                {about.lead}
-              </p>
-              <div className="about-body mt-7 max-w-[58ch] space-y-5 break-keep text-[15px] leading-[1.9] text-muted sm:text-base lg:text-[17px]">
-                {about.body.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-              </div>
-            </Reveal>
+        <div className="about-intro grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <Reveal className="about-statement lg:col-span-7">
+            <h2 className="about-lead max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-black leading-[1.02] tracking-[-0.065em]">
+              디자인의 판단을<br />작동하는 경험으로<span className="text-accent">.</span>
+            </h2>
+            <div className="about-signal mt-7 flex items-center gap-3 sm:mt-9">
+              <span className="grid size-9 place-items-center rounded-full bg-accent text-accent-fg">
+                <ArrowDownRight aria-hidden="true" size={17} weight="bold" />
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.08em] text-muted sm:text-xs">FROM VISUAL THINKING TO A WORKING PRODUCT</span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1} className="about-story self-end lg:col-span-5 lg:mb-1">
+            <p className="about-manifesto border-l-2 border-accent pl-5 text-base font-medium leading-[1.8] tracking-[-0.02em] sm:pl-6 sm:text-lg sm:leading-[1.85]">
+              브랜드와 정보의 위계를 읽는 디자인 경험을 바탕으로, 화면의 리듬부터 반응형 UI와 인터랙션까지 한 흐름으로 설계합니다.
+            </p>
+            <div className="about-body mt-5 space-y-3 border-l border-border pl-5 text-sm leading-[1.85] text-muted sm:pl-6 sm:text-[15px]">
+              {about.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </div>
+          </Reveal>
+        </div>
+
+        <div className="about-proof mt-16 border-t border-border sm:mt-24">
+          <div className="about-proof-heading grid gap-4 py-6 sm:grid-cols-[1fr_auto] sm:items-end sm:py-8">
+            <div>
+              <p className="font-mono text-[10px] tracking-[0.1em] text-accent">DESIGN MADE TANGIBLE / SELECTED PROOF</p>
+              <h3 className="mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">강점은 실제 작업에서 드러납니다</h3>
+            </div>
+            <p className="max-w-[33ch] break-keep text-sm leading-6 text-muted sm:text-right">시각 언어를 만들고, 움직임을 설계하고, 사용 가능한 화면으로 완성한 기록입니다.</p>
           </div>
 
-          <div className="about-practice-col lg:col-span-5 lg:pt-1.5">
-            <Reveal delay={0.1}>
-              <ul className="about-practice border-t border-border">
-                {about.practice.map((item) => (
-                  <li
-                    key={item.k}
-                    className="about-practice-item flex gap-6 border-b border-border py-5"
-                  >
-                    <span className="about-practice-key w-16 shrink-0 font-semibold">
-                      {item.k}
-                    </span>
-                    <span className="about-practice-val break-keep text-sm leading-6 text-muted">
-                      {item.v}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+          <ol className="about-proof-list border-y border-border">
+            {about.strengths.map((item, index) => (
+              <li key={item.label} className="about-proof-item grid gap-x-5 gap-y-3 border-b border-border py-6 last:border-b-0 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-start sm:py-7 lg:grid-cols-[4rem_minmax(12rem,0.8fr)_minmax(0,1.5fr)_12rem] lg:items-center lg:gap-x-8">
+                <span className="about-proof-index row-span-2 font-mono text-sm tabular-nums text-accent sm:row-span-1">0{index + 1}</span>
+                <div className="about-proof-name">
+                  <p className="font-mono text-[9px] tracking-[0.08em] text-faint sm:text-[10px]">{item.label}</p>
+                  <h4 className="mt-1.5 text-lg font-semibold tracking-[-0.025em] sm:text-xl">{item.title}</h4>
+                </div>
+                <p className="about-proof-description break-keep text-sm leading-[1.8] text-muted sm:col-start-2 sm:text-[15px] lg:col-start-auto">{item.description}</p>
+                <span className="about-proof-source font-mono text-[9px] tracking-[0.06em] text-accent sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

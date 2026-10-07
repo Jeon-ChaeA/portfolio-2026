@@ -5,15 +5,15 @@ import { House } from "@phosphor-icons/react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { label: "ABOUT", href: "#about" },
   { label: "WORK", href: "#work" },
   { label: "DESIGN", href: "#design" },
   { label: "DEMO", href: "#demo" },
+  { label: "ABOUT", href: "#about" },
   { label: "CONTACT", href: "#contact" },
 ];
 
 /** 가운데 떠있는 nav pill (토큰 기반 — 라이트/다크 자동). 테마 토글 내장. */
-export function NavPill(_props: { tone?: "light" | "dark" } = {}) {
+export function NavPill() {
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -63,7 +63,7 @@ export function NavPill(_props: { tone?: "light" | "dark" } = {}) {
       <div id="mobile-navigation" hidden={!open} className="nav-menu absolute left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-2xl border border-border bg-bg-elev p-2 shadow-lg sm:hidden">
         {links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5">
-            <span>{["소개", "작업", "디자인", "AI 데모", "연락처"][index]}</span>
+            <span>{["작업", "디자인", "AI 데모", "소개", "연락처"][index]}</span>
             <span className="nav-menu-label font-mono text-xs text-muted">{link.label}</span>
           </a>
         ))}
