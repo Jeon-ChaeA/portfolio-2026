@@ -1,7 +1,7 @@
 "use client";
 
 import * as THREE from "three";
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
   useGLTF,
   PresentationControls,
@@ -10,11 +10,28 @@ import {
   Center,
 } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 
-function Lamp() {
-  const { scene } = useGLTF("/lamp.glb", true);
-  useEffect(() => {
+function Lamp({ isOn, durationMs, onReady }: { isOn: boolean; durationMs: number; onReady: () => void }) {
+  const litMaterials = useRef<{ material: THREE.MeshStandardMaterial; intensity: number }[]>([]);
+  const brightness = useRef(0);
+  const transition = useRef({ from: 0, to: 0, start: 0, duration: 0 });
+  const { scene: source } = useGLTF("/lamp.glb", true);
+  // Keep cached GLTF materials untouched across remounts and other views.
+  const scene = useMemo(() => {
+    const copy = source.clone(true);
+    copy.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.material = Array.isArray(mesh.material)
+        ? mesh.material.map((material) => material.clone())
+        : mesh.material.clone();
+    });
+    return copy;
+  }, [source]);
+  useLayoutEffect(() => {
+    litMaterials.current = [];
+    brightness.current = 0;
     // 이전 시도의 필라멘트 제거(캐시 대비)
     const oldFil = scene.getObjectByName("procedural-filament");
     oldFil?.parent?.remove(oldFil);
@@ -64,8 +81,9 @@ function Lamp() {
 
       if (/bulb/i.test(mesh.name)) {
         // 재질 복제(공유 재질 발광 번짐 방지) + 발광 초기화
-        mesh.material = (mesh.material as THREE.Material).clone();
-        (mesh.material as THREE.MeshStandardMaterial).emissiveIntensity = 0;
+        mats.forEach((material) => {
+          (material as THREE.MeshStandardMaterial).emissiveIntensity = 0;
+        });
         const box = new THREE.Box3().setFromObject(mesh);
         bulbs.push({ mesh, y: (box.min.y + box.max.y) / 2 });
       } else if (/inner_glass/i.test(mesh.name)) {
@@ -81,11 +99,14 @@ function Lamp() {
     const maxY = Math.max(...bulbs.map((b) => b.y));
     bulbs.forEach(({ mesh, y }) => {
       if (maxY - y < 0.1) {
-        const mat = mesh.material as THREE.MeshStandardMaterial;
-        mat.emissive = new THREE.Color("#ffb84a");
-        mat.emissiveIntensity = 2; // 소켓/베이스는 은은하게 (실제 빛은 Bulb_Light)
-        mat.toneMapped = false;
-        mat.needsUpdate = true;
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach((material) => {
+          const mat = material as THREE.MeshStandardMaterial;
+          mat.emissive = new THREE.Color("#ffb84a");
+          mat.emissiveIntensity = 2;
+          mat.toneMapped = false;
+          mat.needsUpdate = true;
+        });
       }
     });
     // 포인트 라이트는 쓰지 않음(접힌 팔/스프링까지 비춰서) — 발광만으로 표현
@@ -129,7 +150,50 @@ function Lamp() {
       filament.position.copy(c);
       lm.add(filament);
     }
-  }, [scene]);
+    scene.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      materials.forEach((material) => {
+        const mat = material as THREE.MeshStandardMaterial;
+        if (mat.emissive) {
+          litMaterials.current.push({ material: mat, intensity: mat.emissiveIntensity });
+          // The first rendered frame must be unlit, including cached models.
+          mat.emissiveIntensity = 0;
+        }
+      });
+    });
+    onReady();
+    return () => {
+      const filament = scene.getObjectByName("procedural-filament") as THREE.Mesh | undefined;
+      if (filament) {
+        filament.parent?.remove(filament);
+        filament.geometry.dispose();
+        (filament.material as THREE.Material).dispose();
+      }
+      scene.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach((material) => material.dispose());
+      });
+    };
+  }, [scene, onReady]);
+
+  useLayoutEffect(() => {
+    transition.current = { from: brightness.current, to: isOn ? 1 : 0, start: performance.now(), duration: durationMs };
+  }, [scene, isOn, durationMs]);
+
+  useFrame(() => {
+    const { from, to, start, duration } = transition.current;
+    const progress = duration === 0 ? 1 : Math.min(1, (performance.now() - start) / duration);
+    brightness.current = THREE.MathUtils.lerp(from, to, progress);
+    for (const { material, intensity } of litMaterials.current) {
+      // Three.js materials are imperative GPU resources owned by this component.
+      // eslint-disable-next-line react-hooks/immutability
+      material.emissiveIntensity = intensity * brightness.current;
+    }
+  });
 
   // 갓이 왼쪽 + opening(켜진 전구)이 보이는 3/4 (이미지 #12). 부모 그룹에서 좌우 미러.
   return (
@@ -138,15 +202,28 @@ function Lamp() {
     </group>
   );
 }
-useGLTF.preload("/lamp.glb", true);
+function ContextGuard({ onLost }: { onLost: () => void }) {
+  const gl = useThree((state) => state.gl);
+  useEffect(() => {
+    const canvas = gl.domElement;
+    const lost = (event: Event) => { event.preventDefault(); onLost(); };
+    canvas.addEventListener("webglcontextlost", lost);
+    return () => canvas.removeEventListener("webglcontextlost", lost);
+  }, [gl, onLost]);
+  return null;
+}
 
-export default function LampCanvas() {
+export default function LampCanvas({ isOn, durationMs, onReady, onLost }: { isOn: boolean; durationMs: number; onReady: () => void; onLost: () => void }) {
   return (
     <Canvas
+      className="cursor-grab active:cursor-grabbing"
+      style={{ touchAction: "pan-y" }}
+      onCreated={({ gl }) => { gl.domElement.style.touchAction = "pan-y"; }}
       dpr={[1, 2]}
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >
+      <ContextGuard onLost={onLost} />
       <ambientLight intensity={0.75} />
       <directionalLight position={[4, 6, 5]} intensity={1.3} />
       <Suspense fallback={null}>
@@ -157,7 +234,7 @@ export default function LampCanvas() {
         >
           <Bounds fit clip margin={1.05}>
             <Center>
-              <Lamp />
+              <Lamp isOn={isOn} durationMs={durationMs} onReady={onReady} />
             </Center>
           </Bounds>
         </PresentationControls>

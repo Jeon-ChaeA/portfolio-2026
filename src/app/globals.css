@@ -12,7 +12,7 @@
   --accent: #1e3a8c; /* 톤다운 코발트 — 2024 #002bc8 계열, 명도↓ 채도↓로 눈 편하게 */
   --accent-hover: #2a47a0;
   --accent-fg: #ffffff; /* 코발트 위 텍스트 */
-  --lamp: #fdd04f; /* "빛" 하이라이트 — 그래픽 전용, 텍스트 X */
+  --lamp: #fdd04f; /* 램프와 메인 on. 점등 색상 */
 }
 
 /* 다크 모드 토큰 (토글: data-theme="dark" / 시스템 기본) */
@@ -73,6 +73,12 @@ body {
   color: var(--fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 ::selection {

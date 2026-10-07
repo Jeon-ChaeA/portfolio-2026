@@ -1,98 +1,142 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { profile } from "@/lib/profile";
 import { NavPill } from "@/components/NavPill";
 import { CircleBadge } from "@/components/CircleBadge";
 import { LampStage } from "@/components/LampStage";
 
+function subscribeReducedMotion(onChange: () => void) {
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
 /** 확정 히어로: G(다크 에디토리얼) 베이스 + 타이틀 확대 + F의 코너라벨·idea to ship + 라이트/다크. */
 export function Hero() {
+  const [lampOn, setLampOn] = useState(false);
+  const [lampReady, setLampReady] = useState(false);
+  const [transitionMs, setTransitionMs] = useState(1300);
+  const introDone = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reduceMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+  const durationMs = reduceMotion ? 0 : transitionMs;
+  const onLampReady = useCallback(() => setLampReady(true), []);
+
+  useEffect(() => {
+    if (!lampReady || introDone.current) return;
+    timer.current = setTimeout(() => {
+      introDone.current = true;
+      setLampOn(true);
+    }, reduceMotion ? 0 : 300);
+    return () => { if (timer.current) clearTimeout(timer.current); };
+  }, [lampReady, reduceMotion]);
+
+  function toggleLamp() {
+    // A manual choice takes precedence over the pending entrance animation.
+    introDone.current = true;
+    if (timer.current) clearTimeout(timer.current);
+    setTransitionMs(300);
+    setLampOn((on) => !on);
+  }
   return (
     <section
       id="top"
-      className="relative flex min-h-[100dvh] flex-col overflow-hidden px-5 py-10"
+      className="relative flex min-h-[100dvh] flex-col overflow-hidden px-6 pb-6 pt-24 sm:px-10 sm:pb-8 sm:pt-28 lg:px-12 lg:pt-24"
     >
       <NavPill />
 
       {/* 상단 코너 라벨 (F) */}
-      <div className="flex items-start justify-between pt-14 font-mono text-[0.72rem] tracking-wide text-faint">
+      <div className="mx-auto flex w-full max-w-[1280px] items-start justify-between font-mono text-[10px] leading-[1.8] tracking-[0.06em] text-muted sm:text-xs">
         <span>
-          전채아
+          <strong className="font-sans text-[15px] font-semibold tracking-normal text-fg sm:text-base">전채아</strong>
           <br />
           PRODUCT ENGINEER
         </span>
         <span className="text-right">
           2026
           <br />
-          SEOUL, KR
+          SEJONG, KR
         </span>
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 py-8 md:grid-cols-12">
-        <div className="md:col-span-7">
+      <div className="mx-auto grid w-full max-w-[1200px] flex-1 items-center gap-5 pb-5 pt-9 sm:gap-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-10 xl:gap-12">
+        <div className="min-w-0 lg:col-span-7">
           <h1
-            className="rise whitespace-nowrap text-[1.9rem] font-black leading-none tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+            className="rise whitespace-nowrap text-[clamp(2rem,9.2vw,3.4rem)] font-black leading-[1.08] tracking-[-0.045em] sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
             style={{ animationDelay: "60ms" }}
           >
-            I turn ideas <span className="text-accent">on.</span>
+            I turn ideas <span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className={`transition-colors motion-reduce:transition-none ${lampOn ? "text-lamp" : "text-accent"}`}>on.</span>
           </h1>
 
-          {/* end to end (F) */}
           <p
-            className="rise mt-7 font-mono text-lg italic text-fg"
+            className="rise mt-5 font-mono text-[15px] italic leading-relaxed tracking-[-0.02em] text-fg sm:text-lg lg:mt-6 lg:text-xl"
             style={{ animationDelay: "140ms" }}
           >
-            end to end<span className="align-super text-accent">*</span>
+            from design to launch<span aria-hidden="true" className="align-super text-accent">*</span>
           </p>
 
-          {/* 글래스 pill (G) */}
           <div
-            className="rise mt-7 inline-flex flex-wrap items-center gap-5 rounded-full border border-border bg-fg/[0.04] px-5 py-2 font-mono text-xs text-muted backdrop-blur sm:text-sm"
+            className="rise mt-5 inline-flex max-w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-border bg-fg/[0.04] px-3.5 py-2 font-mono text-[10px] leading-5 text-muted backdrop-blur min-[375px]:text-[11px] sm:mt-6 sm:gap-x-5 sm:px-5 sm:py-2.5 sm:text-xs"
             style={{ animationDelay: "210ms" }}
           >
-            <span className="text-fg">VOL.01</span>
+            <span className="text-fg">VOL.02</span>
             <span>기획 · 디자인 · 구현 · 자동화</span>
             <span className="text-fg">2026</span>
           </div>
 
           <p
-            className="rise mt-7 max-w-[46ch] whitespace-pre-line leading-relaxed text-muted"
+            className="rise mt-6 max-w-[36rem] whitespace-pre-line break-keep text-[15px] leading-[1.85] tracking-[-0.025em] text-muted sm:mt-8 sm:text-base lg:text-[17px] xl:text-lg"
             style={{ animationDelay: "280ms" }}
           >
-            {profile.tagline}
+            {profile.tagline.split(/(디자인 경험|실제로 쓰이는 AI 제품|기획부터 구현과 배포|전채아)/g).map((text, index) =>
+              index % 2 === 1 ? (
+                <strong key={index} className={`font-semibold ${text === profile.name ? "text-accent" : "text-fg"}`}>
+                  {text}
+                </strong>
+              ) : text,
+            )}
           </p>
 
           <div
-            className="rise mt-8 flex flex-wrap items-center gap-3"
+            className="rise mt-5 flex flex-wrap items-center gap-x-7 gap-y-2 sm:mt-7 sm:gap-x-9"
             style={{ animationDelay: "350ms" }}
           >
             <a
               href="#work"
-              className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+              className="group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
             >
               작업 보기
+              <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
             </a>
             <a
               href="#demo"
-              className="rounded-full border border-border-strong px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+              className="group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
             >
               AI 데모 써보기
+              <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
             </a>
           </div>
         </div>
 
         {/* 램프 3D (드래그로 회전) */}
-        <div className="md:col-span-5">
-          <LampStage />
+        <div className="mx-auto w-full max-w-[420px] min-w-0 lg:col-span-5 lg:max-w-none">
+          <LampStage isOn={lampOn} durationMs={durationMs} onModelReady={onLampReady} onToggle={toggleLamp} />
         </div>
       </div>
 
       {/* 하단 코너 라벨 (F) */}
-      <div className="flex items-center justify-end font-mono text-[0.72rem] tracking-wide text-faint">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-end font-mono text-[11px] tracking-wide text-muted">
         <span>01</span>
       </div>
 
       <CircleBadge
         id="hero-badge"
-        className="absolute bottom-20 right-8 text-fg/60"
+        className="absolute bottom-16 right-8 hidden text-fg/60 xl:block"
       />
     </section>
   );
