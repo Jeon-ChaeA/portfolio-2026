@@ -32,11 +32,12 @@ function Lamp() {
       mats.forEach((m) => {
         const mat = m as THREE.MeshPhysicalMaterial;
         if (/glass/i.test(mat.name || "")) {
+          // 반투명 유리 — envelope는 보이고 안의 필라멘트도 비침
           mat.transparent = true;
-          mat.opacity = 0.35;
+          mat.opacity = 0.55;
           mat.depthWrite = false;
-          if ("transmission" in mat) mat.transmission = 0.8;
-          mat.roughness = 0.1;
+          if ("transmission" in mat) mat.transmission = 0.45;
+          mat.roughness = 0.15;
           mat.needsUpdate = true;
         }
         // 금속(스프링 등) 거칠게 — 전구 반사 번쩍임 방지
