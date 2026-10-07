@@ -23,13 +23,13 @@ export function Contact() {
               <div className="contact-copy lg:col-span-8">
                 <p className="contact-role mb-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-accent-fg/70 sm:mb-7 sm:text-xs">
                   <span aria-hidden="true" className="size-1.5 rounded-full bg-lamp" />
-                  DESIGN × DEVELOPMENT / OPEN TO DIFFERENT ROLES
+                  SOFTWARE DEVELOPMENT / WEB & AI AUTOMATION
                 </p>
                 <h2 className="contact-title max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.055em]">
-                  디자인과 개발을 잇는<br />
-                  <span className="contact-title-accent text-lamp">경험으로 기여하고 싶습니다.</span>
+                  문제를 이해하고<br />
+                  <span className="contact-title-accent text-lamp">실행 가능한 서비스로 만듭니다.</span>
                 </h2>
-                <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg/75 sm:mt-7 sm:text-base sm:leading-7">사용자 문제를 세심하게 풀어내는 팀에서, 시각 디자인과 웹 개발 경험으로 기여하고 싶습니다. 채용 관련 연락은 이메일로 부탁드립니다.</p>
+                <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg/75 sm:mt-7 sm:text-base sm:leading-7">웹 서비스와 사내 AI 자동화 도구를 개발한 경험을 바탕으로, 사용자와 조직에 필요한 기능을 끝까지 구현하며 팀의 목표에 기여하고 싶습니다. 채용 관련 연락은 이메일로 부탁드립니다.</p>
               </div>
 
               <div className="contact-actions lg:col-span-4 lg:pb-1">
