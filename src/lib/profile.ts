@@ -17,6 +17,7 @@ export const profile = {
   // TODO: 링크드인/블로그 등 추가·교체
   links: [
     { label: "GitHub", href: "https://github.com/Jeon-ChaeA" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/%EC%B1%84%EC%95%84-%EC%A0%84-b92b20379" },
     { label: "Blog", href: "https://chaea-note.tistory.com/" },
   ],
 };
