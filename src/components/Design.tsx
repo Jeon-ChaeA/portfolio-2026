@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const artworks = [
   ["Brand Design", "손의손"],
@@ -40,12 +40,24 @@ artworks.push(
 
 const lowerBrightness = new Set(["/design/design-02.webp", "/design/design-08.webp", "/design/design-09.webp", "/design/design-20.webp", "/design/design-22.webp"]);
 
+// 2024 배치 재현: 전부 같은 크기(scale 1)로 촘촘히 겹쳐 늘어서고,
+// 바깥으로 갈수록 아래로 처지는(왔다갔다) 물결. 2024 CSS 좌표를 정규화해 사용.
+function slot(offset: number) {
+  const a = Math.abs(offset);
+  if (a > 3) return null;
+  const x = offset === 0 ? 0 : Math.sign(offset) * [0, 235, 465, 695][a];
+  const y = offset === 0 ? 0 : offset < 0 ? [0, 4, 40, 80][a] : [0, 30, 30, 70][a];
+  const o = [1, 0.95, 0.85, 0.6][a];
+  return { x, y, s: 1, o, z: 10 - a };
+}
+
 export function Design() {
   const [active, setActive] = useState(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const dragX = useRef<number | null>(null);
+  const didDrag = useRef(false);
   const move = (direction: number) => setActive((current) => (current + direction + artworks.length) % artworks.length);
 
   useEffect(() => {
@@ -61,21 +73,20 @@ export function Design() {
       <div className="mx-auto w-full max-w-[1200px]">
         <div className="flex items-end justify-between gap-6 border-b border-border pb-6">
           <div>
-            <p className="mb-3 font-mono text-[10px] tracking-[0.12em] text-muted sm:text-xs">VISUAL DESIGN / SELECTED ARCHIVE</p>
-            <h2 className="text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">디자인 아카이브</h2>
+            <h2 className="text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
+              디자인 아카이브
+            </h2>
+            <p className="mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
+              브랜드부터 포스터, 책, 메뉴판까지. 매체에 맞는 시각 언어를 직접
+              설계한 그래픽 디자인 작업들입니다.
+            </p>
           </div>
-          <span className="hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">2022 — 2026</span>
-        </div>
-
-        <div className="mt-7 flex flex-col justify-between gap-3 sm:mt-8 sm:flex-row sm:items-end">
-          <p className="max-w-[58ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
-            브랜드와 매체에 맞는 시각 언어를 고민해 온 그래픽 디자인 작업을 모았습니다.
-          </p>
-          <span className="shrink-0 font-mono text-[10px] tracking-wide text-faint">GRAPHIC · BRAND · EDITORIAL</span>
+          <span className="hidden shrink-0 font-mono text-xs tracking-[0.06em] text-muted sm:block">
+            2022-2026
+          </span>
         </div>
 
         <div
-          className="mt-14 sm:mt-16"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onFocusCapture={() => setHasFocus(true)}
@@ -83,41 +94,51 @@ export function Design() {
             if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHasFocus(false);
           }}
         >
-          <div className="flex items-center justify-between border-b border-border pb-4">
-            <div className="flex min-w-0 items-baseline gap-3 sm:gap-4">
-              <span className="font-mono text-sm font-medium tabular-nums text-accent sm:text-base">{String(active + 1).padStart(2, "0")}</span>
-              <h3 className="truncate text-base font-semibold tracking-[-0.025em] sm:text-lg">{artworks[active].title}</h3>
-            </div>
-            <span className="ml-4 shrink-0 font-mono text-[9px] tracking-[0.08em] text-faint sm:text-[10px]">{artworks[active].type.toUpperCase()}</span>
-          </div>
-
           <div
-            className="relative mx-[-24px] mt-6 h-[470px] touch-pan-y select-none overflow-hidden before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
-            onTouchStart={(event) => setTouchStart(event.touches[0].clientX)}
-            onTouchEnd={(event) => {
-              if (touchStart === null) return;
-              const distance = event.changedTouches[0].clientX - touchStart;
-              if (Math.abs(distance) > 45) move(distance < 0 ? 1 : -1);
-              setTouchStart(null);
+            className="relative mx-[-24px] h-[470px] cursor-grab touch-pan-y select-none overflow-hidden before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] active:cursor-grabbing sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
+            onPointerDown={(event) => {
+              dragX.current = event.clientX;
+              didDrag.current = false;
+            }}
+            onPointerMove={(event) => {
+              if (dragX.current === null) return;
+              const distance = event.clientX - dragX.current;
+              if (Math.abs(distance) > 45) {
+                move(distance < 0 ? 1 : -1);
+                didDrag.current = true;
+                dragX.current = null;
+              }
+            }}
+            onPointerUp={() => {
+              dragX.current = null;
+            }}
+            onPointerLeave={() => {
+              dragX.current = null;
             }}
           >
             {artworks.map((artwork, index) => {
               const offset = ((index - active + artworks.length + artworks.length / 2) % artworks.length) - artworks.length / 2;
-              const visible = Math.abs(offset) <= 2;
+              const p = slot(offset);
+              const visible = p !== null;
               return (
                 <button
                   key={artwork.image}
                   type="button"
-                  onClick={() => (offset === 0 ? undefined : setActive(index))}
+                  onClick={() => {
+                    if (didDrag.current) return;
+                    if (offset !== 0) setActive(index);
+                  }}
                   aria-label={`${index + 1}번 디자인: ${artwork.title}${offset === 0 ? ", 선택됨" : ", 선택하기"}`}
                   aria-current={offset === 0 ? "true" : undefined}
                   tabIndex={visible ? 0 : -1}
-                  className={`absolute left-1/2 top-1/2 flex h-[360px] w-[146px] items-center justify-center overflow-hidden rounded-xl bg-surface shadow-[0_12px_40px_rgba(20,30,60,0.10)] transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none sm:h-[505px] sm:w-[205px] ${offset === 0 ? "ring-1 ring-accent/15" : ""} ${visible ? "" : "pointer-events-none opacity-0"}`}
+                  className={`absolute left-1/2 top-1/2 flex h-[360px] w-[146px] items-center justify-center overflow-hidden rounded-xl bg-bg-elev shadow-[0_12px_40px_rgba(20,30,60,0.10)] transition-[transform,opacity,filter] duration-500 ease-out motion-reduce:transition-none sm:h-[505px] sm:w-[205px] ${offset === 0 ? "ring-1 ring-accent/15" : ""} ${visible ? "" : "pointer-events-none"}`}
                   style={{
-                    transform: `translate(calc(-50% + ${offset * 13}vw), -50%) scale(${offset === 0 ? 1 : 0.88})`,
-                    opacity: offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.72 : 0.46,
-                    filter: `${lowerBrightness.has(artwork.image) ? "brightness(.76) contrast(1.1) " : ""}${offset === 0 ? "" : "saturate(.82)"}`.trim() || "none",
-                    zIndex: 10 - Math.abs(offset),
+                    transform: p
+                      ? `translate(calc(-50% + ${p.x}px), calc(-50% + ${p.y}px)) scale(${p.s})`
+                      : "translate(-50%, -50%) scale(0.7)",
+                    opacity: p ? p.o : 0,
+                    filter: `${lowerBrightness.has(artwork.image) ? "brightness(.9) contrast(1.05) " : ""}${offset === 0 ? "" : "saturate(.82)"}`.trim() || "none",
+                    zIndex: p ? p.z : 0,
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -127,9 +148,24 @@ export function Design() {
             })}
           </div>
 
-          <div className="flex items-center justify-between border-t border-border pt-5">
-            <span className="font-mono text-[10px] tracking-[0.08em] text-faint">DRAG OR SWIPE TO EXPLORE</span>
-            <div className="flex items-center gap-4">
+          <div className="-mt-8 text-center sm:-mt-10">
+            <p className="font-mono text-[11px] tracking-[0.1em] text-faint">
+              {artworks[active].type.toUpperCase()}
+            </p>
+            <h3 className="mt-1.5 break-keep text-lg font-semibold tracking-[-0.025em] sm:text-xl">
+              {artworks[active].title}
+            </h3>
+          </div>
+
+          <div className="mt-7 flex items-center justify-between gap-4 border-t border-border pt-5">
+            <span className="font-mono text-[10px] tracking-[0.08em] text-faint">
+              DRAG OR SWIPE
+            </span>
+            <div className="flex items-center gap-3">
+              <span className="mr-1 font-mono text-xs tabular-nums text-muted">
+                {String(active + 1).padStart(2, "0")}
+                <span className="text-faint"> / {String(artworks.length).padStart(2, "0")}</span>
+              </span>
               <button
                 type="button"
                 onClick={() => setIsPaused((paused) => !paused)}
@@ -139,9 +175,8 @@ export function Design() {
               >
                 {isPaused ? "▶" : "Ⅱ"}
               </button>
-              <span className="font-mono text-xs tabular-nums text-muted">{String(active + 1).padStart(2, "0")} <span className="text-faint">/ {String(artworks.length).padStart(2, "0")}</span></span>
               <button type="button" onClick={() => move(-1)} aria-label="이전 디자인" className="flex size-10 items-center justify-center rounded-full border border-border text-lg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
-              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="flex size-10 items-center justify-center rounded-full bg-accent text-lg text-white transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
+              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="flex size-10 items-center justify-center rounded-full bg-accent text-lg text-accent-fg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
             </div>
           </div>
         </div>
