@@ -11,7 +11,7 @@ export const profile = {
   role: "제너럴리스트 프로덕트 엔지니어",
   // 히어로 서브 카피 (20단어 이내).
   tagline:
-    "기획부터 디자인, 구현, 자동화까지 혼자 끝까지 냅니다.\n아이디어를 실제로 배포되는 AI 제품으로 만듭니다.",
+    "아이디어를 실제로 배포되는 AI 제품으로 만드는 프로덕트 엔지니어.",
   email: "ahwon7@naver.com", // TODO: 연락용 메일이 따로 있으면 교체
   github: "https://github.com/Jeon-ChaeA",
   // TODO: 링크드인/블로그 등 추가·교체

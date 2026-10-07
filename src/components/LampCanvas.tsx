@@ -10,10 +10,12 @@ import {
   Center,
 } from "@react-three/drei";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { useReducedMotion } from "motion/react";
 import { Suspense, useEffect, useRef } from "react";
 
 function Lamp() {
   const { scene } = useGLTF("/lamp.glb", true);
+  const reduce = useReducedMotion();
   // 로드 시 "켜지는" 애니메이션용
   const litMats = useRef<{ mat: THREE.MeshStandardMaterial; target: number }[]>(
     [],
@@ -23,8 +25,8 @@ function Lamp() {
 
   useFrame((_, delta) => {
     t.current += delta;
-    // 0.5s 대기 후 1.3s 동안 서서히 켜짐
-    const p = Math.min(1, Math.max(0, (t.current - 0.5) / 1.3));
+    // 0.5s 대기 후 1.3s 동안 서서히 켜짐 (reduced-motion이면 즉시)
+    const p = reduce ? 1 : Math.min(1, Math.max(0, (t.current - 0.5) / 1.3));
     const eased = p * p * (3 - 2 * p);
     for (const { mat, target } of litMats.current)
       mat.emissiveIntensity = target * eased;
@@ -75,7 +77,7 @@ function Lamp() {
         mat.emissiveIntensity = 0;
         mat.toneMapped = false;
         mat.needsUpdate = true;
-        litMats.current.push({ mat, target: 1.8 });
+        litMats.current.push({ mat, target: 3.5 });
       }
     });
 
@@ -88,7 +90,7 @@ function Lamp() {
         mat.emissiveIntensity = 0;
         mat.toneMapped = false;
         mat.needsUpdate = true;
-        litMats.current.push({ mat, target: 4 });
+        litMats.current.push({ mat, target: 6.5 });
       }
     });
     // 포인트 라이트는 쓰지 않음(접힌 팔/스프링까지 비춰서) — 발광만으로 표현
@@ -134,11 +136,11 @@ export default function LampCanvas() {
       </Suspense>
       <EffectComposer>
         <Bloom
-          luminanceThreshold={2}
-          luminanceSmoothing={0.2}
-          intensity={0.45}
+          luminanceThreshold={1.5}
+          luminanceSmoothing={0.25}
+          intensity={0.55}
           mipmapBlur
-          radius={0.45}
+          radius={0.5}
         />
       </EffectComposer>
     </Canvas>
