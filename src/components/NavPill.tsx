@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const links = [
   { label: "ABOUT", href: "#about" },
   { label: "WORK", href: "#work" },
+  { label: "DESIGN", href: "#design" },
   { label: "DEMO", href: "#demo" },
   { label: "CONTACT", href: "#contact" },
 ];
@@ -62,7 +63,7 @@ export function NavPill(_props: { tone?: "light" | "dark" } = {}) {
       <div id="mobile-navigation" hidden={!open} className="absolute left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-2xl border border-border bg-bg-elev p-2 shadow-lg sm:hidden">
         {links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5">
-            <span>{["소개", "작업", "AI 데모", "연락처"][index]}</span>
+            <span>{["소개", "작업", "디자인", "AI 데모", "연락처"][index]}</span>
             <span className="font-mono text-xs text-muted">{link.label}</span>
           </a>
         ))}

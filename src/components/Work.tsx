@@ -1,5 +1,6 @@
 import { caseStudies } from "@/lib/profile";
 import { Reveal } from "./Reveal";
+import { WorkArtwork } from "./WorkArtwork";
 
 export function Work() {
   return (
@@ -26,15 +27,9 @@ export function Work() {
                 <article className="grid gap-7 lg:grid-cols-12 lg:gap-12">
                   {/* 이미지 */}
                   <div
-                    className={`${imgRight ? "lg:order-2" : "lg:order-1"} lg:col-span-6`}
+                    className={`group ${imgRight ? "lg:order-2" : "lg:order-1"} lg:col-span-6`}
                   >
-                    {/* TODO: picsum → public/ 실제 스크린샷 */}
-                    <img
-                      src={c.thumb}
-                      alt={`${c.title} 미리보기`}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full rounded-xl border border-border object-cover"
-                    />
+                    <WorkArtwork id={c.id} index={c.index} />
                   </div>
 
                   {/* 내용 */}

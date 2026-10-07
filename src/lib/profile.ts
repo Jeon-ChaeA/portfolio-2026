@@ -22,9 +22,7 @@ export const profile = {
 };
 
 /**
- * 케이스 스터디 3개. 각각 "내가 소유한 범위 → 기술 선택 이유 → 측정 결과" 틀.
- * thumb: public/ 에 실제 스크린샷을 넣고 경로를 바꾸세요 (지금은 placeholder).
- * TODO: 전부 실제 프로젝트로 교체.
+ * 케이스 스터디. 실제 자료가 없는 성과 지표는 만들지 않고, 확인 가능한 산출물만 기록합니다.
  */
 export type CaseStudy = {
   id: string;
@@ -33,9 +31,8 @@ export type CaseStudy = {
   summary: string;
   role: string; // 내가 직접 소유한 범위
   decision: string; // 기술/제품 의사결정과 그 이유
-  result: string; // 측정 가능한 결과 (실제 숫자로!)
+  result: string; // 프로젝트 산출물 또는 확인된 결과
   stack: string[];
-  thumb: string;
   href?: string; // 라이브/레포 링크 (있으면)
 };
 
@@ -49,9 +46,8 @@ export const caseStudies: CaseStudy[] = [
     role: "제품 기획, 프롬프트 설계, 프론트/서버 구현, 배포·모니터링 전부",
     decision:
       "실시간 응답 UX가 중요해 서버리스 + 스트리밍 구조를 택했고, 비용 통제를 위해 작업 난이도별로 모델을 분기했습니다.", // TODO
-    result: "문서 작성 시간 평균 00% 단축, 주간 활성 사용자 00명", // TODO: 실제 숫자
+    result: "반복 리서치·문서 작업을 돕는 사내 도구를 직접 기획·배포",
     stack: ["Next.js", "TypeScript", "Claude API", "Vercel"],
-    thumb: "https://picsum.photos/seed/chaea-ai-tool/1200/800", // TODO: 실제 스크린샷
   },
   {
     id: "project-02",
@@ -62,9 +58,8 @@ export const caseStudies: CaseStudy[] = [
     role: "정보구조 설계, 디자인 시스템, 컴포넌트 구현, 성능 최적화",
     decision:
       "디자인 일관성과 유지보수를 위해 토큰 기반 컴포넌트 시스템을 먼저 세팅한 뒤 화면을 조립했습니다.", // TODO
-    result: "랜딩 전환율 00%p 개선, LCP 0.0s 달성", // TODO: 실제 숫자
+    result: "디자인 시스템을 기반으로 랜딩 페이지와 대시보드를 구현",
     stack: ["React", "Tailwind", "Chart 라이브러리"],
-    thumb: "https://picsum.photos/seed/chaea-dashboard/1200/800", // TODO
   },
   {
     id: "project-03",
@@ -77,7 +72,6 @@ export const caseStudies: CaseStudy[] = [
       "프레임워크 없이 바닐라로 구현해 브라우저 동작과 레이아웃 원리를 바닥부터 익혔습니다.",
     result: "기획 3일·디자인 4일·개발 12일, 단독 완주",
     stack: ["HTML", "CSS", "JavaScript", "Three.js"],
-    thumb: "https://picsum.photos/seed/chaea-2024/1200/800", // TODO: 실제 스크린샷
     href: "https://jeon-chaea.github.io/chaea_portfolio/",
   },
 ];
@@ -121,9 +115,24 @@ ${caseStudies.map((c) => `- ${c.title}: ${c.summary} (역할: ${c.role} / 결과
 - 후보자와 무관한 주제(일반 지식, 코드 대신 작성 등)는 정중히 거절하고 후보자 관련 질문을 유도하세요.
 `.trim();
 
-/** 데모 입력창 아래 제안 질문. */
-export const sampleQuestions = [
-  "어떤 프로덕트를 만들었나요?",
-  "AI 관련 경험을 알려주세요.",
-  "가장 자신 있는 프로젝트는?",
+/**
+ * 데모용 미리 준비된 Q&A. (실제 Claude API 호출 대신 이 답변을 재생합니다 — 공개 데모 비용 0.)
+ * assistantContext의 사실에 근거해 작성. 지표를 지어내지 않습니다. TODO로 보강.
+ */
+export const demoAnswers: { q: string; a: string }[] = [
+  {
+    q: "어떤 프로덕트를 만들었나요?",
+    a: "기획부터 배포까지 혼자 end-to-end로 만든 제품들이 있어요. 반복되는 리서치·문서 작업을 LLM 파이프라인으로 자동화한 사내 도구를 직접 기획·구현·배포했고, 0에서 1까지 만든 제품의 랜딩 페이지와 운영 대시보드도 디자인 시스템부터 세워 구현했습니다. 2024년에는 프레임워크 없이 바닐라로 인터랙티브 포트폴리오를 손코딩으로 완주하며 지금의 출발점을 만들었어요.",
+  },
+  {
+    q: "AI 관련 경험을 알려주세요.",
+    a: "최근에는 LLM을 실제 제품에 녹여 넣는 일에 집중하고 있어요. 반복 업무를 자동화하는 사내 도구를 프롬프트 설계부터 서버리스 구현·배포까지 직접 담당했고, 비용을 통제하려고 작업 난이도별로 모델을 분기하는 구조를 설계했습니다. 지금 보고 계신 이 포트폴리오의 AI 데모 기능도 제가 직접 설계한 것이고요. 말로 설명하기보다 작동하는 걸 만들어 보여주는 쪽을 선호합니다.",
+  },
+  {
+    q: "가장 자신 있는 프로젝트는?",
+    a: "하나를 꼽자면 LLM 기반 사내 자동화 도구예요. 제품 기획, 프롬프트 설계, 프론트·서버 구현, 배포·모니터링까지 전부 혼자 소유했기 때문에 '디자인부터 런칭까지 연결한다'는 제 강점이 가장 잘 드러난 작업입니다. 실시간 응답 UX를 위해 서버리스+스트리밍 구조를 택한 것처럼, 기술 선택의 이유를 설명할 수 있다는 점도 자신 있어요.",
+  },
 ];
+
+/** 데모 입력창 아래 제안 질문. (위 Q&A에서 자동 생성) */
+export const sampleQuestions = demoAnswers.map((d) => d.q);
