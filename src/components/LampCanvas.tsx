@@ -25,12 +25,24 @@ function Lamp() {
 
   useFrame((_, delta) => {
     t.current += delta;
-    // 0.5s 대기 후 1.3s 동안 서서히 켜짐 (reduced-motion이면 즉시)
-    const p = reduce ? 1 : Math.min(1, Math.max(0, (t.current - 0.5) / 1.3));
-    const eased = p * p * (3 - 2 * p);
+    let k: number;
+    if (reduce) {
+      k = 1;
+    } else {
+      const tt = t.current;
+      if (tt < 0.6) {
+        k = 0; // 로드 직후 잠깐 꺼짐
+      } else {
+        const u = Math.min(1, (tt - 0.6) / 1.5); // 1.5s 동안 점등
+        const ease = u * u * (3 - 2 * u);
+        // 켜질 때 자연스러운 미세 깜빡임 (초반에만, 점점 사라짐)
+        const flick = 1 + 0.22 * Math.sin(tt * 34) * Math.max(0, 1 - u * 1.4);
+        k = Math.max(0, Math.min(1, ease * flick));
+      }
+    }
     for (const { mat, target } of litMats.current)
-      mat.emissiveIntensity = target * eased;
-    if (bulbLight.current) bulbLight.current.intensity = 0.9 * eased;
+      mat.emissiveIntensity = target * k;
+    if (bulbLight.current) bulbLight.current.intensity = 0.9 * k;
   });
 
   useEffect(() => {
