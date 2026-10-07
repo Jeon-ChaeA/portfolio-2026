@@ -21,6 +21,7 @@ function Lamp() {
 
     scene.updateMatrixWorld(true);
     const bulbs: { mesh: THREE.Mesh; y: number }[] = [];
+    let lightMesh: THREE.Mesh | null = null;
 
     scene.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -39,10 +40,10 @@ function Lamp() {
           gm.emissiveIntensity = 1.3;
           gm.toneMapped = false;
           gm.transparent = true;
-          gm.opacity = 0.55;
+          gm.opacity = 0.5;
           gm.depthWrite = false;
-          if ("transmission" in gm) gm.transmission = 0.4;
-          gm.roughness = 0.18;
+          if ("transmission" in gm) gm.transmission = 0.48;
+          gm.roughness = 0.16;
           gm.needsUpdate = true;
         }
         // 금속(스프링 등) 거칠게 — 전구 반사 번쩍임 방지
@@ -50,13 +51,14 @@ function Lamp() {
           (mat as THREE.MeshStandardMaterial).roughness = 0.6;
           mat.needsUpdate = true;
         }
-        // 실제 빛나는 전구 발광부(Bulb_Light_Mat) — 즉시 밝게
+        // 실제 빛나는 전구 발광부(Bulb_Light_Mat)
         if (/light/i.test(mat.name || "")) {
           const lm = mat as THREE.MeshStandardMaterial;
           lm.emissive = new THREE.Color("#ffba4e");
-          lm.emissiveIntensity = 9;
+          lm.emissiveIntensity = 1.5;
           lm.toneMapped = false;
           lm.needsUpdate = true;
+          lightMesh = mesh;
         }
       });
 
@@ -91,6 +93,42 @@ function Lamp() {
       .map((b) => b.mesh.children.find((c) => (c as THREE.Light).isLight))
       .find(Boolean) as THREE.PointLight | undefined;
     if (existing) existing.intensity = 0;
+
+    // 유리 안에 비치는 가는 나선 필라멘트
+    const lm = lightMesh as THREE.Mesh | null;
+    if (lm && !lm.getObjectByName("procedural-filament")) {
+      lm.geometry.computeBoundingBox();
+      const bb = lm.geometry.boundingBox!;
+      const c = new THREE.Vector3();
+      bb.getCenter(c);
+      const s = new THREE.Vector3();
+      bb.getSize(s);
+      const rad = Math.min(s.x, s.z) * 0.22;
+      const hgt = s.y * 0.6;
+      const seg = 140;
+      const turns = 5;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i <= seg; i++) {
+        const u = i / seg;
+        const a = u * Math.PI * 2 * turns;
+        pts.push(
+          new THREE.Vector3(Math.cos(a) * rad, (u - 0.5) * hgt, Math.sin(a) * rad),
+        );
+      }
+      const curve = new THREE.CatmullRomCurve3(pts);
+      const tubeR = Math.max(Math.min(s.x, s.z) * 0.05, 0.0006);
+      const geo = new THREE.TubeGeometry(curve, 180, tubeR, 6, false);
+      const fmat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color("#5a2a00"),
+        emissive: new THREE.Color("#ff9a2e"),
+        emissiveIntensity: 6,
+        toneMapped: false,
+      });
+      const filament = new THREE.Mesh(geo, fmat);
+      filament.name = "procedural-filament";
+      filament.position.copy(c);
+      lm.add(filament);
+    }
   }, [scene]);
 
   // 갓이 왼쪽 + opening(켜진 전구)이 보이는 3/4 (이미지 #12). 부모 그룹에서 좌우 미러.
