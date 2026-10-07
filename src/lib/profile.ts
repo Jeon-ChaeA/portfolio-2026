@@ -179,6 +179,7 @@ export const about = {
     },
   ],
   education: [
+    { period: "2026.09—현재", organization: "국민대학교 소프트웨어융합대학원", detail: "소프트웨어 전공 · 재학" },
     { period: "2019—2025", organization: "대전과학기술대학교", detail: "유아교육과 졸업" },
     { period: "2016—2019", organization: "대전예술고등학교", detail: "미술과 졸업" },
   ],
