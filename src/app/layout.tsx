@@ -11,9 +11,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "전채아 · Product Engineer",
+  title: "전채아 · Portfolio",
   description:
-    "기획부터 디자인, 구현, 자동화까지 혼자 끝까지 내는 제너럴리스트 프로덕트 엔지니어. AI 제품을 end-to-end로 만듭니다.",
+    "디자인 경험을 바탕으로 아이디어를 실제로 쓰이는 AI 제품으로 만듭니다. 기획부터 구현과 배포까지 이어갑니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

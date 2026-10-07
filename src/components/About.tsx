@@ -31,7 +31,7 @@ export function About() {
                 <div className="aspect-[3/4] overflow-hidden border border-border bg-bg-elev">
                   <Image
                     src="/about/chae-portrait.jpg"
-                    alt="전채아 프로덕트 엔지니어 프로필 사진"
+                    alt="전채아 프로필 사진"
                     width={354}
                     height={472}
                     sizes="(max-width: 640px) 92px, 120px"
