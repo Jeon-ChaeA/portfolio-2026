@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDownRight } from "@phosphor-icons/react/dist/ssr";
 import { about } from "@/lib/profile";
 import { Reveal } from "./Reveal";
@@ -25,11 +26,28 @@ export function About() {
           </Reveal>
 
           <Reveal delay={0.1} className="about-story self-end lg:col-span-5 lg:mb-1">
-            <p className="about-manifesto border-l-2 border-accent pl-5 text-base font-medium leading-[1.8] tracking-[-0.02em] sm:pl-6 sm:text-lg sm:leading-[1.85]">
-              브랜드와 정보의 위계를 읽는 디자인 경험을 바탕으로, 화면의 리듬부터 반응형 UI와 인터랙션까지 한 흐름으로 설계합니다.
-            </p>
-            <div className="about-body mt-5 space-y-3 border-l border-border pl-5 text-sm leading-[1.85] text-muted sm:pl-6 sm:text-[15px]">
-              {about.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            <div className="about-story-layout grid grid-cols-[5.75rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6">
+              <figure className="about-portrait m-0">
+                <div className="aspect-[3/4] overflow-hidden border border-border bg-bg-elev">
+                  <Image
+                    src="/about/chae-portrait.jpg"
+                    alt="전채아 프로덕트 엔지니어 프로필 사진"
+                    width={354}
+                    height={472}
+                    sizes="(max-width: 640px) 92px, 120px"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 font-mono text-[8px] tracking-[0.06em] text-faint sm:text-[9px]">CHAE A JEON / 2026</figcaption>
+              </figure>
+              <div className="about-story-copy min-w-0">
+                <p className="about-manifesto border-l-2 border-accent pl-4 text-sm font-medium leading-[1.8] tracking-[-0.02em] sm:pl-5 sm:text-base sm:leading-[1.85]">
+                  브랜드와 정보의 위계를 읽는 디자인 경험을 바탕으로, 화면의 리듬부터 반응형 UI와 인터랙션까지 한 흐름으로 설계합니다.
+                </p>
+                <div className="about-body mt-4 space-y-3 border-l border-border pl-4 text-xs leading-[1.8] text-muted sm:mt-5 sm:pl-5 sm:text-sm sm:leading-[1.85]">
+                  {about.body.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
