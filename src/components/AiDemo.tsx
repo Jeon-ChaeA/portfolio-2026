@@ -12,10 +12,31 @@ function findAnswer(q: string): string {
   const t = q.trim().toLowerCase();
   const exact = demoAnswers.find((d) => d.q.toLowerCase() === t);
   if (exact) return exact.a;
-  if (/(ai|llm|인공지능|자동화)/.test(t)) return demoAnswers[1].a;
-  if (/(자신|best|추천|대표|자랑)/.test(t)) return demoAnswers[2].a;
+  if (/(ai|llm|인공지능|자동화|회사|업무)/.test(t)) return demoAnswers[0].a;
+  if (/(팀|협업|공동|journee|역할)/.test(t)) return demoAnswers[1].a;
+  if (/(피드백|사용자|개선|테스트)/.test(t)) return demoAnswers[2].a;
+  if (/(자신|best|추천|대표|자랑)/.test(t)) return demoAnswers[0].a;
   if (/(프로덕트|제품|만든|프로젝트|작업)/.test(t)) return demoAnswers[0].a;
   return FALLBACK;
+}
+
+type EvidenceLink = { label: string; href: string; external?: boolean };
+
+function findEvidence(q: string): EvidenceLink | null {
+  const t = q.trim().toLowerCase();
+  if (/(팀|협업|공동|journee|역할)/.test(t)) {
+    return { label: "Journee 팀 프로젝트", href: "https://github.com/ShiftLeftt/travelProduct", external: true };
+  }
+  if (/(피드백|사용자|개선|테스트)/.test(t)) {
+    return { label: "사용자 피드백 경험", href: "https://jeon-chaea.github.io/KoreaPostalServiceAgency_Portfolio/", external: true };
+  }
+  if (/(ai|llm|인공지능|자동화|회사|업무)/.test(t)) {
+    return { label: "경력과 주요 업무", href: "#about" };
+  }
+  if (/(프로덕트|제품|프로젝트|작업)/.test(t)) {
+    return { label: "주요 프로젝트", href: "#work" };
+  }
+  return null;
 }
 
 type Phase = "idle" | "thinking" | "answering" | "done";
@@ -24,6 +45,7 @@ export function AiDemo() {
   const [question, setQuestion] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [shown, setShown] = useState("");
+  const [evidence, setEvidence] = useState<EvidenceLink | null>(null);
   const fullRef = useRef("");
 
   const busy = phase === "thinking" || phase === "answering";
@@ -32,6 +54,7 @@ export function AiDemo() {
     const text = q.trim();
     if (!text || busy) return;
     fullRef.current = findAnswer(text);
+    setEvidence(findEvidence(text));
     setShown("");
     setPhase("thinking");
   }
@@ -162,6 +185,17 @@ export function AiDemo() {
                     <span className="demo-cursor ml-0.5 inline-block h-[1.1em] w-[2px] -translate-y-[1px] animate-pulse bg-accent align-middle" />
                   )}
                 </p>
+                {phase === "done" && evidence && (
+                  <a
+                    href={evidence.href}
+                    target={evidence.external ? "_blank" : undefined}
+                    rel={evidence.external ? "noreferrer" : undefined}
+                    className="mt-4 inline-flex min-h-9 items-center gap-2 rounded-full border border-accent/30 px-3 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5"
+                  >
+                    근거 보기 · {evidence.label}
+                    {evidence.external && <span aria-hidden="true">↗</span>}
+                  </a>
+                )}
               </div>
             ) : (
               <p className="demo-empty text-sm text-faint">

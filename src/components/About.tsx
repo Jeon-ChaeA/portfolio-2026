@@ -125,7 +125,7 @@ export function About() {
                 </h4>
                 <ul className="about-education-list space-y-4">
                   {about.education.map((item) => (
-                    <li key={item.organization} className="grid grid-cols-[5.5rem_1fr] gap-3 border-t border-border pt-3">
+                    <li key={item.organization} className="grid grid-cols-1 gap-2 border-t border-border pt-3 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-3">
                       <span className="font-mono text-[10px] tabular-nums text-muted">{item.period}</span>
                       <div>
                         <p className="text-sm font-medium">{item.organization}</p>
