@@ -15,8 +15,39 @@ const links = [
 /** 가운데 떠있는 nav pill (토큰 기반 — 라이트/다크 자동). 테마 토글 내장. */
 export function NavPill() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("top");
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const updateActive = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const offset = 112;
+        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        if (atBottom) {
+          setActive(links.at(-1)?.href.slice(1) ?? "top");
+          return;
+        }
+
+        let current = "top";
+        for (const link of links) {
+          const section = document.getElementById(link.href.slice(1));
+          if (section && section.getBoundingClientRect().top <= offset) current = section.id;
+        }
+        setActive(current);
+      });
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    window.addEventListener("resize", updateActive);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
+    };
+  }, []);
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -42,6 +73,7 @@ export function NavPill() {
           href="#top"
           onClick={() => setOpen(false)}
           aria-label="Home"
+          aria-current={active === "top" ? "location" : undefined}
           className="nav-home flex h-11 w-11 items-center justify-center rounded-full bg-fg text-bg"
         >
           <House size={15} weight="fill" />
@@ -53,7 +85,8 @@ export function NavPill() {
           <a
             key={l.href}
             href={l.href}
-            className="nav-link hidden min-h-11 items-center rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 sm:flex"
+            aria-current={active === l.href.slice(1) ? "location" : undefined}
+            className={`nav-link hidden min-h-11 items-center rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 sm:flex ${active === l.href.slice(1) ? "bg-accent/10 font-semibold text-accent" : ""}`}
           >
             {l.label}
           </a>
@@ -62,9 +95,9 @@ export function NavPill() {
       </div>
       <div id="mobile-navigation" hidden={!open} className="nav-menu absolute left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-2xl border border-border bg-bg-elev p-2 shadow-lg sm:hidden">
         {links.map((link, index) => (
-          <a key={link.href} href={link.href} onClick={() => setOpen(false)} className="nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5">
+          <a key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={active === link.href.slice(1) ? "location" : undefined} className={`nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5 ${active === link.href.slice(1) ? "bg-accent/10 text-accent" : ""}`}>
             <span>{["작업", "디자인", "AI 데모", "소개", "연락처"][index]}</span>
-            <span className="nav-menu-label font-mono text-xs text-muted">{link.label}</span>
+            <span className={`nav-menu-label font-mono text-xs ${active === link.href.slice(1) ? "text-accent" : "text-muted"}`}>{link.label}</span>
           </a>
         ))}
       </div>

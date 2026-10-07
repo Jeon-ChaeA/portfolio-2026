@@ -51,7 +51,7 @@ export function Work() {
   const [featured, ...selected] = caseStudies;
 
   return (
-    <section id="work" className="work-section scroll-mt-24 overflow-hidden px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-12" style={{ backgroundColor: "var(--work-bg)" }}>
+    <section id="work" className="work-section overflow-hidden px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-12" style={{ backgroundColor: "var(--work-bg)" }}>
       <div className="work-container mx-auto w-full max-w-[1200px]">
         <div className="work-header mb-12 flex flex-col justify-between gap-8 border-b border-white/20 pb-8 sm:mb-16 sm:flex-row sm:items-end sm:pb-10">
           <div>

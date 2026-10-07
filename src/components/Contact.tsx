@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 
 export function Contact() {
   return (
-    <section id="contact" className="contact-section scroll-mt-24 px-0 pt-8 sm:px-6 sm:pt-12 lg:px-12">
+    <section id="contact" className="contact-section px-0 pt-8 sm:px-6 sm:pt-12 lg:px-12">
       <div className="contact-container mx-auto w-full max-w-[1440px]">
         <Reveal>
           <div className="contact-panel relative isolate overflow-hidden bg-accent px-6 py-12 text-accent-fg sm:px-10 sm:py-16 lg:px-16 lg:py-20">

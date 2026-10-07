@@ -90,7 +90,7 @@ export function AiDemo() {
   return (
     <section
       id="demo"
-      className="demo-section scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
+      className="demo-section px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
     >
       <div className="demo-container mx-auto w-full max-w-[1200px]">
         <div className="demo-header mb-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">

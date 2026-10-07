@@ -5,7 +5,7 @@ import { Reveal } from "./Reveal";
 
 export function About() {
   return (
-    <section id="about" className="about-section scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
+    <section id="about" className="about-section overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
       <div className="about-container mx-auto w-full max-w-[1200px]">
         <div className="about-topline mb-12 flex items-center justify-between gap-6 border-b border-border pb-5 sm:mb-16">
           <p className="about-eyebrow font-mono text-xs tracking-[0.06em] text-muted">ABOUT / HOW I WORK</p>

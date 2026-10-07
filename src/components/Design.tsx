@@ -69,7 +69,7 @@ export function Design() {
   }, [active, hasFocus, isHovered, isPaused]);
 
   return (
-    <section id="design" className="design-section scroll-mt-24 overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
+    <section id="design" className="design-section overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
       <div className="design-container mx-auto w-full max-w-[1200px]">
         <div className="design-header mb-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="design-header-text">
