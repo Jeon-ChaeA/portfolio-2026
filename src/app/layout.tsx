@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${jetbrains.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="ko" className={`${jetbrains.variable} h-full antialiased`}>
       <head>
         {/* 테마 깜빡임(FOUC) 방지 — 페인트 전에 data-theme 설정 */}
         <script
@@ -28,7 +28,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         {/* Wanted Sans: self-host (동일 출처, 서브셋 유지, font-display: swap). OFL. */}
-        {/* eslint-disable-next-line @next/next/no-css-tags -- Keeps Wanted Sans Korean unicode-range subsets self-hosted. */}
         <link rel="stylesheet" href="/fonts/wanted-sans/WantedSansVariable.css" />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-fg">

@@ -1,8 +1,7 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef, type ReactNode } from "react";
-import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const FROM = {
   up: { opacity: 0, y: 24, filter: "blur(6px)" },
@@ -22,14 +21,14 @@ export function Reveal({
   from?: keyof typeof FROM;
   className?: string;
 }) {
-  const reduce = usePrefersReducedMotion();
+  const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
       initial={reduce ? false : FROM[from]}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
@@ -49,17 +48,18 @@ export function RevealText({
   delay?: number;
   className?: string;
 }) {
-  const reduce = usePrefersReducedMotion();
+  const reduce = useReducedMotion();
   // 관찰은 "잘리지 않는 바깥 마스크"에서. (안쪽 글자는 110% 내려가 overflow로 잘려서 직접 관찰 불가)
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
+  if (reduce) return <span className={className}>{children}</span>;
   return (
     <span ref={ref} className={`inline-block overflow-hidden pb-[0.2em] -mb-[0.2em] align-bottom ${className ?? ""}`}>
       <motion.span
         className="inline-block"
-        initial={reduce ? false : { y: "110%" }}
-        animate={reduce || inView ? { y: 0 } : undefined}
-        transition={reduce ? { duration: 0 } : { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ y: "110%" }}
+        animate={inView ? { y: 0 } : undefined}
+        transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
       >
         {children}
       </motion.span>

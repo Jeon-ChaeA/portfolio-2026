@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useState, type ReactNode } from "react";
+import { Component, useCallback, useState, type ReactNode } from "react";
 
 function LampPreview({ isOn }: { isOn: boolean }) {
   return (
@@ -23,20 +23,8 @@ const LampCanvas = dynamic(() => import("./LampCanvas"), {
 });
 
 export function LampStage({ isOn = false, durationMs = 300, onModelReady, onToggle }: { isOn?: boolean; durationMs?: number; onModelReady?: () => void; onToggle?: () => void }) {
-  const [mountCanvas, setMountCanvas] = useState(false);
   const [ready, setReady] = useState(false);
   const [lost, setLost] = useState(false);
-  useEffect(() => {
-    const requestIdle = window.requestIdleCallback?.bind(window);
-    const cancelIdle = window.cancelIdleCallback?.bind(window);
-    if (requestIdle) {
-      const idleId = requestIdle(() => setMountCanvas(true), { timeout: 900 });
-      return () => cancelIdle?.(idleId);
-    }
-
-    const timeoutId = window.setTimeout(() => setMountCanvas(true), 250);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
   const onReady = useCallback(() => {
     setReady(true);
     onModelReady?.();
@@ -53,7 +41,7 @@ export function LampStage({ isOn = false, durationMs = 300, onModelReady, onTogg
         <div aria-hidden="true" className="pointer-events-none absolute bottom-[7%] left-[30%] h-[3%] w-[40%] rounded-[50%] bg-fg/[0.08] blur-md" />
         <LampBoundary onFailure={onLost} isOn={isOn}>
           {(!ready || lost) && <div className="absolute inset-0"><LampPreview isOn={isOn} /></div>}
-          {mountCanvas && !lost && <div className={`absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
+          {!lost && <div className={`absolute inset-0 ${ready ? "opacity-100" : "opacity-0"}`}>
             <LampCanvas isOn={isOn} durationMs={durationMs} onReady={onReady} onLost={onLost} />
           </div>}
         </LampBoundary>

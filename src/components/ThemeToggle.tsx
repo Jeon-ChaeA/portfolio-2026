@@ -1,33 +1,19 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { Sun, Moon } from "@phosphor-icons/react";
 
-function subscribe(onChange: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  const onSystemThemeChange = () => {
-    if (!document.documentElement.hasAttribute("data-theme")) onChange();
-  };
-  window.addEventListener("themechange", onChange);
-  media.addEventListener("change", onSystemThemeChange);
-  return () => {
-    window.removeEventListener("themechange", onChange);
-    media.removeEventListener("change", onSystemThemeChange);
-  };
-}
-
-function getSnapshot() {
-  const theme = document.documentElement.getAttribute("data-theme");
-  return theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
-/** Theme state is read from the document so the inline pre-hydration preference stays authoritative. */
+/** 라이트/다크 토글. data-theme + localStorage. */
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const dark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    const isDark = attr
+      ? attr === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setDark(isDark);
+  }, []);
 
   function toggle() {
     const next = dark ? "light" : "dark";
@@ -35,7 +21,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     try {
       localStorage.setItem("theme", next);
     } catch {}
-    window.dispatchEvent(new Event("themechange"));
+    setDark(!dark);
   }
 
   return (

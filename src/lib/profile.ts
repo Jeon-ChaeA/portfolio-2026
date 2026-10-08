@@ -43,28 +43,9 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
-
-  {
-    id: "company-ai",
-    index: "01",
-    title: "회사 홈페이지 · 사내 AI 자동화",
-    category: "IN-HOUSE / WEB & AI AUTOMATION",
-    summary:
-      "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 직원 계정이 필요한 포털은 데모 영상으로 직접 담았습니다.",
-    role: "회사 내·외부 홈페이지 디자인·개발 단독, 사내 AI 자동화 도구 개발",
-    focus: "직원 전용 기능을 녹화 영상으로 공개",
-    status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
-    videos: [
-      { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능", poster: "/work/employee-portal-automation-poster.jpg" },
-      { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기", poster: "/work/employee-portal-overview-poster.jpg" },
-    ],
-    stack: [],
-    image: "",
-    imageAlt: "",
-  },
   {
     id: "portfolio-2024",
-    index: "02",
+    index: "01",
     title: "포트폴리오 2024",
     category: "PERSONAL / INTERACTIVE WEB",
     summary:
@@ -75,6 +56,22 @@ export const caseStudies: CaseStudy[] = [
     image: "/work/portfolio-2024.jpg",
     imageAlt: "2024 포트폴리오의 램프가 있는 메인 화면과 페이지 구성",
     href: "https://jeon-chaea.github.io/portfolio-2024/",
+  },
+  {
+    id: "company-ai",
+    index: "02",
+    title: "회사 홈페이지 · 사내 AI 자동화",
+    category: "IN-HOUSE / WEB & AI AUTOMATION",
+    summary:
+      "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 직원 계정이 필요한 포털은 데모 영상으로 직접 담았습니다.",
+    status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
+    videos: [
+      { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능", poster: "/work/employee-portal-automation-poster.jpg" },
+      { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기", poster: "/work/employee-portal-overview-poster.jpg" },
+    ],
+    stack: [],
+    image: "",
+    imageAlt: "",
   },
   {
     id: "side-project",
@@ -141,7 +138,7 @@ export const interfaceStudies: InterfaceStudy[] = [
 export const about = {
   lead: "저는 경계를 나눠 일하지 않습니다.",
   body: [
-    "2025년부터 IT 솔루션 기업에서 프로페셔널로 일하며 회사 홈페이지와 사내 AI 자동화 도구를 개발하고 있습니다.",
+    "2025년부터 시버리솔루션스(주)에서 프로페셔널로 일하며 회사 홈페이지와 사내 AI 자동화 도구를 개발하고 있습니다.",
     "개발자로 일하신 아버지를 보며 컴퓨터가 움직이는 방식에 호기심을 키웠고, 온라인 강의로 HTML과 CSS를 익히며 웹을 직접 만들기 시작했습니다. 미술 전공과 VMD·그래픽 디자인 경험은 화면의 시각 언어를 세심하게 다루는 기반이 되었습니다.",
     "한국우편사업진흥원과 서울어린이대공원 웹 프로젝트에서는 사용자 관점으로 정보를 살피고, 피드백과 사용성 테스트를 거쳐 화면을 다듬었습니다. 디자인 의도를 실제 인터페이스로 구현하고 팀과 끝까지 조율하며 서비스를 완성합니다.",
   ],
@@ -174,7 +171,7 @@ export const about = {
   career: [
     {
       period: "2025-현재",
-      organization: "IT 솔루션 기업",
+      organization: "시버리솔루션스(주)",
       role: "프로페셔널",
       detail: "회사 홈페이지 · 사내 AI 자동화 도구 개발",
       highlights: [
