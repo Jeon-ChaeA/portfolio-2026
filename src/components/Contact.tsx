@@ -23,7 +23,7 @@ export function Contact() {
                   <span className="contact-title-accent text-lamp">실행 가능한 서비스로 만듭니다.</span>
                 </h2>
                 <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg sm:mt-7 sm:text-base sm:leading-7">
-                  웹 서비스와 사내 AI 자동화 도구를 만들어 온 경험을 바탕으로, 아이디어를 실제로 쓰이는 제품까지 연결합니다.
+                  웹 서비스와 사내 그룹웨어를 혼자 만들어 온 경험을 바탕으로, 아이디어를 실제로 쓰이는 제품까지 연결합니다.
                   <br /><br />
                   아래 폼으로 바로 보내거나, 이메일·전화로 편하게 연락 주세요.
                 </p>

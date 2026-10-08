@@ -94,7 +94,7 @@ export function Hero() {
             className="hero-tagline rise mt-6 max-w-[36rem] whitespace-pre-line break-keep text-[15px] leading-[1.85] tracking-[-0.025em] text-muted sm:mt-8 sm:text-base lg:text-[17px] xl:text-lg"
             style={{ animationDelay: "280ms" }}
           >
-            {profile.tagline.split(/(디자인 경험|실제로 쓰이는 AI 제품|기획부터 구현과 배포|전채아)/g).map((text, index) =>
+            {profile.tagline.split(/(직접 구현|실제로 쓰이는 제품|프론트엔드와 AI 자동화|엔지니어|전채아)/g).map((text, index) =>
               index % 2 === 1 ? (
                   <strong key={index} className={`hero-tagline-em font-semibold ${text === profile.name ? "text-fg underline decoration-accent decoration-2 underline-offset-4" : "text-fg"}`}>
                   {text}

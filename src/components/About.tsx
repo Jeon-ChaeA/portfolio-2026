@@ -132,12 +132,6 @@ export function About() {
                     ))}
                   </ul>
                 </section>
-                <section className="about-certifications mt-7" aria-labelledby="about-certifications-heading">
-                  <h4 id="about-certifications-heading" className="about-cert-head mb-3 text-xs font-semibold text-muted">자격</h4>
-                  <ul className="about-cert-list flex flex-wrap gap-2">
-                    {about.certifications.map((item) => <li key={item} className="about-cert-item rounded-full border border-border px-2.5 py-1 font-mono text-[9px] leading-4 text-muted">{item}</li>)}
-                  </ul>
-                </section>
                 <section className="about-awards mt-7" aria-labelledby="about-awards-heading">
                   <h4 id="about-awards-heading" className="about-award-head mb-3 text-xs font-semibold text-muted">수상</h4>
                   <ul className="about-award-list space-y-3">

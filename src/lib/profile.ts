@@ -8,10 +8,10 @@ export const profile = {
   name: "전채아",
   nameEn: "Chae A Jeon",
   // 한 줄 포지셔닝. 바꾸되 15단어 이내로.
-  role: "웹 · AI 개발",
+  role: "웹·AI 엔지니어",
   // 히어로 서브 카피 (20단어 이내).
   tagline:
-    "디자인 경험을 바탕으로, 아이디어를 실제로 쓰이는 AI 제품으로 만듭니다.\n기획부터 구현과 배포까지 이어가며, 실제 사용으로 연결합니다.",
+    "아이디어를 직접 구현해 실제로 쓰이는 제품으로 만듭니다.\n프론트엔드와 AI 자동화, 디자인까지 혼자 연결하는 엔지니어 전채아입니다.",
   email: "ahwon7@naver.com", // TODO: 연락용 메일이 따로 있으면 교체
   github: "https://github.com/Jeon-ChaeA",
   // TODO: 링크드인/블로그 등 추가·교체
@@ -47,18 +47,29 @@ export const caseStudies: CaseStudy[] = [
   {
     id: "company-ai",
     index: "01",
-    title: "회사 홈페이지 · 사내 AI 자동화",
-    category: "IN-HOUSE / WEB & AI AUTOMATION",
+    title: "사내 업무 포털 · AI 자동화",
+    category: "IN-HOUSE / FULL-STACK PORTAL",
     summary:
-      "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 직원 계정이 필요한 포털은 데모 영상으로 직접 담았습니다.",
-    role: "회사 내·외부 홈페이지 디자인·개발 단독, 사내 AI 자동화 도구 개발",
-    focus: "직원 전용 기능을 녹화 영상으로 공개",
+      "전자결재·근태·자산·조직을 한 곳에서 처리하는 사내 그룹웨어를 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송으로 반복 업무를 줄였고, Anthropic·Google AI SDK를 서버에 연동했습니다. 같은 기간 회사 내·외부 홈페이지도 단독으로 디자인·개발했습니다.",
+    role: "기획·UI·프론트엔드·백엔드 단독 (pnpm 모노레포)",
+    focus: "출장 교통비 자동계산 · 결재·일정 알림 자동 발송 · 4단계 권한 인증",
     status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
     videos: [
       { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능", poster: "/work/employee-portal-automation-poster.jpg" },
       { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기", poster: "/work/employee-portal-overview-poster.jpg" },
     ],
-    stack: [],
+    stack: [
+      "React 19 · Vite",
+      "TypeScript",
+      "Express 5 · Node 24",
+      "PostgreSQL · Drizzle ORM",
+      "JWT 인증 · 4단계 권한",
+      "Anthropic · Google AI SDK",
+      "node-cron 배치 · Nodemailer",
+      "네이버 지도 · 오피넷 API",
+      "Orval 코드젠",
+      "pnpm 모노레포",
+    ],
     image: "",
     imageAlt: "",
   },
@@ -145,40 +156,40 @@ export const interfaceStudies: InterfaceStudy[] = [
  * About 섹션 본문. TODO: 네 실제 서사로.
  */
 export const about = {
-  lead: "화면을 설계하고 기능까지 완성합니다",
+  lead: "설계한 화면을 직접 구현해 작동하게 만듭니다",
   body: [
-    "2025년 모두텍에서 웹 퍼블리싱을 맡았고, 현재는 시버리솔루션스에서 회사 홈페이지와 사내 AI 자동화 도구를 만들고 있습니다.",
-    "개발자로 일하신 아버지를 보며 컴퓨터가 움직이는 방식에 호기심을 키웠고, 온라인 강의로 HTML과 CSS를 익히며 웹을 직접 만들기 시작했습니다. 미술 전공과 VMD·그래픽 디자인 경험은 화면의 시각 언어를 세심하게 다루는 기반이 되었습니다.",
-    "한국우편사업진흥원과 서울어린이대공원 웹 프로젝트에서는 사용자 관점으로 정보를 살피고, 피드백과 사용성 테스트를 거쳐 화면을 다듬었습니다. 디자인 의도를 실제 인터페이스로 구현하고 팀과 끝까지 조율하며 서비스를 완성합니다.",
+    "시버리솔루션스에서 16개월째 회사 내·외부 홈페이지를 혼자 기획·디자인·개발하고, 전자결재·근태·자산을 아우르는 사내 그룹웨어를 프론트엔드·백엔드 단독으로 만들었습니다. 앞서 모두텍에서는 ETRI·KAIST 등 시스템 7종의 웹을 퍼블리싱했습니다.",
+    "온라인 강의로 HTML·CSS를 익혀 직접 웹을 만들기 시작했고, React·TypeScript로 인터랙션과 공공 API 연동까지 구현하는 프론트엔드로 범위를 넓혔습니다. 이 포트폴리오도 Next.js와 React Three Fiber로 직접 설계하고 구현했습니다.",
+    "미술 전공과 VMD·그래픽 디자인 경험 덕분에 구현할 화면을 직접 디자인하는 것까지 혼자 해결합니다. 디자인 의도를 바로 코드로 옮기고, 팀 프로젝트에서는 Git으로 통합하며 서비스를 끝까지 완성합니다.",
   ],
   strengths: [
     {
-      label: "VISUAL DESIGN",
-      title: "정보가 읽히는 순서를 설계합니다",
-      description: "회사 내·외부 홈페이지를 디자인하며 핵심 정보와 다음 행동이 보이도록 타이포그래피·간격·반응형 레이아웃을 정했습니다.",
-      proof: "회사 작업 보기",
+      label: "FULL-STACK · AI",
+      title: "제품을 프론트엔드부터 백엔드까지 혼자 만듭니다",
+      description: "전자결재·근태·자산·조직을 한 곳에서 처리하는 사내 그룹웨어를 React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 혼자 구현했습니다. 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송을 만들고, 반복 문서·결재 업무를 보조하도록 Anthropic·Google AI SDK를 서버에 직접 연동했습니다.",
+      proof: "포털 데모 보기",
       href: "#work",
     },
     {
-      label: "INTERACTION DESIGN",
-      title: "콘셉트를 조작하는 경험으로",
-      description: "3D 램프의 점등 토글과 드래그 회전을 구현해 ‘I turn ideas on’이라는 콘셉트를 사용자가 직접 조작하도록 만들었습니다.",
+      label: "INTERACTION",
+      title: "콘셉트를 조작 가능한 인터랙션으로 구현합니다",
+      description: "React Three Fiber로 3D 램프의 점등 토글과 드래그 회전을 구현하고 헤드라인 ‘on.’의 색 변화와 연결했습니다. 이 포트폴리오 자체도 Next.js·TypeScript로 직접 만들었습니다.",
       proof: "램프 직접 보기",
       href: "#top",
     },
     {
-      label: "DESIGN TO CODE",
-      title: "설계한 UI를 실제 기능으로 연결합니다",
-      description: "Journee 팀 프로젝트에서 Figma로 여행 계획 흐름을 설계하고 일러스트를 제작했습니다. Git으로 팀 코드에 통합하며 모달·인터랙션·공공 API 연동을 구현했습니다.",
+      label: "COLLABORATION",
+      title: "설계한 UI를 팀 코드로 함께 구현합니다",
+      description: "Journee 팀 프로젝트에서 Figma로 여행 계획 흐름을 설계한 뒤, 여행 계획 모달·인터랙션·공공 API 연동을 React로 구현하고 Git으로 팀 코드에 통합했습니다.",
       proof: "팀 코드 보기",
       href: "https://github.com/ShiftLeftt/travelProduct",
     },
     {
-      label: "SERVICE FLOW",
-      title: "방문 정보를 예매 준비까지 연결했습니다",
-      description: "팀장으로 주제 선정·역할 분담과 와이어프레임·디자인 가이드를 이끌었습니다. 행사·운영 시간·날씨 확인부터 운휴·교통 안내, 티켓 선택·장바구니까지 이어지는 방문 흐름을 설계했습니다.",
-      proof: "웹사이트 보기",
-      href: "https://jeon-chaea.github.io/seoulchildrensgrandpark_Portfolio/index.html",
+      label: "DESIGN",
+      title: "구현할 화면을 직접 디자인합니다",
+      description: "미술 전공과 VMD·그래픽 디자인 경험으로, 회사 내·외부 홈페이지의 타이포그래피·간격·반응형 레이아웃을 정보가 읽히는 순서대로 설계했습니다.",
+      proof: "회사 작업 보기",
+      href: "#work",
     },
   ],
   career: [
@@ -186,10 +197,10 @@ export const about = {
       period: "2025.06-현재",
       organization: "시버리솔루션스",
       role: "프로페셔널",
-      detail: "내·외부 홈페이지 단독 기획·디자인·개발 · 사내 AI 자동화 도구 개발",
+      detail: "내·외부 홈페이지 단독 기획·디자인·개발 · 사내 그룹웨어(전자결재·근태·자산) 풀스택 단독 개발",
       highlights: [
         { label: "웹디자인", items: ["FAH3 헬기 운항관리시스템", "RadWIA", "드론활동관리시스템"] },
-        { label: "단독 수행", items: ["회사 내·외부 홈페이지 디자인 및 개발"] },
+        { label: "단독 수행", items: ["회사 내·외부 홈페이지 디자인 및 개발", "사내 그룹웨어 풀스택(React·Express·PostgreSQL)"] },
         { label: "공동 개발", items: ["KIDCA 홈페이지", "충청연구원 홈페이지"] },
         { label: "전시 기획·참여", items: ["도메인 파악, 아이템 선정, 디자인", "전시회 현장 참여"] },
       ],
@@ -240,16 +251,11 @@ export const about = {
     { period: "2024", organization: "강남 그린컴퓨터아트학원", detail: "웹퍼블리싱 & 웹개발 기초, 42시간" },
     { period: "2022.02-2022.07", organization: "대전그린컴퓨터아트학원", detail: "편집출판디자인 양성과정 (Illustrator, Photoshop, InDesign), 720시간" },
   ],
-  certifications: [
-    "유치원정교사 2급 · 2022",
-    "MOS Excel 2016 · 2021",
-    "MOS PowerPoint 2016 · 2021",
-  ],
   awards: [
     {
       period: "2026",
       name: "Kookmin AI Builder Challenge",
-      award: "팀 최우수상",
+      award: "팀 2등",
       rank: "2등",
       detail: "졸업요건 진단 서비스 ‘졸업각’ · 공동 기획, 디자인·개발 참여, 발표 담당",
       href: "https://github.com/Jeon-ChaeA/AI-BUILDER-CHALLENGE",
@@ -265,7 +271,7 @@ export const assistantContext = `
 [후보자 요약]
 - 포지션: ${profile.role}
 - 한 줄 소개: ${profile.tagline}
-- 핵심 분야: 웹 UI 설계·구현, 반응형 웹, 인터랙션, AI 도구 개발.
+- 핵심 분야: 프론트엔드 구현(React·TypeScript·Next.js), 인터랙션, 반응형 웹, 사내 그룹웨어 풀스택 개발(React·Express·PostgreSQL, AI SDK 연동), UI 디자인.
 - 현재 포트폴리오 기술: Next.js, React, TypeScript, Tailwind CSS, Motion, React Three Fiber.
 
 [경력]
@@ -275,7 +281,7 @@ ${about.career.map((c) => `- ${c.period} ${c.organization} / ${c.role}: ${c.deta
 ${caseStudies.map((c) => `- ${c.title}: ${c.summary}${c.focus ? ` (구현 포인트: ${c.focus})` : ""}`).join("\n")}
 - Journee: Figma로 여행 계획 화면을 설계하고 일러스트 제작, 모달·인터랙션·공공 API 연동 구현, Git으로 팀 코드에 통합.
 - 서울어린이대공원: 팀장으로 공동 기획과 역할 분담, 와이어프레임·디자인 가이드 정리. 날짜별 행사·운영 시간·날씨에서 운휴·교통 안내와 티켓 선택·장바구니로 이어지는 화면 흐름 설계.
-- Kookmin AI Builder Challenge: 팀이 졸업요건 진단 서비스 '졸업각'을 공동 기획. 후보자는 디자인과 개발에 참여하고 최종 발표를 맡음. 팀 최우수상(2등).
+- Kookmin AI Builder Challenge: 팀이 졸업요건 진단 서비스 '졸업각'을 공동 기획. 후보자는 디자인과 개발에 참여하고 최종 발표를 맡음. 팀 2등.
 
 [답변 규칙]
 - 질문과 같은 언어로 답하세요(한국어 질문엔 한국어).
@@ -297,8 +303,13 @@ export type DemoAnswer = {
 export const demoAnswers: DemoAnswer[] = [
   {
     q: "실무에서 혼자 맡은 일과 팀으로 맡은 일은 무엇인가요?",
-    a: "현재 시버리솔루션스에서는 회사 내·외부 홈페이지를 혼자 기획·디자인·개발하고 사내 AI 자동화 도구도 개발합니다. FAH3·RadWIA·드론활동관리시스템은 웹디자인, KIDCA·충청연구원 홈페이지는 공동 개발에 참여했습니다. 이전 모두텍에서는 ETRI·KAIST 등 시스템 7종의 웹 퍼블리싱을 맡았습니다.",
+    a: "현재 시버리솔루션스에서는 회사 내·외부 홈페이지를 혼자 기획·디자인·개발하고, 전자결재·근태·자산을 아우르는 사내 그룹웨어를 프론트·백엔드 단독으로 만들었습니다(React·Express·PostgreSQL, Anthropic·Google AI SDK 연동). FAH3·RadWIA·드론활동관리시스템은 웹디자인, KIDCA·충청연구원 홈페이지는 공동 개발에 참여했습니다. 이전 모두텍에서는 ETRI·KAIST 등 시스템 7종의 웹 퍼블리싱을 맡았습니다.",
     evidence: { label: "경력과 맡은 역할", href: "#about" },
+  },
+  {
+    q: "사내 포털(그룹웨어)은 어떻게 혼자 만들었나요?",
+    a: "전자결재·근태·자산·조직을 한 화면에서 처리하는 사내 그룹웨어를 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 구성하고, JWT 기반 4단계 권한으로 관리자·직원 포털을 분리했습니다. 출장 교통비는 거주지 주소·차량 유종을 받아 네이버 지도 거리와 오피넷 유가로 자동 계산하고, 일정·결재·연차 이벤트는 이메일·알림·팝업으로 자동 발송합니다. 반복 문서·결재 업무를 보조하도록 Anthropic·Google AI SDK도 서버에 연동했습니다.",
+    evidence: { label: "포털 데모 보기", href: "#work" },
   },
   {
     q: "Journee에서 디자인한 화면을 어떻게 기능으로 옮겼나요?",
@@ -312,7 +323,7 @@ export const demoAnswers: DemoAnswer[] = [
   },
   {
     q: "AI Builder Challenge에서 본인이 맡은 역할과 결과는 무엇인가요?",
-    a: "팀원들과 졸업요건 진단 서비스 ‘졸업각’을 함께 기획했습니다. 저는 디자인과 개발 작업에 모두 참여하고 최종 발표도 맡았습니다. 성적을 바탕으로 졸업요건을 진단하고 남은 학기 계획을 제안하는 서비스로, 팀이 최우수상(2등)을 받았습니다.",
+    a: "팀원들과 졸업요건 진단 서비스 ‘졸업각’을 함께 기획했습니다. 저는 디자인과 개발 작업에 모두 참여하고 최종 발표도 맡았습니다. 성적을 바탕으로 졸업요건을 진단하고 남은 학기 계획을 제안하는 서비스로, 팀이 2등을 받았습니다.",
     evidence: { label: "졸업각 프로젝트 저장소", href: "https://github.com/Jeon-ChaeA/AI-BUILDER-CHALLENGE", external: true },
   },
   {
