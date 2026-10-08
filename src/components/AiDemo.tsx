@@ -107,12 +107,12 @@ export function AiDemo() {
 
         <div className="demo-card mt-10 overflow-hidden rounded-2xl bg-[#121318] p-3 text-white shadow-[0_28px_80px_rgba(18,19,24,0.12)] sm:p-5 lg:p-6">
           <div className="demo-windowbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 pb-4 sm:px-3 sm:pb-5">
-            <div className="flex min-w-0 items-center gap-3">
-              <Sparkle aria-hidden="true" size={16} weight="fill" className="shrink-0 text-lamp" />
-              <span className="font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
+            <div className="demo-brand flex min-w-0 items-center gap-3">
+              <Sparkle aria-hidden="true" size={16} weight="fill" className="demo-brand-icon shrink-0 text-lamp" />
+              <span className="demo-brand-label font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
             </div>
-            <span className="flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/65 sm:text-[10px]">
-              PREPARED Q&A <span className="size-1.5 rounded-full bg-lamp" />
+            <span className="demo-badge flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/65 sm:text-[10px]">
+              PREPARED Q&A <span className="demo-badge-dot size-1.5 rounded-full bg-lamp" />
             </span>
           </div>
           <div className="demo-layout grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.65fr)] lg:gap-5">
@@ -190,7 +190,7 @@ export function AiDemo() {
                     href={evidence.href}
                     target={evidence.external ? "_blank" : undefined}
                     rel={evidence.external ? "noreferrer" : undefined}
-                    className="mt-4 inline-flex min-h-9 items-center gap-2 rounded-full border border-accent/30 px-3 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5"
+                    className="demo-evidence mt-4 inline-flex min-h-9 items-center gap-2 rounded-full border border-accent/30 px-3 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5"
                   >
                     근거 보기 · {evidence.label}
                     {evidence.external && <span aria-hidden="true">↗</span>}

@@ -8,7 +8,7 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
     <div className="work-details">
       <div className="work-index flex items-center gap-3 font-mono text-[10px] tracking-[0.09em] text-white/65 sm:text-xs">
         <span className="work-index-num text-lamp">{project.index}</span>
-        <span aria-hidden="true" className="h-px w-8 bg-white/25" />
+        <span aria-hidden="true" className="work-index-rule h-px w-8 bg-white/25" />
         <span>{project.category}</span>
       </div>
 
@@ -16,7 +16,7 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
         {project.href ? (
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="work-item-link group/link inline-flex items-baseline gap-2 transition-colors hover:text-lamp focus-visible:text-lamp">
             {project.title}
-            <ArrowUpRight aria-hidden="true" size={featured ? 22 : 18} className="shrink-0 text-white/60 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-hover/link:text-lamp" />
+            <ArrowUpRight aria-hidden="true" size={featured ? 22 : 18} className="work-item-arrow shrink-0 text-white/60 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-hover/link:text-lamp" />
           </a>
         ) : project.title}
       </h3>
@@ -25,9 +25,9 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
 
       {(project.role || project.focus || project.status) && (
         <dl className={`work-dl mt-6 border-t border-white/20 pt-4 ${featured ? "space-y-3" : "space-y-2"}`}>
-          {project.role && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">역할</dt><dd className="break-keep text-sm leading-[1.7] text-white/85">{project.role}</dd></div>}
-          {project.focus && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">포인트</dt><dd className="break-keep text-sm leading-[1.7] text-lamp">{project.focus}</dd></div>}
-          {project.status && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">상태</dt><dd className="break-keep text-sm leading-[1.7] text-white/85">{project.status}</dd></div>}
+          {project.role && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">역할</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-white/85">{project.role}</dd></div>}
+          {project.focus && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">포인트</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-lamp">{project.focus}</dd></div>}
+          {project.status && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/55 sm:text-xs">상태</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-white/85">{project.status}</dd></div>}
         </dl>
       )}
 
@@ -38,8 +38,8 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
       )}
 
       {project.videoNote && (
-        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-2 font-mono text-[10px] tracking-[0.04em] text-white/75 sm:text-xs">
-          <PlayCircle aria-hidden="true" size={16} className="text-lamp" />
+        <div className="work-videonote mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-2 font-mono text-[10px] tracking-[0.04em] text-white/75 sm:text-xs">
+          <PlayCircle aria-hidden="true" size={16} className="work-videonote-icon text-lamp" />
           {project.videoNote}
         </div>
       )}
@@ -57,12 +57,12 @@ export function Work() {
           <div>
             <p className="work-eyebrow font-mono text-xs tracking-[0.06em] text-white/65">WORK / CASE STUDIES</p>
             <h2 className="work-title mt-5 max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.98] tracking-[-0.065em]">
-              선택한<br className="sm:hidden" /> 작업<span className="text-lamp">.</span>
+              선택한<br className="work-title-break sm:hidden" /> 작업<span className="work-title-dot text-lamp">.</span>
             </h2>
           </div>
           <div className="work-intro flex max-w-[24rem] items-end justify-between gap-8 sm:pb-1">
-            <p className="max-w-[29ch] break-keep text-sm leading-6 text-white/75 sm:text-base sm:leading-7">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
-            <span className="shrink-0 font-mono text-xs tabular-nums text-white/60">01—{String(caseStudies.length).padStart(2, "0")}</span>
+            <p className="work-intro-text max-w-[29ch] break-keep text-sm leading-6 text-white/75 sm:text-base sm:leading-7">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
+            <span className="work-intro-count shrink-0 font-mono text-xs tabular-nums text-white/60">01-{String(caseStudies.length).padStart(2, "0")}</span>
           </div>
         </div>
 
@@ -93,20 +93,20 @@ export function Work() {
         </div>
 
         <div className="work-archive mt-16 border-t border-white/20 pt-7 sm:mt-20 sm:pt-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="font-semibold tracking-[-0.02em] text-white">이전 작업 바로가기</h3>
-            <p className="font-mono text-[10px] tracking-[0.08em] text-white/60">SELECTED ARCHIVE · {String(archivedWork.length).padStart(2, "0")} LINKS</p>
+          <div className="work-archive-head flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="work-archive-title font-semibold tracking-[-0.02em] text-white">이전 작업 바로가기</h3>
+            <p className="work-archive-meta font-mono text-[10px] tracking-[0.08em] text-white/60">SELECTED ARCHIVE · {String(archivedWork.length).padStart(2, "0")} LINKS</p>
           </div>
-          <ul className="mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="work-archive-list mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {archivedWork.map((item, index) => (
-              <li key={item.title} className="border-t border-white/15">
-                <a href={item.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 flex-col items-start gap-2 py-3 transition-colors hover:text-lamp focus-visible:text-lamp lg:flex-row lg:items-start lg:justify-between">
-                  <span className="flex min-w-0 items-baseline gap-3">
-                    <span className="font-mono text-[10px] tabular-nums text-white/55">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="text-sm font-medium">{item.title}</span>
+              <li key={item.title} className="work-archive-item border-t border-white/15">
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="work-archive-link group flex min-h-14 flex-col items-start gap-2 py-3 transition-colors hover:text-lamp focus-visible:text-lamp lg:flex-row lg:items-start lg:justify-between">
+                  <span className="work-archive-link-main flex min-w-0 items-baseline gap-3">
+                    <span className="work-archive-index font-mono text-[10px] tabular-nums text-white/55">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="work-archive-name text-sm font-medium">{item.title}</span>
                   </span>
-                  <span className="flex max-w-full items-center gap-2 font-mono text-[9px] tracking-[0.07em] text-white/55 group-hover:text-lamp">
-                    {item.category}<ArrowUpRight aria-hidden="true" size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span className="work-archive-cat flex max-w-full items-center gap-2 font-mono text-[9px] tracking-[0.07em] text-white/55 group-hover:text-lamp">
+                    {item.category}<ArrowUpRight aria-hidden="true" size={14} className="work-archive-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
                 </a>
               </li>

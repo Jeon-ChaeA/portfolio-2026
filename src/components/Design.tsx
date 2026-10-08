@@ -82,7 +82,7 @@ export function Design() {
               설계한 그래픽 디자인 작업들입니다.
             </p>
           </div>
-          <p className="design-years font-mono text-xs tracking-[0.08em] text-muted sm:mb-2 sm:text-right">2022 <span className="text-accent">—</span> 2026<br /><span className="mt-1 inline-block text-[9px] text-faint">YEARS OF PRACTICE</span></p>
+          <p className="design-years font-mono text-xs tracking-[0.08em] text-muted sm:mb-2 sm:text-right">2022 <span className="design-years-dash text-accent">-</span> 2026<br /><span className="design-years-label mt-1 inline-block text-[9px] text-faint">YEARS OF PRACTICE</span></p>
         </div>
 
         <div

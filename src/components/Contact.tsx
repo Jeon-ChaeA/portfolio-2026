@@ -10,8 +10,8 @@ export function Contact() {
         <Reveal>
           <div className="contact-panel relative isolate overflow-hidden bg-accent px-6 py-12 text-accent-fg sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             <div aria-hidden="true" className="contact-orbit pointer-events-none absolute -right-28 -top-36 -z-10 size-[26rem] rounded-full border border-accent-fg/10 sm:-right-20 sm:-top-52 sm:size-[38rem]">
-              <span className="absolute inset-8 rounded-full border border-accent-fg/10" />
-              <span className="absolute inset-16 rounded-full border border-accent-fg/10" />
+              <span className="contact-orbit-ring absolute inset-8 rounded-full border border-accent-fg/10" />
+              <span className="contact-orbit-ring absolute inset-16 rounded-full border border-accent-fg/10" />
             </div>
 
             <div className="contact-topline flex items-center justify-between gap-6 border-b border-accent-fg/20 pb-5">
@@ -22,7 +22,7 @@ export function Contact() {
             <div className="contact-content mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
               <div className="contact-copy lg:col-span-8">
                 <p className="contact-role mb-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-accent-fg/70 sm:mb-7 sm:text-xs">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-lamp" />
+                  <span aria-hidden="true" className="contact-role-dot size-1.5 rounded-full bg-lamp" />
                   SOFTWARE DEVELOPMENT / WEB & AI AUTOMATION
                 </p>
                 <h2 className="contact-title max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.055em]">
@@ -37,18 +37,18 @@ export function Contact() {
               </div>
 
               <div className="contact-actions lg:col-span-4 lg:pb-1">
-                <p className="mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">EMAIL / 채용 문의</p>
+                <p className="contact-field-label mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">EMAIL / 채용 문의</p>
                 <a href={`mailto:${profile.email}?subject=${encodeURIComponent("채용 관련 연락드립니다")}`} aria-label={`${profile.email}로 이메일 보내기`} className="contact-email group flex min-h-14 items-center justify-between gap-4 border-b border-accent-fg/45 py-3 text-sm font-medium transition-colors hover:border-lamp hover:text-lamp focus-visible:text-lamp sm:text-base">
-                  <span className="break-all">{profile.email}</span>
-                  <ArrowUpRight aria-hidden="true" size={20} className="shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  <span className="contact-email-text break-all">{profile.email}</span>
+                  <ArrowUpRight aria-hidden="true" size={20} className="contact-email-arrow shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </a>
-                <p className="mt-5 mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">PHONE / 연락처</p>
+                <p className="contact-field-label mt-5 mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">PHONE / 연락처</p>
                 <PhoneCopyButton />
                 <ul className="contact-links mt-5 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
                   {profile.links.map((link) => (
                     <li key={link.href}>
                       <a href={link.href} target="_blank" rel="noopener noreferrer" className="contact-link group inline-flex min-h-11 items-center gap-1.5 text-accent-fg/75 transition-colors hover:text-lamp">
-                        {link.label}<ArrowUpRight aria-hidden="true" size={13} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        {link.label}<ArrowUpRight aria-hidden="true" size={13} className="contact-link-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                     </li>
                   ))}
@@ -58,7 +58,7 @@ export function Contact() {
 
             <div className="contact-bottom mt-10 flex flex-col items-start gap-2 border-t border-accent-fg/20 pt-4 font-mono text-[9px] tracking-[0.1em] text-accent-fg/55 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[10px]">
               <span>IDEA → INTERFACE → IMPACT</span>
-              <span>OPEN TO NEW OPPORTUNITIES <span aria-hidden="true" className="text-lamp">✳</span></span>
+              <span>OPEN TO NEW OPPORTUNITIES <span aria-hidden="true" className="contact-bottom-mark text-lamp">✳</span></span>
             </div>
           </div>
         </Reveal>
