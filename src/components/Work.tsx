@@ -4,33 +4,35 @@ import { Reveal, RevealText } from "./Reveal";
 import { WorkArtwork } from "./WorkArtwork";
 
 function CaseMedia({ project }: { project: (typeof caseStudies)[number] }) {
-  if (project.videos && project.videos.length > 0) {
-    return (
-      <ul className="work-videos grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {project.videos.map((clip) => (
-          <li key={clip.src} className="work-clip">
-            <div className="work-clip-frame aspect-video overflow-hidden rounded-xl border border-white/15 bg-[#0d0e12]">
-              <video
-                src={clip.src}
-                poster={clip.poster}
-                controls
-                muted
-                playsInline
-                preload="metadata"
-                aria-label={clip.label}
-                className="work-clip-video h-full w-full object-cover"
-              />
-            </div>
-            <p className="work-clip-label mt-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
-              <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />
-              {clip.label}
-            </p>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  return <WorkArtwork id={project.id} index={project.index} />;
+  return (
+    <div className="work-media-stack space-y-4">
+      <WorkArtwork id={project.id} index={project.index} image={project.image} imageAlt={project.imageAlt} />
+      {project.videos && project.videos.length > 0 && (
+        <ul className="work-videos grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {project.videos.map((clip) => (
+            <li key={clip.src} className="work-clip">
+              <div className="work-clip-frame aspect-video overflow-hidden rounded-xl border border-white/15 bg-[#0d0e12]">
+                <video
+                  src={clip.src}
+                  poster={clip.poster}
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={clip.label}
+                  className="work-clip-video h-full w-full object-cover"
+                />
+              </div>
+              <p className="work-clip-label mt-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
+                <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />
+                {clip.label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
@@ -86,7 +88,7 @@ export function Work() {
             const mediaRight = index % 2 === 1;
             return (
               <Reveal key={project.id} delay={0.04} className="work-case border-t border-white/15 pt-14 first:border-0 first:pt-0 sm:pt-20">
-                <article className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-12">
+                <article className="grid gap-7 lg:grid-cols-12 lg:items-start lg:gap-12">
                   <div className={`work-media lg:col-span-7 ${mediaRight ? "lg:order-2" : ""}`}>
                     <CaseMedia project={project} />
                   </div>

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { DemoVideo } from "./DemoVideo";
 
 const artwork = {
   "portfolio-2024": { eyebrow: "PERSONAL ARCHIVE", caption: "DESIGN · INTERACTION · CODE" },
@@ -7,28 +6,24 @@ const artwork = {
   "side-project": { eyebrow: "INDEPENDENT WORK", caption: "IN PROGRESS" },
 } as const;
 
-/** Uses the real portfolio capture where available; other covers identify the work without faking product UI. */
-export function WorkArtwork({ id, index, videos }: { id: string; index: string; videos?: { src: string; label: string }[] }) {
+/**
+ * 커버: image가 있으면 실제 캡처를 보여주고, 없으면 작업을 알려주는 타이포 커버로 폴백.
+ * (company-ai에 회사 홈페이지 이미지를 나중에 image로 넣으면 그대로 반영됩니다.)
+ */
+export function WorkArtwork({ id, index, image, imageAlt }: { id: string; index: string; image?: string; imageAlt?: string }) {
   const piece = artwork[id as keyof typeof artwork] ?? artwork["side-project"];
-  const cover = videos?.[0];
+  const cover = image || (id === "portfolio-2024" ? "/work/portfolio-2024.jpg" : "");
+  const coverAlt = imageAlt || (id === "portfolio-2024" ? "2024 포트폴리오의 메인 화면과 프로젝트 모음" : "작업 화면");
 
   return (
-    <div className={`work-artwork group relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${cover ? "bg-[#0d0e12]" : id === "portfolio-2024" ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
+    <div className={`work-artwork group relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${cover ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
       {cover ? (
-        <DemoVideo
-          src={cover.src}
-          label={cover.label}
-          className="work-artwork-video absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-      ) : id === "portfolio-2024" ? (
         <Image
-          src="/work/portfolio-2024.jpg"
-          alt="2024 포트폴리오의 메인 화면과 프로젝트 모음"
-          width={1280}
-          height={720}
+          src={cover}
+          alt={coverAlt}
+          fill
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className="work-artwork-image absolute inset-0 h-full w-full object-contain transition-transform duration-[800ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          loading="lazy"
+          className="work-artwork-image object-contain transition-transform duration-[800ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         />
       ) : (
         <div aria-hidden="true" className="work-artwork-cover absolute inset-0 p-5 transition-transform duration-[800ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:p-8 lg:p-10">
