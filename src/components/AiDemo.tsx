@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Sparkle } from "@phosphor-icons/react";
 import { demoAnswers, sampleQuestions } from "@/lib/profile";
+import { RevealText } from "./Reveal";
 
 const FALLBACK =
   "이 미리보기에서는 위 예시 질문에 답할 수 있어요. 더 궁금한 점은 아래 연락처로 편하게 물어봐 주세요!";
@@ -97,7 +98,7 @@ export function AiDemo() {
           <div>
             <p className="demo-eyebrow mb-4 font-mono text-xs tracking-[0.06em] text-accent">DEMO / INTERACTIVE</p>
             <h2 className="demo-title text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
-              직접 물어보세요
+              <RevealText>직접 물어보세요</RevealText>
             </h2>
           </div>
           <p className="demo-intro max-w-[46ch] break-keep text-[15px] leading-[1.8] text-muted sm:text-right sm:text-base">

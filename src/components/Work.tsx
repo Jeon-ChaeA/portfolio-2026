@@ -1,6 +1,6 @@
 import { ArrowUpRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
 import { archivedWork, caseStudies } from "@/lib/profile";
-import { Reveal } from "./Reveal";
+import { Reveal, RevealText } from "./Reveal";
 import { WorkArtwork } from "./WorkArtwork";
 
 function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
@@ -57,7 +57,7 @@ export function Work() {
           <div>
             <p className="work-eyebrow font-mono text-xs tracking-[0.06em] text-white/65">WORK / CASE STUDIES</p>
             <h2 className="work-title mt-5 max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.98] tracking-[-0.065em]">
-              선택한<br className="work-title-break sm:hidden" /> 작업<span className="work-title-dot text-lamp">.</span>
+              <RevealText>선택한<br className="work-title-break sm:hidden" /> 작업<span className="work-title-dot text-lamp">.</span></RevealText>
             </h2>
           </div>
           <div className="work-intro flex max-w-[24rem] items-end justify-between gap-8 sm:pb-1">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RevealText } from "./Reveal";
 
 const artworks = [
   ["Brand Design", "손의손"],
@@ -75,7 +76,7 @@ export function Design() {
           <div className="design-header-text">
             <span className="design-eyebrow font-mono text-xs tracking-[0.06em] text-muted">DESIGN / VISUAL ARCHIVE</span>
             <h2 className="design-title mt-4 text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
-              디자인 아카이브
+              <RevealText>디자인 아카이브</RevealText>
             </h2>
             <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
               브랜드부터 포스터, 책, 메뉴판까지. 매체에 맞는 시각 언어를 직접

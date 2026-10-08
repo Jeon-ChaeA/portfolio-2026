@@ -11,7 +11,7 @@ export function WorkArtwork({ id, index }: { id: string; index: string }) {
   const piece = artwork[id as keyof typeof artwork] ?? artwork["side-project"];
 
   return (
-    <div className={`work-artwork relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${id === "portfolio-2024" ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
+    <div className={`work-artwork group relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${id === "portfolio-2024" ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
       {id === "portfolio-2024" ? (
         <Image
           src="/work/portfolio-2024.jpg"
@@ -19,11 +19,11 @@ export function WorkArtwork({ id, index }: { id: string; index: string }) {
           width={1280}
           height={720}
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className="work-artwork-image absolute inset-0 h-full w-full object-contain"
+          className="work-artwork-image absolute inset-0 h-full w-full object-contain transition-transform duration-[800ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           loading="lazy"
         />
       ) : (
-        <div aria-hidden="true" className="work-artwork-cover absolute inset-0 p-5 sm:p-8 lg:p-10">
+        <div aria-hidden="true" className="work-artwork-cover absolute inset-0 p-5 transition-transform duration-[800ms] ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:p-8 lg:p-10">
           <div className="work-artwork-topbar flex items-center justify-between font-mono text-[9px] tracking-[0.12em] text-[#64646a] sm:text-[10px]">
             <span>{piece.eyebrow}</span>
             <span>{index} / 03</span>
