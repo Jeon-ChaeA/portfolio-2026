@@ -8,7 +8,7 @@ export function About() {
       <div className="about-container mx-auto w-full max-w-[1200px]">
         <div className="about-intro grid gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="about-statement lg:col-span-7">
-            <h2 className="about-lead font-display max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-semibold leading-[1.14] tracking-[-0.045em]">
+            <h2 className="about-lead font-display max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-bold leading-[1.14] tracking-[-0.05em]">
               디자인의 판단을<br />작동하는 경험으로<span className="about-lead-dot text-accent">.</span>
             </h2>
           </Reveal>
@@ -51,8 +51,7 @@ export function About() {
               <li key={item.label} className="about-proof-item grid gap-x-5 gap-y-3 border-b border-border py-6 last:border-b-0 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-start sm:py-7 lg:grid-cols-[4rem_minmax(12rem,0.8fr)_minmax(0,1.5fr)_12rem] lg:items-center lg:gap-x-8">
                 <span className="about-proof-index row-span-2 font-mono text-sm tabular-nums text-accent sm:row-span-1">0{index + 1}</span>
                 <div className="about-proof-name">
-                  <p className="about-proof-name-label font-mono text-[9px] tracking-[0.08em] text-faint sm:text-[10px]">{item.label}</p>
-                  <h4 className="about-proof-name-title mt-1.5 text-lg font-semibold tracking-[-0.025em] sm:text-xl">{item.title}</h4>
+                  <h4 className="about-proof-name-title text-lg font-semibold tracking-[-0.025em] sm:text-xl">{item.title}</h4>
                 </div>
                 <p className="about-proof-description break-keep text-sm leading-[1.8] text-muted sm:col-start-2 sm:text-[15px] lg:col-start-auto">{item.description}</p>
                 <span className="about-proof-source font-mono text-[9px] tracking-[0.06em] text-accent sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}</span>

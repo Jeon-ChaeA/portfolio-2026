@@ -27,19 +27,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();",
           }}
         />
-        {/* Wanted Sans: 한글+라틴 본문·UI (2026 모던 그로테스크, OFL). */}
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400..900&display=swap"
-        />
+        {/* Wanted Sans: self-host (동일 출처, 서브셋 유지, font-display: swap). OFL. */}
+        <link rel="stylesheet" href="/fonts/wanted-sans/WantedSansVariable.css" />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-fg">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+        >
+          본문 바로가기
+        </a>
         <Providers>{children}</Providers>
       </body>
     </html>

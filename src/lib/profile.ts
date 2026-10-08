@@ -1,7 +1,7 @@
 /**
  * 포트폴리오 콘텐츠는 전부 여기 있습니다. 이 파일만 고치면 사이트 전체가 바뀝니다.
  * TODO 표시된 곳을 네 실제 내용으로 교체하세요. 특히 숫자(측정 결과)는
- * 지어내지 말고 실제 값으로 채우세요 — 하이어링 매니저가 가장 먼저 보는 신호입니다.
+ * 지어내지 말고 실제 값으로 채우세요 - 하이어링 매니저가 가장 먼저 보는 신호입니다.
  */
 
 export const profile = {
@@ -143,7 +143,7 @@ export const about = {
       label: "VISUAL TRANSLATION",
       title: "시각 감각을 정보 구조로",
       description: "미술과 VMD 경험을 바탕으로 색·타이포그래피·간격을 조율해, 정보가 먼저 읽히고 다음 행동이 자연스럽게 이어지는 화면을 설계합니다.",
-      proof: "DESIGN ARCHIVE · 2022—2026",
+      proof: "DESIGN ARCHIVE · 2022-2026",
     },
     {
       label: "INTERACTION DESIGN",
@@ -166,7 +166,7 @@ export const about = {
   ],
   career: [
     {
-      period: "2025—현재",
+      period: "2025-현재",
       organization: "시버리솔루션스(주)",
       role: "프로페셔널",
       detail: "회사 홈페이지 · 사내 AI 자동화 도구 개발",
@@ -174,37 +174,37 @@ export const about = {
         { label: "웹디자인", items: ["FAH3 헬기 운항관리시스템", "RadWIA", "드론활동관리시스템"] },
         { label: "단독 수행", items: ["회사 내·외부 홈페이지 디자인 및 개발"] },
         { label: "공동 개발", items: ["KIDCA 홈페이지", "충청연구원 홈페이지"] },
-        { label: "전시 기획·참여", items: ["도메인 파악 · 아이템 선정 · 디자인", "전시회 현장 참여"] },
+        { label: "전시 기획·참여", items: ["도메인 파악, 아이템 선정, 디자인", "전시회 현장 참여"] },
       ],
     },
     {
-      period: "2022—2024",
+      period: "2022-2024",
       organization: "주식회사 디자인더한",
       role: "VMD",
-      detail: "통신업계 VMD 업무 · 그래픽 디자인 · 일정과 이슈 정리",
+      detail: "통신업계 VMD 업무, 그래픽 디자인, 일정과 이슈 정리",
     },
     {
       period: "2022",
       organization: "주식회사 카우인큐베이팅",
       role: "주임 · 디자인",
-      detail: "11.6만·5.2만 팔로워 계정 운영 · SNS 광고 콘텐츠 · 팝업 · 요식업 브랜딩 · BI 및 판촉물 디자인",
+      detail: "11.6만·5.2만 팔로워 계정 운영, SNS 광고 콘텐츠, 팝업, 요식업 브랜딩, BI 및 판촉물 디자인",
     },
     {
-      period: "2019.07—2022.02",
+      period: "2019.07-2022.02",
       organization: "대전과학기술대학교 총학생회",
       role: "부장 · 부총학생회장",
       detail: "총학생회 활동을 통해 구성원과 협업하고, 행사와 조직 운영을 담당했습니다.",
     },
   ],
   education: [
-    { period: "2026.09—현재", organization: "국민대학교 소프트웨어융합대학원", detail: "소프트웨어 전공 · 재학" },
-    { period: "2019—2025", organization: "대전과학기술대학교", detail: "유아교육과 졸업" },
-    { period: "2016—2019", organization: "대전예술고등학교", detail: "미술과 졸업" },
+    { period: "2026.09-현재", organization: "국민대학교 소프트웨어융합대학원", detail: "소프트웨어 전공 · 재학" },
+    { period: "2019-2025", organization: "대전과학기술대학교", detail: "유아교육과 졸업" },
+    { period: "2016-2019", organization: "대전예술고등학교", detail: "미술과 졸업" },
   ],
   training: [
-    { period: "2024—2025", organization: "대전그린컴퓨터아트학원", detail: "스마트웹&콘텐츠개발 프론트엔드 과정" },
-    { period: "2024", organization: "강남 그린컴퓨터아트학원", detail: "웹퍼블리싱 & 웹개발 기초 · 42시간" },
-    { period: "2022.02—2022.07", organization: "대전그린컴퓨터아트학원", detail: "편집출판디자인 양성과정 · Illustrator · Photoshop · InDesign · 720시간" },
+    { period: "2024-2025", organization: "대전그린컴퓨터아트학원", detail: "스마트웹&콘텐츠개발 프론트엔드 과정" },
+    { period: "2024", organization: "강남 그린컴퓨터아트학원", detail: "웹퍼블리싱 & 웹개발 기초, 42시간" },
+    { period: "2022.02-2022.07", organization: "대전그린컴퓨터아트학원", detail: "편집출판디자인 양성과정 (Illustrator, Photoshop, InDesign), 720시간" },
   ],
   certifications: [
     "유치원정교사 2급 · 2022",
@@ -238,7 +238,7 @@ ${caseStudies.map((c) => `- ${c.title}: ${c.summary}${c.focus ? ` (구현 포인
 `.trim();
 
 /**
- * 데모용 미리 준비된 Q&A. (실제 Claude API 호출 대신 이 답변을 재생합니다 — 공개 데모 비용 0.)
+ * 데모용 미리 준비된 Q&A. (실제 Claude API 호출 대신 이 답변을 재생합니다 - 공개 데모 비용 0.)
  * assistantContext의 사실에 근거해 작성. 지표를 지어내지 않습니다. TODO로 보강.
  */
 export const demoAnswers: { q: string; a: string }[] = [

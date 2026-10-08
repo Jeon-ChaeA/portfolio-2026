@@ -43,10 +43,10 @@ const lowerBrightness = new Set(["/design/design-02.webp", "/design/design-08.we
 
 // 2024 배치 재현: 전부 같은 크기(scale 1)로 촘촘히 겹쳐 늘어서고,
 // 바깥으로 갈수록 아래로 처지는(왔다갔다) 물결. 2024 CSS 좌표를 정규화해 사용.
-function slot(offset: number) {
+function slot(offset: number, spread = 1) {
   const a = Math.abs(offset);
   if (a > 3) return null;
-  const x = offset === 0 ? 0 : Math.sign(offset) * [0, 235, 465, 695][a];
+  const x = offset === 0 ? 0 : Math.sign(offset) * [0, 235, 465, 695][a] * spread;
   const y = offset === 0 ? 0 : offset < 0 ? [0, 4, 40, 80][a] : [0, 30, 30, 70][a];
   const o = [1, 0.95, 0.85, 0.6][a];
   return { x, y, s: 1, o, z: 10 - a };
@@ -57,8 +57,18 @@ export function Design() {
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [hasFocus, setHasFocus] = useState(false);
+  const [compact, setCompact] = useState(false);
   const dragX = useRef<number | null>(null);
   const didDrag = useRef(false);
+
+  // 모바일에선 카드 간격을 좁혀 2~3장 보이게 (데스크톱은 넓은 물결 유지).
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
   const move = (direction: number) => setActive((current) => (current + direction + artworks.length) % artworks.length);
 
   useEffect(() => {
@@ -74,7 +84,7 @@ export function Design() {
       <div className="design-container mx-auto w-full max-w-[1200px]">
         <div className="design-header mb-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="design-header-text">
-            <h2 className="design-title font-display text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.035em]">
+            <h2 className="design-title font-display text-[clamp(2rem,5.2vw,3.25rem)] font-bold leading-[1.14] tracking-[-0.04em]">
               <RevealText>디자인 아카이브</RevealText>
             </h2>
             <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
@@ -118,7 +128,7 @@ export function Design() {
           >
             {artworks.map((artwork, index) => {
               const offset = ((index - active + artworks.length + artworks.length / 2) % artworks.length) - artworks.length / 2;
-              const p = slot(offset);
+              const p = slot(offset, compact ? 0.56 : 1);
               const visible = p !== null;
               return (
                 <button

@@ -95,7 +95,7 @@ export function AiDemo() {
     >
       <div className="demo-container mx-auto w-full max-w-[1200px]">
         <div className="demo-header mb-8">
-          <h2 className="demo-title font-sans text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
+          <h2 className="demo-title font-sans text-[clamp(2rem,5.2vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.045em]">
             <RevealText>직접 물어보세요</RevealText>
           </h2>
           <p className="demo-intro mt-5 max-w-[48ch] break-keep text-[15px] leading-[1.8] text-muted sm:text-base">
@@ -109,7 +109,7 @@ export function AiDemo() {
               <Sparkle aria-hidden="true" size={16} weight="fill" className="demo-brand-icon shrink-0 text-lamp" />
               <span className="demo-brand-label font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
             </div>
-            <span className="demo-badge flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/65 sm:text-[10px]">
+            <span className="demo-badge flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/75 sm:text-[10px]">
               PREPARED Q&A
             </span>
           </div>
