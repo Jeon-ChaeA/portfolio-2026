@@ -87,6 +87,44 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.hero-headline {
+  border-radius: 0.08em;
+  background-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.hero-headline[data-lamp="on"] {
+  background-color: var(--lamp);
+  color: #171821;
+  box-shadow: 0 0 0 1px var(--lamp);
+}
+
+.hero-headline-copy,
+.hero-headline-on {
+  display: flex;
+  align-items: center;
+  padding-block: 0.12em;
+}
+
+.hero-headline-copy {
+  padding-left: 0.18em;
+  padding-right: 0.035em;
+}
+
+.hero-headline-on {
+  padding-inline: 0.055em;
+  margin-right: 0.18em;
+  border-radius: 0.04em;
+  background-color: #fff;
+  color: var(--accent);
+}
+
+.hero-headline[data-lamp="on"] .hero-headline-on {
+  background-color: #171821;
+  color: var(--lamp);
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
