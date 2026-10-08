@@ -3,16 +3,46 @@ import { archivedWork, caseStudies } from "@/lib/profile";
 import { Reveal, RevealText } from "./Reveal";
 import { WorkArtwork } from "./WorkArtwork";
 
+function CaseMedia({ project }: { project: (typeof caseStudies)[number] }) {
+  if (project.videos && project.videos.length > 0) {
+    return (
+      <ul className="work-videos grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {project.videos.map((clip) => (
+          <li key={clip.src} className="work-clip">
+            <div className="work-clip-frame aspect-video overflow-hidden rounded-xl border border-white/15 bg-[#0d0e12]">
+              <video
+                src={clip.src}
+                poster={clip.poster}
+                controls
+                muted
+                playsInline
+                preload="metadata"
+                aria-label={clip.label}
+                className="work-clip-video h-full w-full object-cover"
+              />
+            </div>
+            <p className="work-clip-label mt-2.5 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
+              <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />
+              {clip.label}
+            </p>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return <WorkArtwork id={project.id} index={project.index} />;
+}
+
 function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
   return (
     <div className="work-details">
-      <div className="work-index flex items-center gap-3 font-mono text-[10px] tracking-[0.09em] text-white/65 sm:text-xs">
+      <div className="work-index flex items-center gap-3 font-mono text-[10px] tracking-[0.09em] text-white/75 sm:text-xs">
         <span className="work-index-num text-lamp">{project.index}</span>
         <span aria-hidden="true" className="work-index-rule h-px w-8 bg-white/25" />
         <span>{project.category}</span>
       </div>
 
-      <h3 className={`work-item-title mt-4 font-bold leading-[1.12] tracking-[-0.035em] text-white ${featured ? "text-[clamp(1.8rem,3vw,2.6rem)]" : "text-[clamp(1.5rem,2.3vw,2rem)]"}`}>
+      <h3 className={`work-item-title mt-4 font-bold leading-[1.12] tracking-[-0.035em] text-white ${featured ? "text-[clamp(1.8rem,3vw,2.6rem)]" : "text-[clamp(1.6rem,2.6vw,2.2rem)]"}`}>
         {project.href ? (
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="work-item-link group/link inline-flex items-baseline gap-2 transition-colors hover:text-lamp focus-visible:text-lamp">
             {project.title}
@@ -21,10 +51,10 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
         ) : project.title}
       </h3>
 
-      <p className="work-summary mt-4 max-w-[58ch] break-keep text-sm leading-[1.8] text-white/75 sm:text-base">{project.summary}</p>
+      <p className="work-summary mt-4 max-w-[56ch] break-keep text-sm leading-[1.8] text-white/75 sm:text-base">{project.summary}</p>
 
       {(project.role || project.focus || project.status) && (
-        <dl className={`work-dl mt-6 border-t border-white/20 pt-4 ${featured ? "space-y-3" : "space-y-2"}`}>
+        <dl className="work-dl mt-6 space-y-3 border-t border-white/20 pt-5">
           {project.role && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/72 sm:text-xs">역할</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-white/85">{project.role}</dd></div>}
           {project.focus && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/72 sm:text-xs">포인트</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-lamp">{project.focus}</dd></div>}
           {project.status && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/72 sm:text-xs">상태</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-white/85">{project.status}</dd></div>}
@@ -36,37 +66,11 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
           {project.stack.map((item) => <li key={item} className="work-stack-chip rounded-full border border-white/25 px-3 py-1.5 font-mono text-[10px] text-white/75 sm:text-xs">{item}</li>)}
         </ul>
       )}
-
-      {project.videos && project.videos.length > 0 && (
-        <ul className="work-clips mt-6 grid grid-cols-2 gap-3">
-          {project.videos.map((clip) => (
-            <li key={clip.src} className="work-clip">
-              <div className="work-clip-frame aspect-video overflow-hidden rounded-lg border border-white/15 bg-[#0d0e12]">
-                <video
-                  src={clip.src}
-                  controls
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={clip.label}
-                  className="work-clip-video h-full w-full object-cover"
-                />
-              </div>
-              <p className="work-clip-label mt-2 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
-                <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />
-                {clip.label}
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </div>
   );
 }
 
 export function Work() {
-  const [featured, ...selected] = caseStudies;
-
   return (
     <section id="work" className="work-section overflow-hidden px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-12" style={{ backgroundColor: "var(--work-bg)" }}>
       <div className="work-container mx-auto w-full max-w-[1200px]">
@@ -77,33 +81,25 @@ export function Work() {
           <p className="work-intro-text mt-6 max-w-[46ch] break-keep text-sm leading-7 text-white/75 sm:text-base">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
         </div>
 
-        {featured && (
-          <Reveal delay={0.12}>
-            <article className="work-feature grid gap-7 border-b border-white/20 pb-11 sm:pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
-              <div className="work-media group lg:col-span-7">
-                <WorkArtwork id={featured.id} index={featured.index} />
-              </div>
-              <div className="work-body lg:col-span-5">
-                <ProjectDetails project={featured} featured />
-              </div>
-            </article>
-          </Reveal>
-        )}
-
-        <div className="work-selected grid gap-x-10 gap-y-12 pt-11 sm:grid-cols-2 sm:pt-14 lg:gap-x-14">
-          {selected.map((project, index) => (
-            <Reveal key={project.id} from="scale" delay={index * 0.06}>
-              <article className="work-item group h-full">
-                <div className="work-media mb-6 overflow-hidden rounded-xl transition-transform duration-500 group-hover:-translate-y-1">
-                  <WorkArtwork id={project.id} index={project.index} />
-                </div>
-                <ProjectDetails project={project} />
-              </article>
-            </Reveal>
-          ))}
+        <div className="work-cases">
+          {caseStudies.map((project, index) => {
+            const mediaRight = index % 2 === 1;
+            return (
+              <Reveal key={project.id} delay={0.04} className="work-case border-t border-white/15 pt-14 first:border-0 first:pt-0 sm:pt-20">
+                <article className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-12">
+                  <div className={`work-media lg:col-span-7 ${mediaRight ? "lg:order-2" : ""}`}>
+                    <CaseMedia project={project} />
+                  </div>
+                  <div className={`work-body lg:col-span-5 ${mediaRight ? "lg:order-1" : ""}`}>
+                    <ProjectDetails project={project} featured={index === 0} />
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
-        <div className="work-archive mt-16 border-t border-white/20 pt-7 sm:mt-20 sm:pt-8">
+        <div className="work-archive mt-16 border-t border-white/20 pt-7 sm:mt-24 sm:pt-8">
           <div className="work-archive-head">
             <h3 className="work-archive-title font-semibold tracking-[-0.02em] text-white">이전 작업 바로가기</h3>
           </div>
