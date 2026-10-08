@@ -18,64 +18,44 @@ export function NavPill() {
   const [active, setActive] = useState("top");
   const nav = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const pendingTarget = useRef<string | null>(null);
+  const lockUntil = useRef(0);
   useEffect(() => {
+    const LINE = 140; // nav 바로 아래 감지선. 이 선을 덮는 섹션이 활성.
     let frame = 0;
-    const updateActive = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const offset = 112;
-        const pendingId = pendingTarget.current;
-        if (pendingId === "top") {
-          if (window.scrollY > offset) {
-            setActive("top");
-            return;
-          }
-          pendingTarget.current = null;
-        } else if (pendingId) {
-          const target = document.getElementById(pendingId);
-          const rect = target?.getBoundingClientRect();
-          if (rect && (rect.top > offset + 16 || rect.bottom < offset)) {
-            setActive(pendingId);
-            return;
-          }
-          pendingTarget.current = null;
+    const compute = () => {
+      frame = 0;
+      if (Date.now() < lockUntil.current) return; // 클릭 직후 스무스 스크롤 동안 선택 유지
+      const doc = document.documentElement;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+        setActive(links.at(-1)?.href.slice(1) ?? "top");
+        return;
+      }
+      if (window.scrollY < 1) {
+        setActive("top");
+        return;
+      }
+      let current = "top";
+      for (const link of links) {
+        const el = document.getElementById(link.href.slice(1));
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= LINE && r.bottom > LINE) {
+          current = link.href.slice(1);
+          break;
         }
-
-        const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-        if (atBottom) {
-          setActive(links.at(-1)?.href.slice(1) ?? "top");
-          return;
-        }
-
-        let current = "top";
-        for (const link of links) {
-          const section = document.getElementById(link.href.slice(1));
-          if (section && section.getBoundingClientRect().top <= offset) current = section.id;
-        }
-        setActive(current);
-      });
+      }
+      setActive(current);
     };
-
-    const initialHash = window.location.hash.slice(1);
-    if (initialHash === "top" || links.some((link) => link.href.slice(1) === initialHash)) {
-      pendingTarget.current = initialHash;
-    }
-    updateActive();
-    window.addEventListener("scroll", updateActive, { passive: true });
-    window.addEventListener("resize", updateActive);
-    const cancelPending = () => {
-      pendingTarget.current = null;
-      updateActive();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(compute);
     };
-    window.addEventListener("wheel", cancelPending, { passive: true });
-    window.addEventListener("touchstart", cancelPending, { passive: true });
+    compute();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateActive);
-      window.removeEventListener("resize", updateActive);
-      window.removeEventListener("wheel", cancelPending);
-      window.removeEventListener("touchstart", cancelPending);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
   useEffect(() => {
@@ -102,7 +82,7 @@ export function NavPill() {
         <a
           href="#top"
           onClick={() => {
-            pendingTarget.current = "top";
+            lockUntil.current = Date.now() + 1000;
             setActive("top");
             setOpen(false);
           }}
@@ -121,7 +101,7 @@ export function NavPill() {
             href={l.href}
             onClick={() => {
               const id = l.href.slice(1);
-              pendingTarget.current = id;
+              lockUntil.current = Date.now() + 1000;
               setActive(id);
             }}
             aria-current={active === l.href.slice(1) ? "location" : undefined}
@@ -136,7 +116,7 @@ export function NavPill() {
         {links.map((link, index) => (
           <a key={link.href} href={link.href} onClick={() => {
             const id = link.href.slice(1);
-            pendingTarget.current = id;
+            lockUntil.current = Date.now() + 1000;
             setActive(id);
             setOpen(false);
           }} aria-current={active === link.href.slice(1) ? "location" : undefined} className={`nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5 ${active === link.href.slice(1) ? "bg-accent text-accent-fg" : ""}`}>
