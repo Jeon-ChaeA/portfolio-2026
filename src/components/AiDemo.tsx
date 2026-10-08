@@ -97,7 +97,7 @@ export function AiDemo() {
         <div className="demo-header mb-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
           <div>
             <p className="demo-eyebrow mb-4 font-mono text-xs tracking-[0.06em] text-accent">DEMO / INTERACTIVE</p>
-            <h2 className="demo-title font-display text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.035em]">
+            <h2 className="demo-title font-sans text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
               <RevealText>직접 물어보세요</RevealText>
             </h2>
           </div>
