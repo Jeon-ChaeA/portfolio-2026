@@ -116,7 +116,7 @@ body {
   padding-inline: 0.055em;
   margin-right: 0.18em;
   border-radius: 0.04em;
-  background-color: #fff;
+  background-color: var(--bg);
   color: var(--accent);
 }
 
