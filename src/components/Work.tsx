@@ -2,6 +2,7 @@ import { ArrowUpRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
 import { archivedWork, caseStudies } from "@/lib/profile";
 import { Reveal, RevealText } from "./Reveal";
 import { WorkArtwork } from "./WorkArtwork";
+import { DemoVideo } from "./DemoVideo";
 
 function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
   return (
@@ -37,11 +38,20 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
         </ul>
       )}
 
-      {project.videoNote && (
-        <div className="work-videonote mt-5 inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-2 font-mono text-[10px] tracking-[0.04em] text-white/75 sm:text-xs">
-          <PlayCircle aria-hidden="true" size={16} className="work-videonote-icon text-lamp" />
-          {project.videoNote}
-        </div>
+      {project.videos && project.videos.length > 0 && (
+        <ul className="work-clips mt-6 grid grid-cols-2 gap-3">
+          {project.videos.map((clip) => (
+            <li key={clip.src} className="work-clip">
+              <div className="work-clip-frame aspect-video overflow-hidden rounded-lg border border-white/15 bg-[#0d0e12]">
+                <DemoVideo src={clip.src} label={clip.label} className="work-clip-video h-full w-full object-cover" />
+              </div>
+              <p className="work-clip-label mt-2 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
+                <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />
+                {clip.label}
+              </p>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

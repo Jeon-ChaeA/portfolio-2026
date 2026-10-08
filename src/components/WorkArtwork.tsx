@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DemoVideo } from "./DemoVideo";
 
 const artwork = {
   "portfolio-2024": { eyebrow: "PERSONAL ARCHIVE", caption: "DESIGN · INTERACTION · CODE" },
@@ -7,12 +8,19 @@ const artwork = {
 } as const;
 
 /** Uses the real portfolio capture where available; other covers identify the work without faking product UI. */
-export function WorkArtwork({ id, index }: { id: string; index: string }) {
+export function WorkArtwork({ id, index, videos }: { id: string; index: string; videos?: { src: string; label: string }[] }) {
   const piece = artwork[id as keyof typeof artwork] ?? artwork["side-project"];
+  const cover = videos?.[0];
 
   return (
-    <div className={`work-artwork group relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${id === "portfolio-2024" ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
-      {id === "portfolio-2024" ? (
+    <div className={`work-artwork group relative isolate aspect-[16/10] overflow-hidden rounded-xl border border-white/10 ${cover ? "bg-[#0d0e12]" : id === "portfolio-2024" ? "bg-[#d5d5d5]" : "bg-[#efeee9] text-[#17181c]"}`}>
+      {cover ? (
+        <DemoVideo
+          src={cover.src}
+          label={cover.label}
+          className="work-artwork-video absolute inset-0 h-full w-full object-cover transition-transform duration-[800ms] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      ) : id === "portfolio-2024" ? (
         <Image
           src="/work/portfolio-2024.jpg"
           alt="2024 포트폴리오의 메인 화면과 프로젝트 모음"

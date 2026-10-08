@@ -35,6 +35,7 @@ export type CaseStudy = {
   focus?: string;
   status?: string;
   videoNote?: string;
+  videos?: { src: string; label: string }[];
   stack: string[];
   image: string;
   imageAlt: string;
@@ -62,9 +63,12 @@ export const caseStudies: CaseStudy[] = [
     title: "회사 홈페이지 · 사내 AI 자동화",
     category: "IN-HOUSE / WEB & AI AUTOMATION",
     summary:
-      "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 저장소를 우선 연결하고, 직원 계정이 필요한 포털은 별도 녹화 영상으로 보여줄 예정입니다.",
-    status: "사내 프로젝트 · 직원 포털은 계정 접근 필요",
-    videoNote: "직원 포털 데모 영상 · 녹화 후 추가",
+      "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 직원 계정이 필요한 포털은 데모 영상으로 직접 담았습니다.",
+    status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
+    videos: [
+      { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기" },
+      { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능" },
+    ],
     stack: [],
     image: "",
     imageAlt: "",
