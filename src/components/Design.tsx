@@ -181,12 +181,12 @@ export function Design() {
                 onClick={() => setIsPaused((paused) => !paused)}
                 aria-label={isPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"}
                 title={isPaused ? "자동 넘김 시작" : "자동 넘김 멈춤"}
-                className="design-pause flex size-10 items-center justify-center rounded-full border border-border font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="design-pause flex size-11 items-center justify-center rounded-full border border-border font-mono text-xs text-muted transition-colors hover:border-accent hover:bg-accent hover:text-accent-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
                 {isPaused ? "▶" : "Ⅱ"}
               </button>
-              <button type="button" onClick={() => move(-1)} aria-label="이전 디자인" className="design-prev flex size-10 items-center justify-center rounded-full border border-border text-lg transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
-              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="design-next flex size-10 items-center justify-center rounded-full bg-accent text-lg text-accent-fg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
+              <button type="button" onClick={() => move(-1)} aria-label="이전 디자인" className="design-prev flex size-11 items-center justify-center rounded-full border border-border text-lg transition-colors hover:border-accent hover:bg-accent hover:text-accent-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">←</button>
+              <button type="button" onClick={() => move(1)} aria-label="다음 디자인" className="design-next flex size-11 items-center justify-center rounded-full bg-accent text-lg text-accent-fg transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">→</button>
             </div>
           </div>
         </div>

@@ -49,12 +49,12 @@ export function About() {
           <ol className="about-proof-list border-y border-border">
             {about.strengths.map((item, index) => (
               <li key={item.label} className="about-proof-item grid gap-x-5 gap-y-3 border-b border-border py-6 last:border-b-0 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:items-start sm:py-7 lg:grid-cols-[4rem_minmax(12rem,0.8fr)_minmax(0,1.5fr)_12rem] lg:items-center lg:gap-x-8">
-                <span className="about-proof-index row-span-2 font-mono text-sm tabular-nums text-accent sm:row-span-1">0{index + 1}</span>
+                <span className="about-proof-index row-span-2 font-mono text-sm tabular-nums text-muted sm:row-span-1">0{index + 1}</span>
                 <div className="about-proof-name">
                   <h4 className="about-proof-name-title text-lg font-semibold tracking-[-0.025em] sm:text-xl">{item.title}</h4>
                 </div>
                 <p className="about-proof-description break-keep text-sm leading-[1.8] text-muted sm:col-start-2 sm:text-[15px] lg:col-start-auto">{item.description}</p>
-                <span className="about-proof-source font-mono text-[9px] tracking-[0.06em] text-accent sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}</span>
+                <span className="about-proof-source font-mono text-[9px] tracking-[0.06em] text-muted sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}</span>
               </li>
             ))}
           </ol>
@@ -75,7 +75,7 @@ export function About() {
                 {about.career.map((item) => (
                   <li key={item.organization} className="about-career-item relative grid gap-1 pb-6 pl-5 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-x-4">
                     <span aria-hidden="true" className="about-career-marker absolute -left-[4px] top-1.5 size-2 rounded-full bg-accent ring-4 ring-bg" />
-                    <span className="about-career-period font-mono text-[10px] tabular-nums tracking-[0.04em] text-accent sm:pt-1">{item.period}</span>
+                    <span className="about-career-period font-mono text-[10px] tabular-nums tracking-[0.04em] text-muted sm:pt-1">{item.period}</span>
                     <div>
                       <p className="about-career-org font-semibold tracking-[-0.02em]">{item.organization}<span className="about-career-role ml-2 text-sm font-normal text-muted">{item.role}</span></p>
                       <p className="about-career-detail mt-1.5 break-keep text-sm leading-6 text-muted">{item.detail}</p>
@@ -83,7 +83,7 @@ export function About() {
                         <dl className="about-career-highlights mt-4 space-y-3 border-t border-border pt-3">
                           {item.highlights.map((highlight) => (
                             <div key={highlight.label} className="about-highlight-row grid gap-1 sm:grid-cols-[5.25rem_minmax(0,1fr)] sm:gap-3">
-                              <dt className="about-highlight-label font-mono text-[9px] tracking-[0.04em] text-accent sm:pt-0.5">{highlight.label}</dt>
+                              <dt className="about-highlight-label font-mono text-[9px] tracking-[0.04em] text-muted sm:pt-0.5">{highlight.label}</dt>
                               <dd>
                                 <ul className="about-highlight-list space-y-1">
                                   {highlight.items.map((value) => <li key={value} className="about-highlight-item break-keep text-sm leading-6 text-muted">{value}</li>)}
@@ -124,7 +124,7 @@ export function About() {
                   </h4>
                   <ul className="about-training-list space-y-3">
                     {about.training.map((item) => (
-                      <li key={item.organization} className="about-training-item border-t border-border pt-3">
+                      <li key={`${item.organization}-${item.period}`} className="about-training-item border-t border-border pt-3">
                         <p className="about-training-period font-mono text-[10px] tabular-nums text-muted">{item.period}</p>
                         <p className="about-training-org mt-1 text-sm font-medium">{item.organization}</p>
                         <p className="about-training-detail mt-1 text-xs leading-5 text-muted">{item.detail}</p>

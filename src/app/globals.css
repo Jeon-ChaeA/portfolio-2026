@@ -6,7 +6,7 @@
   --bg-elev: #ffffff; /* 카드·입력 표면 */
   --fg: #121318; /* 주 텍스트 (살짝 블루 블랙) */
   --muted: #585862;
-  --faint: #9a9aa3;
+  --faint: #6f6f78;
   --border: rgba(18, 19, 24, 0.1);
   --border-strong: rgba(18, 19, 24, 0.2);
   --accent: #4263eb; /* 라이트·다크 공통 브랜드 블루 */
@@ -24,7 +24,7 @@
   --bg-elev: #1e1d24;
   --fg: #f4f2ec;
   --muted: rgba(244, 242, 236, 0.62);
-  --faint: rgba(244, 242, 236, 0.4);
+  --faint: rgba(244, 242, 236, 0.58);
   --border: rgba(255, 255, 255, 0.12);
   --border-strong: rgba(255, 255, 255, 0.24);
   --accent: #4263eb;
@@ -42,7 +42,7 @@
     --bg-elev: #1e1d24;
     --fg: #f4f2ec;
     --muted: rgba(244, 242, 236, 0.62);
-    --faint: rgba(244, 242, 236, 0.4);
+    --faint: rgba(244, 242, 236, 0.58);
     --border: rgba(255, 255, 255, 0.12);
     --border-strong: rgba(255, 255, 255, 0.24);
     --accent: #4263eb;
@@ -151,10 +151,12 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .rise {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

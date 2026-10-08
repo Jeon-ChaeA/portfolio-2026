@@ -46,6 +46,7 @@ export function AiDemo() {
   const [question, setQuestion] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
   const [shown, setShown] = useState("");
+  const [announcement, setAnnouncement] = useState("");
   const [evidence, setEvidence] = useState<EvidenceLink | null>(null);
   const fullRef = useRef("");
 
@@ -57,6 +58,7 @@ export function AiDemo() {
     fullRef.current = findAnswer(text);
     setEvidence(findEvidence(text));
     setShown("");
+    setAnnouncement("");
     setPhase("thinking");
   }
 
@@ -73,6 +75,7 @@ export function AiDemo() {
     const full = fullRef.current;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(full);
+      setAnnouncement(full);
       setPhase("done");
       return;
     }
@@ -82,6 +85,7 @@ export function AiDemo() {
       setShown(full.slice(0, i));
       if (i >= full.length) {
         clearInterval(id);
+        setAnnouncement(full);
         setPhase("done");
       }
     }, 16);
@@ -140,7 +144,7 @@ export function AiDemo() {
                 type="submit"
                 disabled={busy || !question.trim()}
                 aria-label="질문 보내기"
-                className="demo-send flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg transition-transform active:scale-95"
+                className="demo-send flex size-11 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg transition-transform active:scale-95"
               >
                 <ArrowUp size={18} weight="bold" />
               </button>
@@ -156,7 +160,7 @@ export function AiDemo() {
                   ask(q);
                 }}
                 disabled={busy}
-                className="demo-sample min-h-9 rounded-full border border-border px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-40"
+                className="demo-sample min-h-11 rounded-full border border-border px-3 font-mono text-xs text-muted transition-colors hover:border-accent hover:bg-accent hover:text-accent-fg disabled:opacity-40"
               >
                 {q}
               </button>
@@ -166,15 +170,15 @@ export function AiDemo() {
           {/* 응답: 생각중(스켈레톤) / 답변(타이핑) / 빈 상태 */}
           <div className="demo-response mt-6 border-t border-border pt-6">
             {phase === "thinking" ? (
-              <div className="demo-skeleton space-y-2.5" aria-live="polite">
+              <div className="demo-skeleton space-y-2.5" aria-hidden="true">
                 <div className="demo-skeleton-bar h-3 w-3/4 animate-pulse rounded bg-border-strong" />
                 <div className="demo-skeleton-bar h-3 w-full animate-pulse rounded bg-border-strong" />
                 <div className="demo-skeleton-bar h-3 w-5/6 animate-pulse rounded bg-border-strong" />
               </div>
             ) : shown ? (
-              <div aria-live="polite">
-                <div className="demo-answer-label mb-2 flex items-center gap-1.5 font-mono text-xs text-accent">
-                  <Sparkle size={13} weight="fill" />
+              <div>
+                <div className="demo-answer-label mb-2 flex items-center gap-1.5 font-mono text-xs text-fg">
+                  <Sparkle size={13} weight="fill" className="text-accent" />
                   어시스턴트
                 </div>
                 <p className="demo-answer whitespace-pre-wrap break-keep leading-[1.8] text-fg">
@@ -188,7 +192,7 @@ export function AiDemo() {
                     href={evidence.href}
                     target={evidence.external ? "_blank" : undefined}
                     rel={evidence.external ? "noreferrer" : undefined}
-                    className="demo-evidence mt-4 inline-flex min-h-9 items-center gap-2 rounded-full border border-accent/30 px-3 text-xs font-medium text-accent transition-colors hover:border-accent hover:bg-accent/5"
+                    className="demo-evidence mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-accent bg-accent px-3 text-xs font-medium text-accent-fg transition-colors hover:border-accent-hover hover:bg-accent-hover"
                   >
                     근거 보기 · {evidence.label}
                     {evidence.external && <span aria-hidden="true">↗</span>}
@@ -202,6 +206,9 @@ export function AiDemo() {
             )}
           </div>
           </div>
+          <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {announcement}
+          </p>
 
           <aside className="demo-inspector flex flex-col rounded-xl border border-white/20 p-5 sm:p-6">
             <div className="demo-inspector-heading">

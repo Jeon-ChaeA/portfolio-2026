@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { profile } from "@/lib/profile";
 import { NavPill } from "@/components/NavPill";
-import { CircleBadge } from "@/components/CircleBadge";
 import { LampStage } from "@/components/LampStage";
 import { Parallax } from "@/components/Parallax";
 
@@ -56,7 +55,7 @@ export function Hero() {
         <span>
           <strong className="hero-name font-sans text-[15px] font-semibold tracking-normal text-fg sm:text-base">전채아</strong>
           <br />
-          PRODUCT ENGINEER
+          WEB / AI / AUTOMATION
         </span>
         <span className="hero-corner-meta text-right">
           2026
@@ -97,7 +96,7 @@ export function Hero() {
           >
             {profile.tagline.split(/(디자인 경험|실제로 쓰이는 AI 제품|기획부터 구현과 배포|전채아)/g).map((text, index) =>
               index % 2 === 1 ? (
-                <strong key={index} className={`hero-tagline-em font-semibold ${text === profile.name ? "text-accent" : "text-fg"}`}>
+                  <strong key={index} className={`hero-tagline-em font-semibold ${text === profile.name ? "text-fg underline decoration-accent decoration-2 underline-offset-4" : "text-fg"}`}>
                   {text}
                 </strong>
               ) : text,
@@ -110,14 +109,14 @@ export function Hero() {
           >
             <a
               href="#work"
-              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
+              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-fg hover:decoration-accent sm:text-base"
             >
               작업 보기
               <span aria-hidden="true" className="hero-cta-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
             </a>
             <a
               href="#demo"
-              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-base"
+              className="hero-cta group inline-flex min-h-12 items-center gap-2.5 text-[15px] font-medium leading-6 tracking-[-0.015em] text-fg underline decoration-border-strong underline-offset-8 transition-colors hover:text-fg hover:decoration-accent sm:text-base"
             >
               AI 데모 써보기
               <span aria-hidden="true" className="hero-cta-arrow transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none">↗</span>
@@ -133,15 +132,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* 하단 코너 라벨 (F) */}
-      <div className="hero-corner hero-corner-bottom mx-auto flex w-full max-w-[1280px] items-center justify-end font-mono text-[11px] tracking-wide text-muted">
-        <span>01</span>
-      </div>
-
-      <CircleBadge
-        id="hero-badge"
-        className="hero-badge absolute bottom-16 right-8 hidden text-fg/60 xl:block"
-      />
     </section>
   );
 }
