@@ -8,7 +8,7 @@ export const profile = {
   name: "전채아",
   nameEn: "Chae A Jeon",
   // 한 줄 포지셔닝. 바꾸되 15단어 이내로.
-  role: "웹·AI 엔지니어",
+  role: "웹 풀스택 엔지니어",
   // 히어로 서브 카피 (20단어 이내).
   tagline:
     "아이디어를 직접 구현해 실제로 쓰이는 제품으로 만듭니다.\n프론트엔드와 AI 자동화, 디자인까지 혼자 연결하는 엔지니어 전채아입니다.",
@@ -50,9 +50,9 @@ export const caseStudies: CaseStudy[] = [
     title: "사내 업무 포털 · AI 자동화",
     category: "IN-HOUSE / FULL-STACK PORTAL",
     summary:
-      "전자결재·근태·자산·조직을 한 곳에서 처리하는 사내 그룹웨어를 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송으로 반복 업무를 줄였고, Anthropic·Google AI SDK를 서버에 연동했습니다. 같은 기간 회사 내·외부 홈페이지도 단독으로 디자인·개발했습니다.",
+      "사내 전 직원이 쓰는 그룹웨어를 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. 공지·근태·전자결재·자산·조직 등 10개 모듈과 품의·출장보고·공문·계약·발주·견적 등 결재·문서 10여 종을 담았고, 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송으로 반복 업무를 줄였습니다. 공지·뉴스 글 초안 작성과 PDF 문서 요약은 Anthropic·Google AI SDK로 구현했고, 같은 기간 회사 내·외부 홈페이지도 단독으로 만들었습니다.",
     role: "기획·UI·프론트엔드·백엔드 단독 (pnpm 모노레포)",
-    focus: "출장 교통비 자동계산 · 결재·일정 알림 자동 발송 · 4단계 권한 인증",
+    focus: "전 직원 사용 · 10개 모듈 · 교통비 자동계산 · 공지 초안·PDF 요약 AI",
     status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
     videos: [
       { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능", poster: "/work/employee-portal-automation-poster.jpg" },
@@ -159,14 +159,14 @@ export const about = {
   lead: "설계한 화면을 직접 구현해 작동하게 만듭니다",
   body: [
     "시버리솔루션스에서 16개월째 회사 내·외부 홈페이지를 혼자 기획·디자인·개발하고, 전자결재·근태·자산을 아우르는 사내 그룹웨어를 프론트엔드·백엔드 단독으로 만들었습니다. 앞서 모두텍에서는 ETRI·KAIST 등 시스템 7종의 웹을 퍼블리싱했습니다.",
-    "온라인 강의로 HTML·CSS를 익혀 직접 웹을 만들기 시작했고, React·TypeScript로 인터랙션과 공공 API 연동까지 구현하는 프론트엔드로 범위를 넓혔습니다. 이 포트폴리오도 Next.js와 React Three Fiber로 직접 설계하고 구현했습니다.",
+    "React·TypeScript로 인터랙션과 공공 API 연동을 구현하고, Node·Express·PostgreSQL로 백엔드까지 직접 다룹니다. 이 포트폴리오도 Next.js와 React Three Fiber로 설계·구현했고, HTML·CSS부터 독학으로 시작해 지금의 풀스택 범위까지 스스로 넓혀왔습니다.",
     "미술 전공과 VMD·그래픽 디자인 경험 덕분에 구현할 화면을 직접 디자인하는 것까지 혼자 해결합니다. 디자인 의도를 바로 코드로 옮기고, 팀 프로젝트에서는 Git으로 통합하며 서비스를 끝까지 완성합니다.",
   ],
   strengths: [
     {
       label: "FULL-STACK · AI",
       title: "제품을 프론트엔드부터 백엔드까지 혼자 만듭니다",
-      description: "전자결재·근태·자산·조직을 한 곳에서 처리하는 사내 그룹웨어를 React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 혼자 구현했습니다. 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송을 만들고, 반복 문서·결재 업무를 보조하도록 Anthropic·Google AI SDK를 서버에 직접 연동했습니다.",
+      description: "사내 전 직원이 쓰는 그룹웨어(10개 모듈)를 React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 혼자 구현했습니다. 출장 교통비 자동계산(네이버 지도·오피넷 유가 API)과 결재·일정 알림 자동 발송을 만들고, 공지·뉴스 글 초안 작성과 PDF 문서 요약은 Anthropic·Google AI SDK로 구현했습니다.",
       proof: "포털 데모 보기",
       href: "#work",
     },
@@ -271,7 +271,7 @@ export const assistantContext = `
 [후보자 요약]
 - 포지션: ${profile.role}
 - 한 줄 소개: ${profile.tagline}
-- 핵심 분야: 프론트엔드 구현(React·TypeScript·Next.js), 인터랙션, 반응형 웹, 사내 그룹웨어 풀스택 개발(React·Express·PostgreSQL, AI SDK 연동), UI 디자인.
+- 핵심 분야: 프론트엔드 구현(React·TypeScript·Next.js), 인터랙션, 반응형 웹, 사내 그룹웨어 풀스택 개발(React·Express·PostgreSQL, 공지 초안·PDF 요약 AI 기능 포함), UI 디자인.
 - 현재 포트폴리오 기술: Next.js, React, TypeScript, Tailwind CSS, Motion, React Three Fiber.
 
 [경력]
@@ -308,7 +308,7 @@ export const demoAnswers: DemoAnswer[] = [
   },
   {
     q: "사내 포털(그룹웨어)은 어떻게 혼자 만들었나요?",
-    a: "전자결재·근태·자산·조직을 한 화면에서 처리하는 사내 그룹웨어를 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 구성하고, JWT 기반 4단계 권한으로 관리자·직원 포털을 분리했습니다. 출장 교통비는 거주지 주소·차량 유종을 받아 네이버 지도 거리와 오피넷 유가로 자동 계산하고, 일정·결재·연차 이벤트는 이메일·알림·팝업으로 자동 발송합니다. 반복 문서·결재 업무를 보조하도록 Anthropic·Google AI SDK도 서버에 연동했습니다.",
+    a: "사내 전 직원이 쓰는 그룹웨어로, 공지·근태·전자결재·자산·조직 등 10개 모듈과 결재·문서 10여 종을 기획부터 프론트엔드·백엔드까지 혼자 만들었습니다. React 19·Express 5·PostgreSQL(Drizzle ORM) 모노레포로 구성하고, JWT 기반 4단계 권한으로 관리자·직원 포털을 분리했습니다. 출장 교통비는 거주지 주소·차량 유종을 받아 네이버 지도 거리와 오피넷 유가로 자동 계산해 수기로는 10분 가까이 걸리던 계산을 수초로 줄였고, 일정·결재·연차 이벤트는 이메일·알림·팝업으로 자동 발송합니다. 공지·뉴스 글 초안 작성과 PDF 문서 요약은 Anthropic·Google AI SDK로 구현했습니다.",
     evidence: { label: "포털 데모 보기", href: "#work" },
   },
   {
