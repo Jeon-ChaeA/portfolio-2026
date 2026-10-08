@@ -63,8 +63,20 @@ export const caseStudies: CaseStudy[] = [
     imageAlt: "",
   },
   {
-    id: "portfolio-2024",
+    id: "side-project",
     index: "02",
+    title: "사이드 프로젝트",
+    category: "INDEPENDENT / IN PROGRESS",
+    summary:
+      "현재 사이드 프로젝트를 진행하고 있습니다. 프로젝트의 문제와 사용자, 공개 가능한 화면이 정리되면 사례 설명과 링크를 추가합니다.",
+    status: "진행 중",
+    stack: [],
+    image: "",
+    imageAlt: "",
+  },
+  {
+    id: "portfolio-2024",
+    index: "03",
     title: "포트폴리오 2024",
     category: "PERSONAL / INTERACTIVE WEB",
     summary:
@@ -76,18 +88,6 @@ export const caseStudies: CaseStudy[] = [
     imageAlt: "2024 포트폴리오의 램프가 있는 메인 화면과 페이지 구성",
     href: "https://jeon-chaea.github.io/portfolio-2024/",
   },
-  {
-    id: "side-project",
-    index: "03",
-    title: "사이드 프로젝트",
-    category: "INDEPENDENT / IN PROGRESS",
-    summary:
-      "현재 사이드 프로젝트를 진행하고 있습니다. 프로젝트의 문제와 사용자, 공개 가능한 화면이 정리되면 사례 설명과 링크를 추가합니다.",
-    status: "진행 중",
-    stack: [],
-    image: "",
-    imageAlt: "",
-  },
 ];
 
 export const archivedWork = [
@@ -97,6 +97,12 @@ export const archivedWork = [
   { title: "Class101 UI 재현", category: "INTERFACE STUDY", href: "https://jeon-chaea.github.io/Class101_clone/index.html" },
   { title: "HomeCheck UI 재현", category: "INTERFACE STUDY", href: "https://jeon-chaea.github.io/homeCheck_clone/" },
   { title: "Movie Box UI 재현", category: "INTERFACE STUDY", href: "https://cozy-brioche-0efd54.netlify.app/" },
+  { title: "AI Builder Challenge", category: "AI / HACKATHON", href: "https://github.com/Jeon-ChaeA/AI-BUILDER-CHALLENGE" },
+  { title: "React 블로그", category: "REACT APP", href: "https://jeon-chaea.github.io/blog_react/" },
+  { title: "PetStory", category: "REACT APP", href: "https://github.com/Jeon-ChaeA/petstory_react" },
+  { title: "Agency 랜딩 클론", category: "INTERFACE STUDY", href: "https://jeon-chaea.github.io/Agency_clone/" },
+  { title: "Google 클론", category: "INTERFACE STUDY", href: "https://jeon-chaea.github.io/googleChrome_clone/" },
+  { title: "캘린더", category: "VANILLA JS", href: "https://jeon-chaea.github.io/calender/" },
 ];
 
 export type InterfaceStudy = {
