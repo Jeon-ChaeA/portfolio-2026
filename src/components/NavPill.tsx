@@ -57,6 +57,11 @@ export function NavPill() {
       });
     };
 
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash === "top" || links.some((link) => link.href.slice(1) === initialHash)) {
+      pendingTarget.current = initialHash;
+      setActive(initialHash);
+    }
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
     window.addEventListener("resize", updateActive);
