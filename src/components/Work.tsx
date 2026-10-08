@@ -2,7 +2,6 @@ import { ArrowUpRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
 import { archivedWork, caseStudies } from "@/lib/profile";
 import { Reveal, RevealText } from "./Reveal";
 import { WorkArtwork } from "./WorkArtwork";
-import { DemoVideo } from "./DemoVideo";
 
 function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
   return (
@@ -43,7 +42,15 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
           {project.videos.map((clip) => (
             <li key={clip.src} className="work-clip">
               <div className="work-clip-frame aspect-video overflow-hidden rounded-lg border border-white/15 bg-[#0d0e12]">
-                <DemoVideo src={clip.src} label={clip.label} className="work-clip-video h-full w-full object-cover" />
+                <video
+                  src={clip.src}
+                  controls
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label={clip.label}
+                  className="work-clip-video h-full w-full object-cover"
+                />
               </div>
               <p className="work-clip-label mt-2 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.06em] text-white/75 sm:text-[11px]">
                 <PlayCircle aria-hidden="true" size={14} className="work-clip-icon text-lamp" />

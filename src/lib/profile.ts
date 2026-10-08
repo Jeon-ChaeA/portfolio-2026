@@ -66,8 +66,8 @@ export const caseStudies: CaseStudy[] = [
       "회사 홈페이지와 사내 AI 자동화 도구를 하나의 프로젝트로 소개합니다. 직원 계정이 필요한 포털은 데모 영상으로 직접 담았습니다.",
     status: "사내 프로젝트, 직원 포털은 계정 접근 필요",
     videos: [
-      { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기" },
       { src: "/work/employee-portal-automation.mp4", label: "사내 AI 자동화 기능" },
+      { src: "/work/employee-portal-overview.mp4", label: "직원 포털 둘러보기" },
     ],
     stack: [],
     image: "",
