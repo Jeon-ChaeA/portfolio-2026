@@ -140,7 +140,7 @@ export function AiDemo() {
                 type="submit"
                 disabled={busy || !question.trim()}
                 aria-label="질문 보내기"
-                className="demo-send flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg transition-transform active:scale-95 disabled:opacity-40"
+                className="demo-send flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-fg transition-transform active:scale-95"
               >
                 <ArrowUp size={18} weight="bold" />
               </button>
