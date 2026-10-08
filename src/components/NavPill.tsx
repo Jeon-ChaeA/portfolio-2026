@@ -60,7 +60,6 @@ export function NavPill() {
     const initialHash = window.location.hash.slice(1);
     if (initialHash === "top" || links.some((link) => link.href.slice(1) === initialHash)) {
       pendingTarget.current = initialHash;
-      setActive(initialHash);
     }
     updateActive();
     window.addEventListener("scroll", updateActive, { passive: true });
@@ -126,7 +125,7 @@ export function NavPill() {
               setActive(id);
             }}
             aria-current={active === l.href.slice(1) ? "location" : undefined}
-            className={`nav-link hidden min-h-11 items-center rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 sm:flex ${active === l.href.slice(1) ? "bg-accent/10 font-semibold text-accent" : ""}`}
+            className={`nav-link hidden min-h-11 items-center rounded-full px-3 py-1.5 transition-colors hover:bg-fg/5 sm:flex ${active === l.href.slice(1) ? "bg-accent font-semibold text-accent-fg" : ""}`}
           >
             {l.label}
           </a>
@@ -140,9 +139,9 @@ export function NavPill() {
             pendingTarget.current = id;
             setActive(id);
             setOpen(false);
-          }} aria-current={active === link.href.slice(1) ? "location" : undefined} className={`nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5 ${active === link.href.slice(1) ? "bg-accent/10 text-accent" : ""}`}>
+          }} aria-current={active === link.href.slice(1) ? "location" : undefined} className={`nav-menu-link flex min-h-12 items-center justify-between rounded-xl px-4 text-sm hover:bg-fg/5 ${active === link.href.slice(1) ? "bg-accent text-accent-fg" : ""}`}>
             <span>{["작업", "디자인", "AI 데모", "소개", "연락처"][index]}</span>
-            <span className={`nav-menu-label font-mono text-xs ${active === link.href.slice(1) ? "text-accent" : "text-muted"}`}>{link.label}</span>
+            <span className={`nav-menu-label font-mono text-xs ${active === link.href.slice(1) ? "text-accent-fg" : "text-muted"}`}>{link.label}</span>
           </a>
         ))}
       </div>

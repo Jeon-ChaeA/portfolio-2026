@@ -18,7 +18,7 @@ function CaseMedia({ project }: { project: (typeof caseStudies)[number] }) {
                   controls
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   aria-label={clip.label}
                   className="work-clip-video h-full w-full object-cover"
                 />
@@ -35,7 +35,7 @@ function CaseMedia({ project }: { project: (typeof caseStudies)[number] }) {
   );
 }
 
-function ProjectDetails({ project, featured = false }: { project: (typeof caseStudies)[number]; featured?: boolean }) {
+function ProjectDetails({ project }: { project: (typeof caseStudies)[number] }) {
   return (
     <div className="work-details">
       <div className="work-index flex items-center gap-3 font-mono text-[10px] tracking-[0.09em] text-white/75 sm:text-xs">
@@ -44,11 +44,11 @@ function ProjectDetails({ project, featured = false }: { project: (typeof caseSt
         <span>{project.category}</span>
       </div>
 
-      <h3 className={`work-item-title mt-4 font-bold leading-[1.12] tracking-[-0.035em] text-white ${featured ? "text-[clamp(1.8rem,3vw,2.6rem)]" : "text-[clamp(1.6rem,2.6vw,2.2rem)]"}`}>
+      <h3 className="work-item-title mt-4 text-[clamp(1.6rem,2.6vw,2.2rem)] font-bold leading-[1.12] tracking-[-0.035em] text-white">
         {project.href ? (
-          <a href={project.href} target="_blank" rel="noopener noreferrer" className="work-item-link group/link inline-flex items-baseline gap-2 transition-colors hover:text-lamp focus-visible:text-lamp">
+            <a href={project.href} target="_blank" rel="noopener noreferrer" className="work-item-link group/link inline-flex items-baseline gap-2 transition-colors hover:text-lamp focus-visible:text-lamp">
             {project.title}
-            <ArrowUpRight aria-hidden="true" size={featured ? 22 : 18} className="work-item-arrow shrink-0 text-white/72 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-hover/link:text-lamp" />
+            <ArrowUpRight aria-hidden="true" size={18} className="work-item-arrow shrink-0 text-white/72 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-hover/link:text-lamp" />
           </a>
         ) : project.title}
       </h3>
@@ -80,7 +80,7 @@ export function Work() {
           <h2 className="work-title font-sans max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.055em]">
             <RevealText>주요<br className="work-title-break sm:hidden" /> 프로젝트<span className="work-title-dot text-lamp">.</span></RevealText>
           </h2>
-          <p className="work-intro-text mt-6 max-w-[46ch] break-keep text-sm leading-7 text-white/75 sm:text-base">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
+          <p className="work-intro-text mt-6 max-w-[46ch] break-keep text-sm leading-7 text-white/75 sm:text-base">개인 인터랙션 웹부터 사내 제품과 진행 중인 프로젝트까지, 역할과 구현 내용을 사례별로 소개합니다.</p>
         </div>
 
         <div className="work-cases">
@@ -93,7 +93,7 @@ export function Work() {
                     <CaseMedia project={project} />
                   </div>
                   <div className={`work-body lg:col-span-5 ${mediaRight ? "lg:order-1" : ""}`}>
-                    <ProjectDetails project={project} featured={index === 0} />
+                    <ProjectDetails project={project} />
                   </div>
                 </article>
               </Reveal>
