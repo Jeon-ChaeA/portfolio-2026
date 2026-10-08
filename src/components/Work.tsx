@@ -53,6 +53,8 @@ function ProjectDetails({ project }: { project: (typeof caseStudies)[number] }) 
         ) : project.title}
       </h3>
 
+      <CaseVideos project={project} />
+
       <p className="work-summary mt-4 max-w-[56ch] break-keep text-sm leading-[1.8] text-white/75 sm:text-base">{project.summary}</p>
 
       {(project.role || project.focus || project.status) && (
@@ -62,8 +64,6 @@ function ProjectDetails({ project }: { project: (typeof caseStudies)[number] }) 
           {project.status && <div className="work-dl-row grid grid-cols-[3.5rem_1fr] gap-3 sm:grid-cols-[4rem_1fr] sm:gap-4"><dt className="work-dl-label font-mono text-[10px] tracking-[0.06em] text-white/72 sm:text-xs">상태</dt><dd className="work-dl-value break-keep text-sm leading-[1.7] text-white/85">{project.status}</dd></div>}
         </dl>
       )}
-
-      <CaseVideos project={project} />
 
       {project.stack.length > 0 && (
         <ul className="work-stack mt-5 flex flex-wrap gap-2" aria-label="사용 기술">
