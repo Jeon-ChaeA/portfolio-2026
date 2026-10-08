@@ -3,22 +3,30 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useRef, type ReactNode } from "react";
 
-/** 뷰포트에 들어올 때 한 번 페이드업(+살짝 블러). reduced-motion이면 즉시 표시. */
+const FROM = {
+  up: { opacity: 0, y: 24, filter: "blur(6px)" },
+  left: { opacity: 0, x: -36, filter: "blur(6px)" },
+  scale: { opacity: 0, scale: 0.94, filter: "blur(6px)" },
+} as const;
+
+/** 뷰포트 진입 시 한 번 리빌. from으로 결을 바꿔 단조로움을 깸. reduced-motion이면 즉시 표시. */
 export function Reveal({
   children,
   delay = 0,
+  from = "up",
   className,
 }: {
   children: ReactNode;
   delay?: number;
+  from?: keyof typeof FROM;
   className?: string;
 }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? false : FROM[from]}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
     >

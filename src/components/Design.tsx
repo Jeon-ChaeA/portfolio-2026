@@ -74,8 +74,7 @@ export function Design() {
       <div className="design-container mx-auto w-full max-w-[1200px]">
         <div className="design-header mb-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="design-header-text">
-            <span className="design-eyebrow font-mono text-xs tracking-[0.06em] text-muted">DESIGN / VISUAL ARCHIVE</span>
-            <h2 className="design-title font-display mt-4 text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.035em]">
+            <h2 className="design-title font-display text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.035em]">
               <RevealText>디자인 아카이브</RevealText>
             </h2>
             <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">
@@ -83,7 +82,7 @@ export function Design() {
               설계한 그래픽 디자인 작업들입니다.
             </p>
           </div>
-          <p className="design-years font-mono text-xs tracking-[0.08em] text-muted sm:mb-2 sm:text-right">2022 <span className="design-years-dash text-accent">-</span> 2026<br /><span className="design-years-label mt-1 inline-block text-[9px] text-faint">YEARS OF PRACTICE</span></p>
+          <p className="design-years font-mono text-xs tracking-[0.08em] text-muted sm:mb-2 sm:text-right">2022 <span className="design-years-dash text-accent">-</span> 2026</p>
         </div>
 
         <div
@@ -96,7 +95,7 @@ export function Design() {
           }}
         >
           <div
-            className="design-stage relative mx-[-24px] h-[470px] cursor-grab touch-pan-y select-none overflow-hidden before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] active:cursor-grabbing sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
+            className="design-stage relative mx-[-24px] h-[470px] cursor-grab touch-pan-y select-none overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)] before:pointer-events-none before:absolute before:left-1/2 before:top-1/2 before:size-[260px] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-accent/5 before:blur-3xl before:content-[''] active:cursor-grabbing sm:mx-[-40px] sm:h-[620px] sm:before:size-[380px] lg:mx-[-48px]"
             onPointerDown={(event) => {
               dragX.current = event.clientX;
               didDrag.current = false;

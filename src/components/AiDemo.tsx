@@ -63,7 +63,7 @@ export function AiDemo() {
   // 생각하는 척 짧은 지연 → 타이핑 시작
   useEffect(() => {
     if (phase !== "thinking") return;
-    const t = setTimeout(() => setPhase("answering"), 450);
+    const t = setTimeout(() => setPhase("answering"), 700);
     return () => clearTimeout(t);
   }, [phase]);
 
@@ -94,26 +94,23 @@ export function AiDemo() {
       className="demo-section px-6 py-24 sm:px-10 sm:py-32 lg:px-12"
     >
       <div className="demo-container mx-auto w-full max-w-[1200px]">
-        <div className="demo-header mb-8 grid gap-5 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div>
-            <p className="demo-eyebrow mb-4 font-mono text-xs tracking-[0.06em] text-accent">DEMO / INTERACTIVE</p>
-            <h2 className="demo-title font-sans text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
-              <RevealText>직접 물어보세요</RevealText>
-            </h2>
-          </div>
-          <p className="demo-intro max-w-[46ch] break-keep text-[15px] leading-[1.8] text-muted sm:text-right sm:text-base">
+        <div className="demo-header mb-8">
+          <h2 className="demo-title font-sans text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.045em]">
+            <RevealText>직접 물어보세요</RevealText>
+          </h2>
+          <p className="demo-intro mt-5 max-w-[48ch] break-keep text-[15px] leading-[1.8] text-muted sm:text-base">
             말로 설명하는 대신 보여드립니다. 예시 질문으로 제가 설계한 어시스턴트의 응답을 확인해 보세요.
           </p>
         </div>
 
-        <div className="demo-card mt-10 overflow-hidden rounded-2xl bg-[#121318] p-3 text-white shadow-[0_28px_80px_rgba(18,19,24,0.12)] sm:p-5 lg:p-6">
+        <div className="demo-card mt-10 overflow-hidden rounded-2xl bg-[var(--work-bg)] p-3 text-white shadow-[0_28px_80px_rgba(18,19,24,0.12)] sm:p-5 lg:p-6">
           <div className="demo-windowbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 pb-4 sm:px-3 sm:pb-5">
             <div className="demo-brand flex min-w-0 items-center gap-3">
               <Sparkle aria-hidden="true" size={16} weight="fill" className="demo-brand-icon shrink-0 text-lamp" />
               <span className="demo-brand-label font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
             </div>
             <span className="demo-badge flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/65 sm:text-[10px]">
-              PREPARED Q&A <span className="demo-badge-dot size-1.5 rounded-full bg-lamp" />
+              PREPARED Q&A
             </span>
           </div>
           <div className="demo-layout grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(240px,0.65fr)] lg:gap-5">
@@ -207,30 +204,26 @@ export function AiDemo() {
           </div>
 
           <aside className="demo-inspector flex flex-col rounded-xl border border-white/20 p-5 sm:p-6">
-            <div className="demo-inspector-heading flex items-center justify-between gap-3">
+            <div className="demo-inspector-heading">
               <h3 className="demo-inspector-title text-sm font-semibold text-white">인터랙션 설계</h3>
-              <span className="demo-inspector-code font-mono text-[10px] tracking-[0.08em] text-white/65">FLOW / 03</span>
             </div>
             <ol className="demo-flow mt-6 space-y-5">
               {[
                 { number: "01", title: "질문 입력", detail: "자유 입력 또는 예시 질문 선택" },
                 { number: "02", title: "답변 준비", detail: "질문 의도에 맞는 답변 연결" },
                 { number: "03", title: "응답 확인", detail: "읽기 쉬운 속도로 답변 표시" },
-              ].map((step, index) => (
-                <li key={step.number} className="demo-flow-step flex gap-4">
-                  <span className={`demo-flow-number font-mono text-xs tabular-nums ${phase !== "idle" && index === (phase === "thinking" ? 1 : 2) ? "text-lamp" : "text-white/65"}`}>
-                    {step.number}
-                  </span>
-                  <div>
-                    <p className="demo-flow-title text-sm font-medium text-white">{step.title}</p>
+              ].map((step, index) => {
+                const active = phase !== "idle" && index === (phase === "thinking" ? 1 : 2);
+                return (
+                  <li key={step.number} className="demo-flow-step border-l border-white/15 pl-4">
+                    <p className={`demo-flow-title text-sm font-medium ${active ? "text-lamp" : "text-white"}`}>{step.title}</p>
                     <p className="demo-flow-detail mt-1 break-keep text-xs leading-5 text-white/70">{step.detail}</p>
-                  </div>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ol>
             <div className="demo-status mt-auto border-t border-white/20 pt-5">
-              <p className="demo-status-label font-mono text-[10px] tracking-[0.08em] text-white/65">CURRENT STATE</p>
-              <p className="demo-status-value mt-2 flex items-center gap-2 text-sm font-medium text-white" aria-live="polite">
+              <p className="demo-status-value flex items-center gap-2 text-sm font-medium text-white" aria-live="polite">
                 <span className={`demo-status-dot size-2 rounded-full ${busy ? "animate-pulse bg-lamp" : phase === "done" ? "bg-lamp" : "bg-white/40"}`} />
                 {phase === "thinking" ? "답변 준비 중" : phase === "answering" ? "응답 표시 중" : phase === "done" ? "응답 완료" : "질문을 기다리는 중"}
               </p>

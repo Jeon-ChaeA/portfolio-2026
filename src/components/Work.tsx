@@ -53,21 +53,15 @@ export function Work() {
   return (
     <section id="work" className="work-section overflow-hidden px-6 py-24 text-white sm:px-10 sm:py-32 lg:px-12" style={{ backgroundColor: "var(--work-bg)" }}>
       <div className="work-container mx-auto w-full max-w-[1200px]">
-        <div className="work-header mb-12 flex flex-col justify-between gap-8 border-b border-white/20 pb-8 sm:mb-16 sm:flex-row sm:items-end sm:pb-10">
-          <div>
-            <p className="work-eyebrow font-mono text-xs tracking-[0.06em] text-white/65">WORK / CASE STUDIES</p>
-            <h2 className="work-title font-sans mt-5 max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.055em]">
-              <RevealText>주요<br className="work-title-break sm:hidden" /> 프로젝트<span className="work-title-dot text-lamp">.</span></RevealText>
-            </h2>
-          </div>
-          <div className="work-intro flex max-w-[24rem] items-end justify-between gap-8 sm:pb-1">
-            <p className="work-intro-text max-w-[29ch] break-keep text-sm leading-6 text-white/75 sm:text-base sm:leading-7">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
-            <span className="work-intro-count shrink-0 font-mono text-xs tabular-nums text-white/60">01-{String(caseStudies.length).padStart(2, "0")}</span>
-          </div>
+        <div className="work-header mb-12 border-b border-white/20 pb-8 sm:mb-16 sm:pb-10">
+          <h2 className="work-title font-sans max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-bold leading-[1.08] tracking-[-0.055em]">
+            <RevealText>주요<br className="work-title-break sm:hidden" /> 프로젝트<span className="work-title-dot text-lamp">.</span></RevealText>
+          </h2>
+          <p className="work-intro-text mt-6 max-w-[46ch] break-keep text-sm leading-7 text-white/75 sm:text-base">2024년의 포트폴리오에서 지금 진행 중인 제품까지, 작업의 흐름을 세 가지 사례로 보여줍니다.</p>
         </div>
 
         {featured && (
-          <Reveal>
+          <Reveal delay={0.12}>
             <article className="work-feature grid gap-7 border-b border-white/20 pb-11 sm:pb-14 lg:grid-cols-12 lg:items-center lg:gap-12">
               <div className="work-media group lg:col-span-7">
                 <WorkArtwork id={featured.id} index={featured.index} />
@@ -81,7 +75,7 @@ export function Work() {
 
         <div className="work-selected grid gap-x-10 gap-y-12 pt-11 sm:grid-cols-2 sm:pt-14 lg:gap-x-14">
           {selected.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.06}>
+            <Reveal key={project.id} from="scale" delay={index * 0.06}>
               <article className="work-item group h-full">
                 <div className="work-media mb-6 overflow-hidden rounded-xl transition-transform duration-500 group-hover:-translate-y-1">
                   <WorkArtwork id={project.id} index={project.index} />
@@ -93,9 +87,8 @@ export function Work() {
         </div>
 
         <div className="work-archive mt-16 border-t border-white/20 pt-7 sm:mt-20 sm:pt-8">
-          <div className="work-archive-head flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
+          <div className="work-archive-head">
             <h3 className="work-archive-title font-semibold tracking-[-0.02em] text-white">이전 작업 바로가기</h3>
-            <p className="work-archive-meta font-mono text-[10px] tracking-[0.08em] text-white/60">SELECTED ARCHIVE · {String(archivedWork.length).padStart(2, "0")} LINKS</p>
           </div>
           <ul className="work-archive-list mt-5 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {archivedWork.map((item, index) => (

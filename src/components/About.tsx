@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ArrowDownRight } from "@phosphor-icons/react/dist/ssr";
 import { about } from "@/lib/profile";
 import { Reveal } from "./Reveal";
 
@@ -7,25 +6,14 @@ export function About() {
   return (
     <section id="about" className="about-section overflow-hidden px-6 py-24 sm:px-10 sm:py-32 lg:px-12">
       <div className="about-container mx-auto w-full max-w-[1200px]">
-        <div className="about-topline mb-12 flex items-center justify-between gap-6 border-b border-border pb-5 sm:mb-16">
-          <p className="about-eyebrow font-mono text-xs tracking-[0.06em] text-muted">ABOUT / HOW I WORK</p>
-          <span className="about-caption text-right font-mono text-[9px] tracking-[0.08em] text-faint sm:text-xs">DESIGN SENSIBILITY → PRODUCT ENGINEERING</span>
-        </div>
-
         <div className="about-intro grid gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="about-statement lg:col-span-7">
             <h2 className="about-lead font-display max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-semibold leading-[1.14] tracking-[-0.045em]">
               디자인의 판단을<br />작동하는 경험으로<span className="about-lead-dot text-accent">.</span>
             </h2>
-            <div className="about-signal mt-7 flex items-center gap-3 sm:mt-9">
-              <span className="about-signal-icon grid size-9 place-items-center rounded-full bg-accent text-accent-fg">
-                <ArrowDownRight aria-hidden="true" size={17} weight="bold" />
-              </span>
-              <span className="about-signal-label font-mono text-[10px] tracking-[0.08em] text-muted sm:text-xs">FROM VISUAL THINKING TO A WORKING PRODUCT</span>
-            </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="about-story self-end lg:col-span-5 lg:mb-1">
+          <Reveal delay={0.1} from="left" className="about-story self-end lg:col-span-5 lg:mb-1">
             <div className="about-story-layout grid grid-cols-[5.75rem_minmax(0,1fr)] items-start gap-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6">
               <figure className="about-portrait m-0">
                 <div className="about-portrait-frame aspect-[3/4] overflow-hidden border border-border bg-bg-elev">
@@ -35,7 +23,7 @@ export function About() {
                     width={354}
                     height={472}
                     sizes="(max-width: 640px) 92px, 120px"
-                    className="about-portrait-image h-full w-full object-cover"
+                    className="about-portrait-image h-full w-full object-cover grayscale contrast-[1.03] transition-[filter] duration-700 ease-out hover:grayscale-0 motion-reduce:transition-none"
                   />
                 </div>
                 <figcaption className="about-portrait-caption mt-2 font-mono text-[8px] tracking-[0.06em] text-faint sm:text-[9px]">CHAE A JEON / 2000</figcaption>
@@ -53,12 +41,9 @@ export function About() {
         </div>
 
         <div className="about-proof mt-16 border-t border-border sm:mt-24">
-          <div className="about-proof-heading grid gap-4 py-6 sm:grid-cols-[1fr_auto] sm:items-end sm:py-8">
-            <div>
-              <p className="about-proof-eyebrow font-mono text-[10px] tracking-[0.1em] text-accent">HOW I DESIGN & BUILD</p>
-              <h3 className="about-proof-title mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">시각 언어를 쓰이는 화면으로</h3>
-            </div>
-            <p className="about-proof-note max-w-[33ch] break-keep text-sm leading-6 text-muted sm:text-right">화면의 인상을 설계하는 데서 멈추지 않고, 사용자의 흐름과 실제 기능까지 연결합니다.</p>
+          <div className="about-proof-heading py-6 sm:py-8">
+            <h3 className="about-proof-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">시각 언어를 쓰이는 화면으로</h3>
+            <p className="about-proof-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">화면의 인상을 설계하는 데서 멈추지 않고, 사용자의 흐름과 실제 기능까지 연결합니다.</p>
           </div>
 
           <ol className="about-proof-list border-y border-border">
@@ -77,18 +62,15 @@ export function About() {
         </div>
 
         <div className="about-background mt-16 border-t border-border pt-7 sm:mt-24 sm:pt-9">
-          <div className="about-background-heading mb-8 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
-            <div>
-              <p className="about-background-eyebrow font-mono text-[10px] tracking-[0.1em] text-accent">BACKGROUND / EXPERIENCE & STUDY</p>
-              <h3 className="about-background-title mt-2 text-xl font-bold tracking-[-0.035em] sm:text-2xl">지금의 시선을 만든 경험</h3>
-            </div>
-            <p className="about-background-note max-w-[34ch] break-keep text-sm leading-6 text-muted sm:text-right">시각 디자인 실무에서 프론트엔드까지 이어진 이력을 간결하게 정리했습니다.</p>
+          <div className="about-background-heading mb-8">
+            <h3 className="about-background-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">지금의 시선을 만든 경험</h3>
+            <p className="about-background-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">시각 디자인 실무에서 프론트엔드까지 이어진 이력을 간결하게 정리했습니다.</p>
           </div>
 
           <div className="about-background-grid grid gap-10 lg:grid-cols-2 lg:gap-14">
             <section className="about-career" aria-labelledby="about-career-heading">
               <h4 id="about-career-heading" className="about-subhead mb-4 flex items-center gap-3 text-sm font-semibold">
-                <span className="about-subhead-dot size-2 rounded-full bg-accent" />경력
+                경력
               </h4>
               <ol className="about-career-list border-l border-border-strong">
                 {about.career.map((item) => (
@@ -121,7 +103,7 @@ export function About() {
             <div className="about-education-credentials grid gap-8 sm:grid-cols-2 sm:gap-7">
               <section aria-labelledby="about-education-heading">
                 <h4 id="about-education-heading" className="about-subhead mb-4 flex items-center gap-3 text-sm font-semibold">
-                  <span className="about-subhead-dot size-2 rounded-full bg-accent" />학력
+                  학력
                 </h4>
                 <ul className="about-education-list space-y-4">
                   {about.education.map((item) => (
@@ -139,7 +121,7 @@ export function About() {
               <div className="about-learning">
                 <section aria-labelledby="about-training-heading">
                   <h4 id="about-training-heading" className="about-subhead mb-4 flex items-center gap-3 text-sm font-semibold">
-                    <span className="about-subhead-dot size-2 rounded-full bg-accent" />교육
+                    교육
                   </h4>
                   <ul className="about-training-list space-y-3">
                     {about.training.map((item) => (

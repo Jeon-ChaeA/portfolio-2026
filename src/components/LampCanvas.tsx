@@ -219,7 +219,7 @@ export default function LampCanvas({ isOn, durationMs, onReady, onLost }: { isOn
       className="cursor-grab active:cursor-grabbing"
       style={{ touchAction: "pan-y" }}
       onCreated={({ gl }) => { gl.domElement.style.touchAction = "pan-y"; }}
-      dpr={[1, 2]}
+      dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >

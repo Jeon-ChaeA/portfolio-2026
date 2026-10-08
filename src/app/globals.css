@@ -69,7 +69,7 @@
   --color-lamp: var(--lamp);
   /* 본문·UI = Wanted Sans. 라벨·숫자·메타 = JetBrains Mono(라틴) → Wanted Sans(한글) 폴백. */
   --font-sans: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif;
-  --font-display: "Noto Serif KR", "Noto Serif CJK KR", "Noto Serif", serif;
+  --font-display: "Wanted Sans Variable", "Wanted Sans", system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), "Wanted Sans Variable", ui-monospace, monospace;
 }
 

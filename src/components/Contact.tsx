@@ -14,31 +14,22 @@ export function Contact() {
               <span className="contact-orbit-ring absolute inset-16 rounded-full border border-accent-fg/10" />
             </div>
 
-            <div className="contact-topline flex items-center justify-between gap-6 border-b border-accent-fg/20 pb-5">
-              <span className="contact-eyebrow font-mono text-xs tracking-[0.06em] text-accent-fg/75">CONTACT / CAREER OPPORTUNITIES</span>
-              <span className="contact-coordinate hidden font-mono text-[10px] tracking-[0.08em] text-accent-fg/55 sm:block">SEJONG · KR</span>
-            </div>
-
-            <div className="contact-content mt-10 grid gap-10 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="contact-content grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
               <div className="contact-copy lg:col-span-8">
-                <p className="contact-role mb-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-accent-fg/70 sm:mb-7 sm:text-xs">
-                  <span aria-hidden="true" className="contact-role-dot size-1.5 rounded-full bg-lamp" />
-                  SOFTWARE DEVELOPMENT / WEB & AI AUTOMATION
-                </p>
                 <h2 className="contact-title max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.055em]">
                   문제를 이해하고<br />
                   <span className="contact-title-accent text-lamp">실행 가능한 서비스로 만듭니다.</span>
                 </h2>
                 <p className="contact-note mt-6 max-w-[42ch] break-keep text-sm leading-6 text-accent-fg/75 sm:mt-7 sm:text-base sm:leading-7">
-                  웹 서비스와 사내 AI 자동화 도구를 개발한 경험을 바탕으로, 사용자와 조직에 필요한 기능을 끝까지 구현하며 팀의 목표에 기여하고 싶습니다.
+                  웹 서비스와 사내 AI 자동화 도구를 만들어 온 경험을 바탕으로, 아이디어를 실제로 쓰이는 제품까지 연결합니다.
                   <br /><br />
-                  채용 관련 연락은 이메일 또는 연락처로 부탁드립니다.
+                  함께 만들 게 있다면 편하게 연락 주세요.
                 </p>
               </div>
 
               <div className="contact-actions lg:col-span-4 lg:pb-1">
-                <p className="contact-field-label mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">EMAIL / 채용 문의</p>
-                <a href={`mailto:${profile.email}?subject=${encodeURIComponent("채용 관련 연락드립니다")}`} aria-label={`${profile.email}로 이메일 보내기`} className="contact-email group flex min-h-14 items-center justify-between gap-4 border-b border-accent-fg/45 py-3 text-sm font-medium transition-colors hover:border-lamp hover:text-lamp focus-visible:text-lamp sm:text-base">
+                <p className="contact-field-label mb-1 font-mono text-[10px] tracking-[0.1em] text-accent-fg/60">EMAIL</p>
+                <a href={`mailto:${profile.email}?subject=${encodeURIComponent("포트폴리오 보고 연락드립니다")}`} aria-label={`${profile.email}로 이메일 보내기`} className="contact-email group flex min-h-14 items-center justify-between gap-4 border-b border-accent-fg/45 py-3 text-sm font-medium transition-colors hover:border-lamp hover:text-lamp focus-visible:text-lamp sm:text-base">
                   <span className="contact-email-text break-all">{profile.email}</span>
                   <ArrowUpRight aria-hidden="true" size={20} className="contact-email-arrow shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </a>
@@ -56,10 +47,6 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="contact-bottom mt-10 flex flex-col items-start gap-2 border-t border-accent-fg/20 pt-4 font-mono text-[9px] tracking-[0.1em] text-accent-fg/55 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[10px]">
-              <span>IDEA → INTERFACE → IMPACT</span>
-              <span>OPEN TO NEW OPPORTUNITIES <span aria-hidden="true" className="contact-bottom-mark text-lamp">✳</span></span>
-            </div>
           </div>
         </Reveal>
       </div>

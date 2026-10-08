@@ -5,6 +5,7 @@ import { profile } from "@/lib/profile";
 import { NavPill } from "@/components/NavPill";
 import { CircleBadge } from "@/components/CircleBadge";
 import { LampStage } from "@/components/LampStage";
+import { Parallax } from "@/components/Parallax";
 
 function subscribeReducedMotion(onChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -71,14 +72,14 @@ export function Hero() {
             className="hero-headline font-display rise inline-flex max-w-full items-stretch whitespace-nowrap text-[clamp(1.6rem,8.2vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.035em] transition-colors sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
             style={{ animationDelay: "60ms", transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }}
           >
-            <span className="hero-headline-copy">I turn ideas</span><span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className="hero-headline-on italic transition-colors motion-reduce:transition-none">on.</span>
+            <span className="hero-headline-copy">I turn ideas</span><span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className="hero-headline-on transition-colors motion-reduce:transition-none">on.</span>
           </h1>
 
           <p
             className="hero-subhead rise mt-5 font-mono text-[15px] italic leading-relaxed tracking-[-0.02em] text-fg sm:text-lg lg:mt-6 lg:text-xl"
             style={{ animationDelay: "140ms" }}
           >
-            from design to launch<span aria-hidden="true" className="hero-asterisk align-super text-accent">*</span>
+            from design to launch
           </p>
 
           <div
@@ -86,7 +87,7 @@ export function Hero() {
             style={{ animationDelay: "210ms" }}
           >
             <span className="hero-meta-item text-fg">VOL.02</span>
-            <span>기획 · 디자인 · 구현 · 자동화</span>
+            <span>기획 디자인 구현 자동화</span>
             <span className="hero-meta-item text-fg">2026</span>
           </div>
 
@@ -126,7 +127,9 @@ export function Hero() {
 
         {/* 램프 3D (드래그로 회전) */}
         <div className="hero-lamp mx-auto w-full max-w-[420px] min-w-0 lg:col-span-5 lg:max-w-none">
-          <LampStage isOn={lampOn} durationMs={durationMs} onModelReady={onLampReady} onToggle={toggleLamp} />
+          <Parallax amount={26}>
+            <LampStage isOn={lampOn} durationMs={durationMs} onModelReady={onLampReady} onToggle={toggleLamp} />
+          </Parallax>
         </div>
       </div>
 
