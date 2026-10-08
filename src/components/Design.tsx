@@ -75,7 +75,7 @@ export function Design() {
         <div className="design-header mb-10 grid gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
           <div className="design-header-text">
             <span className="design-eyebrow font-mono text-xs tracking-[0.06em] text-muted">DESIGN / VISUAL ARCHIVE</span>
-            <h2 className="design-title mt-4 text-[clamp(2rem,5.2vw,3.25rem)] font-black leading-[1.04] tracking-[-0.04em]">
+            <h2 className="design-title font-display mt-4 text-[clamp(2rem,5.2vw,3.25rem)] font-semibold leading-[1.14] tracking-[-0.035em]">
               <RevealText>디자인 아카이브</RevealText>
             </h2>
             <p className="design-desc mt-4 max-w-[52ch] break-keep text-[15px] leading-[1.85] text-muted sm:text-base">

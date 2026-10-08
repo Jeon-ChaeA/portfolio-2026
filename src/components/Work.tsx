@@ -56,7 +56,7 @@ export function Work() {
         <div className="work-header mb-12 flex flex-col justify-between gap-8 border-b border-white/20 pb-8 sm:mb-16 sm:flex-row sm:items-end sm:pb-10">
           <div>
             <p className="work-eyebrow font-mono text-xs tracking-[0.06em] text-white/65">WORK / CASE STUDIES</p>
-            <h2 className="work-title mt-5 max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.98] tracking-[-0.065em]">
+            <h2 className="work-title font-display mt-5 max-w-[12ch] text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[1.12] tracking-[-0.045em]">
               <RevealText>선택한<br className="work-title-break sm:hidden" /> 작업<span className="work-title-dot text-lamp">.</span></RevealText>
             </h2>
           </div>
