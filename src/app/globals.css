@@ -151,6 +151,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal-text-inner {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {

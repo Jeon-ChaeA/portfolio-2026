@@ -145,44 +145,48 @@ export const interfaceStudies: InterfaceStudy[] = [
  * About 섹션 본문. TODO: 네 실제 서사로.
  */
 export const about = {
-  lead: "저는 경계를 나눠 일하지 않습니다.",
+  lead: "화면을 설계하고 기능까지 완성합니다",
   body: [
-    "2025년부터 IT 솔루션 기업에서 프로페셔널로 일하며 회사 홈페이지와 사내 AI 자동화 도구를 개발하고 있습니다.",
+    "2025년 모두텍에서 웹 퍼블리싱을 맡았고, 현재는 시버리솔루션스에서 회사 홈페이지와 사내 AI 자동화 도구를 만들고 있습니다.",
     "개발자로 일하신 아버지를 보며 컴퓨터가 움직이는 방식에 호기심을 키웠고, 온라인 강의로 HTML과 CSS를 익히며 웹을 직접 만들기 시작했습니다. 미술 전공과 VMD·그래픽 디자인 경험은 화면의 시각 언어를 세심하게 다루는 기반이 되었습니다.",
     "한국우편사업진흥원과 서울어린이대공원 웹 프로젝트에서는 사용자 관점으로 정보를 살피고, 피드백과 사용성 테스트를 거쳐 화면을 다듬었습니다. 디자인 의도를 실제 인터페이스로 구현하고 팀과 끝까지 조율하며 서비스를 완성합니다.",
   ],
   strengths: [
     {
-      label: "VISUAL TRANSLATION",
-      title: "시각 감각을 정보 구조로",
-      description: "미술과 VMD 경험을 바탕으로 색·타이포그래피·간격을 조율해, 정보가 먼저 읽히고 다음 행동이 자연스럽게 이어지는 화면을 설계합니다.",
-      proof: "DESIGN ARCHIVE · 2022-2026",
+      label: "VISUAL DESIGN",
+      title: "정보가 읽히는 순서를 설계합니다",
+      description: "회사 내·외부 홈페이지를 디자인하며 핵심 정보와 다음 행동이 보이도록 타이포그래피·간격·반응형 레이아웃을 정했습니다.",
+      proof: "회사 작업 보기",
+      href: "#work",
     },
     {
       label: "INTERACTION DESIGN",
-      title: "브랜드 인상을 움직임으로",
-      description: "2024 포트폴리오에서 3D 조명과 커스텀 커서, GSAP 모션을 직접 구현해 시각 콘셉트가 사이트 탐색 경험으로 이어지게 했습니다.",
-      proof: "PORTFOLIO · 2024",
+      title: "콘셉트를 조작하는 경험으로",
+      description: "3D 램프의 점등 토글과 드래그 회전을 구현해 ‘I turn ideas on’이라는 콘셉트를 사용자가 직접 조작하도록 만들었습니다.",
+      proof: "램프 직접 보기",
+      href: "#top",
     },
     {
-      label: "UI/UX TO IMPLEMENTATION",
-      title: "기획한 흐름을 실제 기능으로",
-      description: "Journee 팀 프로젝트에서 UI/UX와 일러스트를 디자인하고 여행 계획 모달, 인터랙션, 공공 API 연동까지 구현했습니다.",
-      proof: "JOURNEE · TEAM PROJECT",
+      label: "DESIGN TO CODE",
+      title: "설계한 UI를 실제 기능으로 연결합니다",
+      description: "Journee 팀 프로젝트에서 Figma로 여행 계획 흐름을 설계하고 일러스트를 제작했습니다. Git으로 팀 코드에 통합하며 모달·인터랙션·공공 API 연동을 구현했습니다.",
+      proof: "팀 코드 보기",
+      href: "https://github.com/ShiftLeftt/travelProduct",
     },
     {
-      label: "USER-CENTERED DESIGN",
-      title: "사용자 반응으로 완성도를 높입니다",
-      description: "한국우편사업진흥원과 서울어린이대공원 프로젝트에서 정보를 사용자 관점으로 살피고, 피드백과 사용성 테스트를 반영해 화면을 개선했습니다.",
-      proof: "PUBLIC WEB · USER FEEDBACK",
+      label: "SERVICE FLOW",
+      title: "방문 정보를 예매 준비까지 연결했습니다",
+      description: "팀장으로 주제 선정·역할 분담과 와이어프레임·디자인 가이드를 이끌었습니다. 행사·운영 시간·날씨 확인부터 운휴·교통 안내, 티켓 선택·장바구니까지 이어지는 방문 흐름을 설계했습니다.",
+      proof: "웹사이트 보기",
+      href: "https://jeon-chaea.github.io/seoulchildrensgrandpark_Portfolio/index.html",
     },
   ],
   career: [
     {
-      period: "2025-현재",
-      organization: "IT 솔루션 기업",
+      period: "2025.06-현재",
+      organization: "시버리솔루션스",
       role: "프로페셔널",
-      detail: "회사 홈페이지 · 사내 AI 자동화 도구 개발",
+      detail: "내·외부 홈페이지 단독 기획·디자인·개발 · 사내 AI 자동화 도구 개발",
       highlights: [
         { label: "웹디자인", items: ["FAH3 헬기 운항관리시스템", "RadWIA", "드론활동관리시스템"] },
         { label: "단독 수행", items: ["회사 내·외부 홈페이지 디자인 및 개발"] },
@@ -191,14 +195,31 @@ export const about = {
       ],
     },
     {
+      period: "2025.02—2025.05",
+      organization: "모두텍",
+      role: "SW개발2팀 · 사원 · 퍼블리셔",
+      detail: "ETRI·KAIST·수자원공사 시스템 7종 웹 퍼블리싱",
+      highlights: [
+        { label: "퍼블리싱", items: [
+          "AI 통합 플랫폼 (ETRI)",
+          "대규모 언어 모델 연동 지식 생성 (ETRI)",
+          "얼굴 인식 (ETRI)",
+          "VAMS 선박활동감시 서비스 시스템 (KAIST)",
+          "무인체계로봇 AI 군집전술 (KAIST)",
+          "KOKOBOT 양계농장 통합관리 시스템",
+          "수자원공사 모니터링 관리 시스템",
+        ] },
+      ],
+    },
+    {
       period: "2022-2024",
       organization: "주식회사 디자인더한",
       role: "VMD",
-      detail: "통신업계 VMD 업무, 그래픽 디자인, 일정과 이슈 정리",
+      detail: "통신업계 VMD · 그래픽 디자인 · 일정 및 이슈 관리",
     },
     {
       period: "2022",
-      organization: "주식회사 카우인큐베이팅",
+      organization: "주식회사 가유인큐베이팅",
       role: "주임 · 디자인",
       detail: "11.6만·5.2만 팔로워 계정 운영, SNS 광고 콘텐츠, 팝업, 요식업 브랜딩, BI 및 판촉물 디자인",
     },
@@ -206,7 +227,7 @@ export const about = {
       period: "2019.07-2022.02",
       organization: "대전과학기술대학교 총학생회",
       role: "부장 · 부총학생회장",
-      detail: "총학생회 활동을 통해 구성원과 협업하고, 행사와 조직 운영을 담당했습니다.",
+      detail: "구성원과 협업해 교내 행사와 조직 운영을 맡았습니다.",
     },
   ],
   education: [
@@ -225,11 +246,18 @@ export const about = {
     "MOS PowerPoint 2016 · 2021",
   ],
   awards: [
-    { period: "2026", name: "Kookmin AI Builder Challenge", award: "최우수상", rank: "2등" },
+    {
+      period: "2026",
+      name: "Kookmin AI Builder Challenge",
+      award: "팀 최우수상",
+      rank: "2등",
+      detail: "졸업요건 진단 서비스 ‘졸업각’ · 공동 기획, 디자인·개발 참여, 발표 담당",
+      href: "https://github.com/Jeon-ChaeA/AI-BUILDER-CHALLENGE",
+    },
   ],
 };
 
-/** AI 데모가 답변의 근거로 쓰는 컨텍스트. 사실만, 간결하게. TODO로 보강. */
+/** 자유 질문 API에서 쓰는 공개 포트폴리오 사실. */
 export const assistantContext = `
 당신은 ${profile.name}(${profile.nameEn})의 포트폴리오 사이트에 있는 어시스턴트입니다.
 방문자(대부분 채용 담당자)의 질문에 ${profile.name}를 대신해 간결하고 정확하게 답합니다.
@@ -237,16 +265,22 @@ export const assistantContext = `
 [후보자 요약]
 - 포지션: ${profile.role}
 - 한 줄 소개: ${profile.tagline}
-- 강점: 웹 기획·시각 설계·프론트엔드 구현을 연결하고 인터랙션을 직접 완성.
-- 핵심 분야: 웹 UI 설계·구현, 반응형 웹, 인터랙션, AI 데모.
-- 기술: ${[...new Set(caseStudies.flatMap((c) => c.stack))].join(", ")}.
+- 핵심 분야: 웹 UI 설계·구현, 반응형 웹, 인터랙션, AI 도구 개발.
+- 현재 포트폴리오 기술: Next.js, React, TypeScript, Tailwind CSS, Motion, React Three Fiber.
+
+[경력]
+${about.career.map((c) => `- ${c.period} ${c.organization} / ${c.role}: ${c.detail}${"highlights" in c && c.highlights ? `; ${c.highlights.map((h) => `${h.label}: ${h.items.join(", ")}`).join("; ")}` : ""}`).join("\n")}
 
 [선택한 웹 프로젝트]
 ${caseStudies.map((c) => `- ${c.title}: ${c.summary}${c.focus ? ` (구현 포인트: ${c.focus})` : ""}`).join("\n")}
+- Journee: Figma로 여행 계획 화면을 설계하고 일러스트 제작, 모달·인터랙션·공공 API 연동 구현, Git으로 팀 코드에 통합.
+- 서울어린이대공원: 팀장으로 공동 기획과 역할 분담, 와이어프레임·디자인 가이드 정리. 날짜별 행사·운영 시간·날씨에서 운휴·교통 안내와 티켓 선택·장바구니로 이어지는 화면 흐름 설계.
+- Kookmin AI Builder Challenge: 팀이 졸업요건 진단 서비스 '졸업각'을 공동 기획. 후보자는 디자인과 개발에 참여하고 최종 발표를 맡음. 팀 최우수상(2등).
 
 [답변 규칙]
 - 질문과 같은 언어로 답하세요(한국어 질문엔 한국어).
 - 3~5문장 이내로 간결하게. 모르는 건 지어내지 말고 "포트폴리오에 명시돼 있지 않다"고 답하세요.
+- 팀 성과를 후보자 개인의 단독 성과로 표현하지 마세요. 공개되지 않은 기여 범위나 개선 수치를 추측하지 마세요.
 - 후보자와 무관한 주제(일반 지식, 코드 대신 작성 등)는 정중히 거절하고 후보자 관련 질문을 유도하세요.
 `.trim();
 
@@ -254,22 +288,37 @@ ${caseStudies.map((c) => `- ${c.title}: ${c.summary}${c.focus ? ` (구현 포인
  * 데모용 미리 준비된 Q&A. (실제 Claude API 호출 대신 이 답변을 재생합니다 - 공개 데모 비용 0.)
  * assistantContext의 사실에 근거해 작성. 지표를 지어내지 않습니다. TODO로 보강.
  */
-export const demoAnswers: { q: string; a: string }[] = [
+export type DemoAnswer = {
+  q: string;
+  a: string;
+  evidence: { label: string; href: string; external?: boolean };
+};
+
+export const demoAnswers: DemoAnswer[] = [
   {
-    q: "현재 맡고 있는 업무의 범위는 어떻게 되나요?",
-    a: "회사 내·외부 홈페이지는 기획·디자인·개발을 혼자 맡고, 사내 AI 자동화 도구도 개발합니다. FAH3 헬기 운항관리시스템·RadWIA·드론활동관리시스템은 웹디자인, KIDCA·충청연구원 홈페이지는 공동 개발로 참여했습니다. 전시 업무는 분야 조사와 아이템 선정부터 디자인, 현장 참여까지 맡았습니다.",
+    q: "실무에서 혼자 맡은 일과 팀으로 맡은 일은 무엇인가요?",
+    a: "현재 시버리솔루션스에서는 회사 내·외부 홈페이지를 혼자 기획·디자인·개발하고 사내 AI 자동화 도구도 개발합니다. FAH3·RadWIA·드론활동관리시스템은 웹디자인, KIDCA·충청연구원 홈페이지는 공동 개발에 참여했습니다. 이전 모두텍에서는 ETRI·KAIST 등 시스템 7종의 웹 퍼블리싱을 맡았습니다.",
+    evidence: { label: "경력과 맡은 역할", href: "#about" },
   },
   {
-    q: "팀 프로젝트에서 디자인과 개발을 어떻게 연결했나요?",
-    a: "Journee 팀 프로젝트에서 Figma로 여행 계획 흐름과 화면을 정리하고, 서비스에 맞는 일러스트를 직접 제작했습니다. 이후 여행 계획 모달·인터랙션·공공 API 연동을 구현하고, Git으로 변경 사항을 공유해 팀 코드에 통합했습니다.",
+    q: "Journee에서 디자인한 화면을 어떻게 기능으로 옮겼나요?",
+    a: "Figma로 여행 계획 화면과 흐름을 정리하고 서비스용 일러스트를 제작했습니다. 이어 여행 계획 모달·인터랙션·공공 API 연동을 구현하고, Git으로 변경 사항을 공유해 팀 코드에 통합했습니다.",
+    evidence: { label: "Journee 팀 프로젝트", href: "https://github.com/ShiftLeftt/travelProduct", external: true },
   },
   {
-    q: "서울어린이대공원 프로젝트에서 사용자 흐름을 어떻게 설계했나요?",
-    a: "팀장으로 주제 선정과 역할 분담을 이끌고, 와이어프레임과 디자인 가이드를 팀과 정리했습니다. 메인에서는 날짜별 행사·운영 시간·날씨를 확인하고, 상세 화면에서 운휴 일정과 교통 정보를 살핀 뒤 티켓 구매로 이어지도록 화면 흐름을 구성했습니다. 구매 화면에서는 연령별 수량을 선택하면 합계가 계산되고 장바구니에 이어져, 방문 정보 탐색부터 예매 준비까지 한 흐름으로 동작합니다.",
+    q: "서울어린이대공원에서 팀장으로 어떤 화면 흐름을 설계했나요?",
+    a: "팀장으로 주제 선정·역할 분담을 이끌고 와이어프레임과 디자인 가이드를 팀과 정리했습니다. 방문 전 필요한 정보를 확인하는 순서에 맞춰 날짜별 행사·운영 시간·날씨를 메인에, 운휴·교통 안내를 상세 화면에 배치한 뒤 티켓 선택으로 이어지게 했습니다. 구매 화면은 연령별 수량 선택, 합계 계산, 장바구니로 이어집니다.",
+    evidence: { label: "서울어린이대공원 화면", href: "https://jeon-chaea.github.io/seoulchildrensgrandpark_Portfolio/index.html", external: true },
   },
   {
-    q: "여러 역할을 연결하는 강점이 실제 결과로 이어진 사례는 무엇인가요?",
-    a: "제 강점은 시각 설계를 실제 기능으로 끝까지 연결하는 실행력입니다. 회사 내·외부 홈페이지는 디자인·개발을 단독으로 맡았고, Journee에서는 Figma 화면 설계와 일러스트 제작에 이어 여행 계획 모달·인터랙션·공공 API를 구현해 Git으로 팀 코드에 통합했습니다. 최근 팀으로 참가한 Kookmin AI Builder Challenge에서 최우수상(2등)을 받았습니다.",
+    q: "AI Builder Challenge에서 본인이 맡은 역할과 결과는 무엇인가요?",
+    a: "팀원들과 졸업요건 진단 서비스 ‘졸업각’을 함께 기획했습니다. 저는 디자인과 개발 작업에 모두 참여하고 최종 발표도 맡았습니다. 성적을 바탕으로 졸업요건을 진단하고 남은 학기 계획을 제안하는 서비스로, 팀이 최우수상(2등)을 받았습니다.",
+    evidence: { label: "졸업각 프로젝트 저장소", href: "https://github.com/Jeon-ChaeA/AI-BUILDER-CHALLENGE", external: true },
+  },
+  {
+    q: "디자인 경험을 개발 결과물에 어떻게 활용했나요?",
+    a: "이 포트폴리오에서는 3D 램프의 조명 상태와 헤드라인 ‘on.’의 색 변화를 연결해 시각 콘셉트를 인터랙션으로 만들었습니다. Journee에서는 Figma로 정리한 여행 계획 흐름과 일러스트를 모달·공공 API 연동까지 이어갔습니다. 두 작업 모두 디자인에서 정한 의도를 사용자가 조작할 수 있는 기능으로 옮긴 사례입니다.",
+    evidence: { label: "3D 램프 직접 조작", href: "#top" },
   },
 ];
 

@@ -6,47 +6,22 @@ import { demoAnswers, sampleQuestions } from "@/lib/profile";
 import { RevealText } from "./Reveal";
 
 const FALLBACK =
-  "이 미리보기에서는 위 예시 질문에 답할 수 있어요. 더 궁금한 점은 아래 연락처로 편하게 물어봐 주세요!";
+  "이 미리보기는 준비된 질문에 답합니다. 위 예시 질문 중 하나를 선택해 주세요.";
 
-// 입력과 가장 잘 맞는 준비된 답변을 고릅니다. (정확히 일치 → 키워드 → 폴백)
-function findAnswer(q: string): string {
+// 한 답변을 선택한 뒤, 그 답변에 연결된 근거를 함께 표시합니다.
+function findAnswer(q: string) {
   const t = q.trim().toLowerCase();
   const exact = demoAnswers.find((d) => d.q.toLowerCase() === t);
-  if (exact) return exact.a;
-  if (/(강점|장점|성과|차별화)/.test(t)) return demoAnswers[3].a;
-  if (/(ai|llm|인공지능|자동화|회사|업무)/.test(t)) return demoAnswers[0].a;
-  if (/(팀|협업|공동|journee|역할)/.test(t)) return demoAnswers[1].a;
-  if (/(서울어린이대공원|티켓|운휴|행사|사용자 흐름)/.test(t)) return demoAnswers[2].a;
-  if (/(피드백|사용자|개선|테스트)/.test(t)) return demoAnswers[2].a;
-  if (/(자신|best|추천|대표|자랑)/.test(t)) return demoAnswers[3].a;
-  if (/(프로덕트|제품|만든|프로젝트|작업)/.test(t)) return demoAnswers[0].a;
-  return FALLBACK;
-}
-
-type EvidenceLink = { label: string; href: string; external?: boolean };
-
-function findEvidence(q: string): EvidenceLink | null {
-  const t = q.trim().toLowerCase();
-  if (/(강점|장점|성과|차별화)/.test(t)) {
-    return { label: "강점과 수상", href: "#about" };
-  }
-  if (/(팀|협업|공동|journee|역할)/.test(t)) {
-    return { label: "Journee 팀 프로젝트", href: "https://github.com/ShiftLeftt/travelProduct", external: true };
-  }
-  if (/(서울어린이대공원|티켓|운휴|행사|사용자 흐름)/.test(t)) {
-    return { label: "서울어린이대공원 팀 프로젝트", href: "https://jeon-chaea.github.io/seoulchildrensgrandpark_Portfolio/index.html", external: true };
-  }
-  if (/(피드백|사용자|개선|테스트)/.test(t)) {
-    return { label: "사용자 피드백 경험", href: "https://jeon-chaea.github.io/KoreaPostalServiceAgency_Portfolio/", external: true };
-  }
-  if (/(ai|llm|인공지능|자동화|회사|업무)/.test(t)) {
-    return { label: "경력과 주요 업무", href: "#about" };
-  }
-  if (/(프로덕트|제품|프로젝트|작업)/.test(t)) {
-    return { label: "주요 프로젝트", href: "#work" };
-  }
+  if (exact) return exact;
+  if (/(국민대|kookmin|ai\s?builder|챌린지|졸업각|졸업요건|수상|발표)/.test(t)) return demoAnswers[3];
+  if (/(서울어린이대공원|어린이대공원|운휴|티켓|예매|장바구니)/.test(t)) return demoAnswers[2];
+  if (/(journee|여행|figma|피그마|공공\s?api)/.test(t)) return demoAnswers[1];
+  if (/(모두텍|시버리|회사|업무|실무|재직|현재|홈페이지|자동화|fah3|radwia|kidca|충청)/.test(t)) return demoAnswers[0];
+  if (/(램프|조명|3d|콘셉트|컨셉|디자인.*개발|개발.*디자인)/.test(t)) return demoAnswers[4];
   return null;
 }
+
+type EvidenceLink = (typeof demoAnswers)[number]["evidence"];
 
 type Phase = "idle" | "thinking" | "answering" | "done";
 
@@ -57,17 +32,25 @@ export function AiDemo() {
   const [announcement, setAnnouncement] = useState("");
   const [evidence, setEvidence] = useState<EvidenceLink | null>(null);
   const fullRef = useRef("");
+  const responseRef = useRef<HTMLDivElement>(null);
 
   const busy = phase === "thinking" || phase === "answering";
 
   function ask(q: string) {
     const text = q.trim();
     if (!text || busy) return;
-    fullRef.current = findAnswer(text);
-    setEvidence(findEvidence(text));
+    const match = findAnswer(text);
+    fullRef.current = match?.a ?? FALLBACK;
+    setEvidence(match?.evidence ?? null);
     setShown("");
     setAnnouncement("");
     setPhase("thinking");
+    if (window.innerWidth < 768) {
+      requestAnimationFrame(() => responseRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      }));
+    }
   }
 
   // 생각하는 척 짧은 지연 → 타이핑 시작
@@ -111,7 +94,7 @@ export function AiDemo() {
             <RevealText>직접 물어보세요</RevealText>
           </h2>
           <p className="demo-intro mt-5 max-w-[48ch] break-keep text-[15px] leading-[1.8] text-muted sm:text-base">
-            말로 설명하는 대신 보여드립니다. 예시 질문으로 제가 설계한 어시스턴트의 응답을 확인해 보세요.
+            프로젝트에서 맡은 역할과 구현한 내용을 예시 질문으로 확인해 보세요. 답변마다 실제 작업으로 연결됩니다.
           </p>
         </div>
 
@@ -119,7 +102,7 @@ export function AiDemo() {
           <div className="demo-windowbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 pb-4 sm:px-3 sm:pb-5">
             <div className="demo-brand flex min-w-0 items-center gap-3">
               <Sparkle aria-hidden="true" size={16} weight="fill" className="demo-brand-icon shrink-0 text-lamp" />
-              <span className="demo-brand-label font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / ASK ME ANYTHING</span>
+              <span className="demo-brand-label font-mono text-[9px] tracking-[0.1em] text-white/80 sm:text-[10px]">CHAE / PROJECT Q&A</span>
             </div>
             <span className="demo-badge flex shrink-0 items-center gap-2 font-mono text-[9px] tracking-[0.08em] text-white/75 sm:text-[10px]">
               PREPARED Q&A
@@ -145,7 +128,7 @@ export function AiDemo() {
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 maxLength={500}
-                placeholder="예: 어떤 프로덕트를 만들었나요?"
+                placeholder="예: Journee에서 무엇을 구현했나요?"
                 className="demo-input min-w-0 flex-1 bg-transparent text-fg outline-none placeholder:text-faint"
               />
               <button
@@ -176,7 +159,7 @@ export function AiDemo() {
           </div>
 
           {/* 응답: 생각중(스켈레톤) / 답변(타이핑) / 빈 상태 */}
-          <div className="demo-response mt-6 border-t border-border pt-6">
+          <div ref={responseRef} className="demo-response mt-6 scroll-mt-28 border-t border-border pt-6">
             {phase === "thinking" ? (
               <div className="demo-skeleton space-y-2.5" aria-hidden="true">
                 <div className="demo-skeleton-bar h-3 w-3/4 animate-pulse rounded bg-border-strong" />
@@ -248,8 +231,7 @@ export function AiDemo() {
         </div>
 
         <p className="demo-note mt-4 font-mono text-[11px] tracking-wide text-faint">
-          예시 질문에 대한 준비된 응답이에요. 실제 버전은 Claude API 서버리스
-          라우트로 동작하도록 구현돼 있습니다.
+          이 화면은 준비된 질문과 답변을 재생합니다. 근거 링크에서 실제 작업을 확인할 수 있습니다.
         </p>
       </div>
     </section>

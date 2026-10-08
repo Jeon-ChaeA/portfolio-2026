@@ -56,7 +56,7 @@ export function RevealText({
   return (
     <span ref={ref} className={`inline-block overflow-hidden pb-[0.2em] -mb-[0.2em] align-bottom ${className ?? ""}`}>
       <motion.span
-        className="inline-block"
+        className="reveal-text-inner inline-block"
         initial={reduce ? false : { y: "110%" }}
         animate={reduce || inView ? { y: 0 } : undefined}
         transition={reduce ? { duration: 0 } : { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}

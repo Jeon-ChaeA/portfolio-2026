@@ -9,7 +9,7 @@ export function About() {
         <div className="about-intro grid gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="about-statement lg:col-span-7">
             <h2 className="about-lead font-display max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-bold leading-[1.14] tracking-[-0.05em]">
-              디자인의 판단을<br />작동하는 경험으로<span className="about-lead-dot text-accent">.</span>
+              {about.lead}<span className="about-lead-dot text-accent">.</span>
             </h2>
           </Reveal>
 
@@ -42,8 +42,8 @@ export function About() {
 
         <div className="about-proof mt-16 border-t border-border sm:mt-24">
           <div className="about-proof-heading py-6 sm:py-8">
-            <h3 className="about-proof-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">시각 언어를 쓰이는 화면으로</h3>
-            <p className="about-proof-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">화면의 인상을 설계하는 데서 멈추지 않고, 사용자의 흐름과 실제 기능까지 연결합니다.</p>
+            <h3 className="about-proof-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">대표 프로젝트에서 맡은 역할</h3>
+            <p className="about-proof-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">화면 설계·퍼블리싱·기능 구현 중 직접 담당한 범위를 적었습니다.</p>
           </div>
 
           <ol className="about-proof-list border-y border-border">
@@ -54,7 +54,7 @@ export function About() {
                   <h4 className="about-proof-name-title text-lg font-semibold tracking-[-0.025em] sm:text-xl">{item.title}</h4>
                 </div>
                 <p className="about-proof-description break-keep text-sm leading-[1.8] text-muted sm:col-start-2 sm:text-[15px] lg:col-start-auto">{item.description}</p>
-                <span className="about-proof-source font-mono text-[9px] tracking-[0.06em] text-muted sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}</span>
+                <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined} className="about-proof-source text-xs font-medium text-accent underline-offset-4 hover:underline focus-visible:underline sm:col-start-2 lg:col-start-auto lg:justify-self-end">{item.proof}<span aria-hidden="true">{item.href.startsWith("http") ? " ↗" : " →"}</span></a>
               </li>
             ))}
           </ol>
@@ -62,8 +62,8 @@ export function About() {
 
         <div className="about-background mt-16 border-t border-border pt-7 sm:mt-24 sm:pt-9">
           <div className="about-background-heading mb-8">
-            <h3 className="about-background-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">지금의 시선을 만든 경험</h3>
-            <p className="about-background-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">시각 디자인 실무에서 프론트엔드까지 이어진 이력을 간결하게 정리했습니다.</p>
+            <h3 className="about-background-title text-xl font-bold tracking-[-0.035em] sm:text-2xl">경력과 학습</h3>
+            <p className="about-background-note mt-3 max-w-[48ch] break-keep text-sm leading-6 text-muted">디자인 실무부터 웹 퍼블리싱·개발까지 이어온 경험을 정리했습니다.</p>
           </div>
 
           <div className="about-background-grid grid gap-10 lg:grid-cols-2 lg:gap-14">
@@ -147,8 +147,9 @@ export function About() {
                           <span className="about-award-period font-mono text-[10px] tabular-nums text-muted">{item.period}</span>
                           <span className="about-award-rank rounded-full bg-accent px-2.5 py-1 font-mono text-[9px] tracking-[0.05em] text-accent-fg">{item.rank}</span>
                         </div>
-                        <p className="about-award-name mt-2 text-sm font-semibold leading-5">{item.name}</p>
+                        <p className="about-award-name mt-2 text-sm font-semibold leading-5"><a href={item.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-accent hover:underline focus-visible:text-accent">{item.name}<span aria-hidden="true"> ↗</span></a></p>
                         <p className="about-award-detail mt-1 text-xs text-muted">{item.award}</p>
+                        <p className="about-award-detail mt-1 break-keep text-xs leading-5 text-muted">{item.detail}</p>
                       </li>
                     ))}
                   </ul>
