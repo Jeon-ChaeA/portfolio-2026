@@ -25,7 +25,7 @@ export function Contact() {
                   <span aria-hidden="true" className="contact-role-dot size-1.5 rounded-full bg-lamp" />
                   SOFTWARE DEVELOPMENT / WEB & AI AUTOMATION
                 </p>
-                <h2 className="contact-title max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.055em]">
+                <h2 className="contact-title font-display max-w-[16ch] break-keep text-[clamp(2.4rem,7vw,5.5rem)] font-semibold leading-[1.16] tracking-[-0.045em]">
                   문제를 이해하고<br />
                   <span className="contact-title-accent text-lamp">실행 가능한 서비스로 만듭니다.</span>
                 </h2>

@@ -14,7 +14,7 @@ export function About() {
 
         <div className="about-intro grid gap-8 lg:grid-cols-12 lg:gap-12">
           <Reveal className="about-statement lg:col-span-7">
-            <h2 className="about-lead max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-black leading-[1.02] tracking-[-0.065em]">
+            <h2 className="about-lead font-display max-w-[13ch] break-keep text-[clamp(2.2rem,6.4vw,5.4rem)] font-semibold leading-[1.14] tracking-[-0.045em]">
               디자인의 판단을<br />작동하는 경험으로<span className="about-lead-dot text-accent">.</span>
             </h2>
             <div className="about-signal mt-7 flex items-center gap-3 sm:mt-9">
