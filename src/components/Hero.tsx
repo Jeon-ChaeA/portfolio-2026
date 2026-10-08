@@ -68,10 +68,10 @@ export function Hero() {
         <div className="hero-copy min-w-0 lg:col-span-7">
           <h1
             data-lamp={lampOn ? "on" : "off"}
-            className="hero-headline font-display rise inline-flex max-w-full items-stretch whitespace-nowrap text-[clamp(1.6rem,8.2vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.04em] transition-colors sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
+            className="hero-headline font-display rise inline-flex max-w-full items-stretch whitespace-nowrap text-[clamp(1.6rem,8.2vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.035em] transition-colors sm:text-[3.5rem] md:text-[4rem] lg:text-[clamp(3.25rem,5.3vw,5rem)]"
             style={{ animationDelay: "60ms", transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }}
           >
-            <span className="hero-headline-copy">I turn ideas</span><span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className="hero-headline-on transition-colors motion-reduce:transition-none">on.</span>
+            <span className="hero-headline-copy">I turn ideas</span><span style={{ transitionDuration: `${durationMs}ms`, transitionTimingFunction: "linear" }} className="hero-headline-on italic transition-colors motion-reduce:transition-none">on.</span>
           </h1>
 
           <p
