@@ -88,10 +88,9 @@ body {
 }
 
 .hero-headline {
-  border-radius: 0.08em;
-  background-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 0 0 1px var(--accent);
+  background-color: var(--lamp);
+  color: #171821;
+  box-shadow: 0 0 0 1px var(--lamp);
 }
 
 .hero-headline[data-lamp="on"] {
@@ -104,20 +103,19 @@ body {
 .hero-headline-on {
   display: flex;
   align-items: center;
-  padding-block: 0.12em;
+  padding-block: calc(0.12em + 2px);
 }
 
 .hero-headline-copy {
   padding-left: 0.18em;
-  padding-right: 0.035em;
+  padding-right: 0.12em;
 }
 
 .hero-headline-on {
   padding-inline: 0.055em;
   margin-right: 0.18em;
-  border-radius: 0.04em;
-  background-color: var(--bg);
-  color: var(--accent);
+  background-color: #fff;
+  color: #171821;
 }
 
 .hero-headline[data-lamp="on"] .hero-headline-on {
