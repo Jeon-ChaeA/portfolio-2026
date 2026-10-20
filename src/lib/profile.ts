@@ -70,8 +70,8 @@ export const caseStudies: CaseStudy[] = [
       "Orval 코드젠",
       "pnpm 모노레포",
     ],
-    image: "",
-    imageAlt: "",
+    image: "/work/seabury-home.jpg",
+    imageAlt: "시버리솔루션스 홈페이지 메인 — 산업 디지털 전환 솔루션 소개 화면",
   },
   {
     id: "side-project",
