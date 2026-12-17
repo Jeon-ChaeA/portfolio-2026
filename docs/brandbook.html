@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전채아 브랜드북</title>
+<meta name="claude:search" content="한 사람의 개인 브랜드를 정리한 브랜드북 페이지예요. 진단, 포지셔닝 맵, 콘셉트, 모티프가 나오는 과정, 로고 그리드, 점·선·면 시스템, 색과 글꼴, 말투, 쓰는 규칙, 명함·이력서·사이트 같은 적용물 시안을 위에서 아래로 넘겨 봐요. 옅은 종이 바탕에 깨알 같은 글자 무늬, 램프 노랑 형광펜, 코발트 각주 번호로 꾸몄어요. 브랜드 가이드, 아이덴티티 북, 리브랜딩 포트폴리오와 비슷해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F6F3,#121318);--card:light-dark(#FFFFFF,#1B1C22);--ink:light-dark(#121318,#F2F1EC);--mu:light-dark(#585862,#A3A3AD);
+--co:light-dark(#1E3A8C,#9DB2F2);--lamp:#FDD04F;--line:light-dark(#DEDCD6,#2E2F38);--tx:light-dark(#CFCDC6,#2A2B33);
+--sans:"Wanted Sans Variable","Wanted Sans","Noto Sans KR","Apple SD Gothic Neo",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;word-break:keep-all}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.band+.band{border-top:1px solid var(--line)}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4.4vw,46px)}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:.6em 0;max-width:64ch}
+sup{color:var(--co);font-weight:700;font-size:.55em;margin-left:.08em}
+.hl{background:linear-gradient(transparent 55%,var(--lamp) 55%,var(--lamp) 95%,transparent 95%);color:var(--ink)}
+:root[data-theme=dark] .hl,.dk .hl{color:var(--ink)}
+.mu{color:var(--mu)}
+.lab{font-size:14px;color:var(--mu);margin-bottom:14px}
+.fn{margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mu);max-width:none;position:relative}
+.fn::before{content:"";position:absolute;top:-1px;left:0;width:56px;border-top:1px solid var(--ink)}
+.fn b{color:var(--co);font-weight:700;margin-right:6px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mu);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card);outline:none}
+nav a sup{font-size:10px}
+@media(max-width:900px){nav{position:static}}
+/* cover */
+.cover{position:relative;overflow:hidden;min-height:min(92vh,820px);display:flex;align-items:flex-end;padding-block:clamp(48px,7vw,96px)}
+.cover svg.tex{position:absolute;inset:0;width:100%;height:100%}
+.cover .in{position:relative;width:100%}
+.name{font-size:clamp(64px,13vw,168px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:0}
+.name .hl{background:linear-gradient(transparent 58%,var(--lamp) 58%,var(--lamp) 92%,transparent 92%)}
+.name sup{font-size:.32em;vertical-align:super}
+.cover .fn{max-width:640px;font-size:15px;color:var(--ink);margin-top:28px}
+.cover .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:14px;color:var(--mu)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.steps>div{padding:22px;border-right:1px solid var(--line)}
+.steps>div:last-child{border-right:0;background:color-mix(in srgb,var(--lamp) 22%,var(--card))}
+.steps .yr{font-family:var(--mono);font-size:13px;color:var(--mu)}
+.steps .role{font-size:22px;font-weight:800;margin:6px 0 4px;letter-spacing:-.01em}
+/* map */
+.map{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.map::before,.map::after{content:"";position:absolute;background:var(--line)}
+.map::before{left:50%;top:6%;bottom:6%;width:1px}
+.map::after{top:50%;left:6%;right:6%;height:1px}
+.ax{position:absolute;font-size:13px;color:var(--mu);background:var(--card);padding:2px 6px}
+.pt{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.pt i{width:10px;height:10px;border-radius:50%;background:var(--mu);flex:none}
+.pt.me{font-weight:800;font-size:16px}
+.pt.me i{width:18px;height:18px;background:var(--lamp);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 35%,transparent)}
+/* concept */
+.big{font-size:clamp(34px,6vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:0 0 28px;max-width:18ch}
+.kw{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.kw span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+/* motif */
+.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.stage .cap{padding:14px 18px 18px}
+.stage .cap b{display:block;font-size:17px}
+.stage .cap span{font-size:14px;color:var(--mu)}
+/* logo */
+.grid{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(28px,6vw,72px) 16px;display:flex;justify-content:center;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px}
+.wm{font-size:clamp(56px,11vw,128px);font-weight:800;letter-spacing:-.04em;line-height:1;position:relative;padding:0 .18em;outline:1px dashed var(--co);outline-offset:clamp(12px,2.4vw,28px)}
+.wm sup{font-size:.36em}
+.notes{display:grid;gap:10px;margin-top:20px;padding:0;list-style:none}
+.notes li{display:flex;gap:10px;font-size:15px}
+.notes li b{color:var(--co);flex:none}
+.vars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
+.var{border:1px solid var(--line);border-radius:10px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:var(--card)}
+.var .w{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.var .w sup{font-size:.42em}
+.var small{font-size:13px;color:var(--mu)}
+.var.dk{background:#121318;color:#F2F1EC;border-color:#121318}
+.var.dk small{color:#A3A3AD}.var.dk sup{color:#9DB2F2}.var.dk .hl{color:#121318}
+.sym{width:64px;height:64px;border-radius:12px;background:var(--lamp);display:grid;place-items:center;color:#1E3A8C;font-weight:800;font-size:40px;font-family:var(--mono)}
+/* system */
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.sys .card svg{display:block;width:100%;height:84px;margin-bottom:10px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:28px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.flow>div{padding:18px;background:var(--card);border-right:1px solid var(--line)}
+.flow>div:last-child{border-right:0}
+.flow .k{font-size:13px;color:var(--mu)}
+.flow .t{font-size:20px;font-weight:800;margin:2px 0 6px}
+/* colour */
+.sw{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw .c{height:120px}
+.sw .d{padding:14px}
+.sw .d b{display:block;font-size:16px}
+.sw .d code{font-family:var(--mono);font-size:13px;color:var(--mu)}
+.ratio{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:24px;border:1px solid var(--line)}
+.ratio div{display:flex;align-items:center;padding-left:10px;font-size:13px;font-family:var(--mono);white-space:nowrap;overflow:hidden}
+/* type */
+.spec{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:baseline}
+.spec:last-of-type{border-bottom:1px solid var(--line)}
+@media(max-width:600px){.spec{grid-template-columns:1fr;gap:6px}}
+.tusa{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:.02em;line-height:1.1}
+/* voice */
+.vo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.vo .card p{margin:4px 0 0;font-size:17px}
+.vo .yes{border-left:4px solid var(--lamp);border-radius:0}
+.vo .no{border-left:4px solid var(--line);border-radius:0;color:var(--mu)}
+.vo .no p{text-decoration:line-through;text-decoration-color:var(--mu)}
+/* rules */
+.rules{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;padding:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.rules li b{display:block;font-size:17px;margin-bottom:4px}
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.mock{border-radius:10px}
+.mk-lab{font-size:14px;color:var(--mu);margin-top:10px}
+.bc{aspect-ratio:90/50;border-radius:8px;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line),0 12px 28px -18px rgba(0,0,0,.35)}
+.bc.f{background:#FFFFFF;color:#121318;border:1px solid #E6E4DE}
+.bc.b{background:#121318;color:#F2F1EC;position:relative;overflow:hidden}
+.bc .n{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.bc .n sup{color:#1E3A8C}
+.bc .n .hl{color:#121318}
+.bc .r{font-size:13px;color:#585862}
+.bc.b .r{color:#A3A3AD}
+.bc.b .q{font-size:15px;line-height:1.5}
+.bc.b .q b{color:#9DB2F2;margin-right:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cv{background:#FFFFFF;color:#121318;border:1px solid #E6E4DE;border-radius:6px;aspect-ratio:210/297;padding:9% 9%;font-size:clamp(9px,1.4vw,12px);line-height:1.5;display:flex;flex-direction:column;gap:6%;box-shadow:0 12px 28px -18px rgba(0,0,0,.35)}
+.cv .h{font-size:2.4em;font-weight:800;letter-spacing:-.03em;line-height:1}
+.cv .h sup{color:#1E3A8C}
+.cv .s{color:#585862}
+.cv .row{border-top:1px solid #E6E4DE;padding-top:4%}
+.cv .row b{display:block;font-size:1.15em}
+.cv .row .hl{color:#121318}
+.cv .ft{margin-top:auto;color:#585862;border-top:1px solid #121318;padding-top:3%;width:40%}
+.site{background:#F7F6F3;color:#121318;border:1px solid #E6E4DE;border-radius:8px;overflow:hidden;box-shadow:0 12px 28px -18px rgba(0,0,0,.35)}
+.site .bar{height:26px;background:#ECEAE4;display:flex;align-items:center;gap:6px;padding-left:10px}
+.site .bar i{width:8px;height:8px;border-radius:50%;background:#CFCDC6}
+.site .body{position:relative;aspect-ratio:16/9;overflow:hidden}
+.site .body svg{position:absolute;inset:0;width:100%;height:100%}
+.site .body .t{position:absolute;left:7%;bottom:12%;right:7%}
+.site .body .t div{font-size:clamp(20px,3.4vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.site .body .t div .hl{color:#121318}
+.site .body .t small{display:block;font-size:12px;color:#585862;margin-top:6px}
+.cs{background:#121318;color:#F2F1EC;border-radius:8px;aspect-ratio:16/9;position:relative;overflow:hidden;padding:7%;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 12px 28px -18px rgba(0,0,0,.5)}
+.cs svg{position:absolute;inset:0;width:100%;height:100%}
+.cs .t{position:relative}
+.cs .t small{color:#A3A3AD;font-size:12px}
+.cs .t div{font-size:clamp(20px,3.2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.cs .t div sup{color:#9DB2F2}
+.rb{background:#FFFFFF;color:#121318;border:1px solid #E6E4DE;border-radius:8px;aspect-ratio:3/1;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:relative;overflow:hidden}
+.rb .n{font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.03em}
+.rb .n sup{color:#1E3A8C}.rb .n .hl{color:#121318}
+.rb code{font-family:var(--mono);font-size:12px;color:#585862}
+.end{background:var(--ink);color:var(--bg)}
+.end .fn{color:var(--bg);opacity:.8;border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
+.end .fn::before{border-color:var(--bg)}
+.end ol{padding-left:1.2em;margin:0;display:grid;gap:8px;font-size:15px}
+.end ol li::marker{color:var(--lamp);font-weight:700}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.beam{animation:on 1.6s ease-out .2s both}@keyframes on{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<nav><div class="scroll">
+<a href="#cover">표지</a><a href="#diagnosis">진단</a><a href="#position">포지셔닝</a><a href="#concept">콘셉트</a><a href="#motif">모티프</a><a href="#logo">로고</a><a href="#system">점·선·면</a><a href="#colour">색</a><a href="#type">글꼴</a><a href="#voice">말투</a><a href="#rules">규칙</a><a href="#apps">적용물</a><a href="#notes">각주</a>
+</div></nav>
+
+<header class="cover band" id="cover">
+<svg class="tex" id="tex" aria-hidden="true"></svg>
+<div class="in">
+<div class="lab">브랜드북 · 2026년 12월 · 초안</div>
+<h1 class="name"><span class="hl">전채아</span><sup>1</sup></h1>
+<p class="fn"><b>1</b>깨알 같은 글에 불을 켜는 AI 프로덕트 매니저. 복잡한 문서와 규정 속에서 꼭 필요한 한 줄을 찾아 보여 주고, 그 한 줄이 어디서 왔는지 근거까지 달아 믿고 쓰게 만들어요.</p>
+<div class="meta"><span>기획</span><span>근거</span><span>직접 만들어 검증</span></div>
+</div>
+</header>
+
+<section class="band" id="diagnosis"><div class="in">
+<div class="lab">진단</div>
+<h2>보이게 만들던 사람에서, 믿게 만드는 사람으로<sup>2</sup></h2>
+<p class="mu">지금 남아 있는 두 사이트는 서로 다른 사람을 소개해요. 하나는 화면을 만드는 사람, 하나는 혼자 끝까지 만드는 사람이에요. 다음 브랜드는 그 둘을 이어서, 만든 것을 왜 믿을 수 있는지까지 말해요.</p>
+<div class="steps" style="margin-top:28px">
+<div><div class="yr">2024.12</div><div class="role">프론트엔드 개발자</div><p class="mu">"빛처럼 밝게, 코드로 세상을 비추는 개발자". 램프와 노랑은 이때부터 있었어요.</p></div>
+<div><div class="yr">2026.10</div><div class="role">웹 풀스택 엔지니어</div><p class="mu">"I turn ideas on." 기획부터 구현, 자동화까지 혼자 끝까지 내는 사람.</p></div>
+<div><div class="yr">2027</div><div class="role">AI 프로덕트 매니저</div><p>빛은 그대로 두고, 근거를 더해요. 직접 만들어 검증하는 PM.</p></div>
+</div>
+<p class="fn"><b>2</b>portfolio-2024 사이트와 portfolio-2026 레포(docs/PRD.md, profile.ts)의 소개 문구를 그대로 옮겼어요.</p>
+</div></section>
+
+<section class="band" id="position"><div class="in g2">
+<div>
+<div class="lab">포지셔닝 맵</div>
+<h2>말로 기획하는 PM과 만들기만 하는 빌더 사이의 빈자리<sup>3</sup></h2>
+<p class="mu">가로축은 기획을 어떻게 증명하는지, 세로축은 누구의 말로 이야기하는지예요. 오른쪽 위는 직접 만들어 보이면서도 사용자의 말로 설명하는 자리예요.</p>
+<p class="note">점의 위치는 유형을 비교하려는 예시예요. 실제 사람이나 회사를 가리키지 않아요.</p>
+<p class="fn"><b>3</b>브랜드 정의서의 A안(AI PM) 포지셔닝과, 라운드랩 리브랜딩 릴스의 포지셔닝 맵 구조를 참고했어요.</p>
+</div>
+<div class="map" role="img" aria-label="포지셔닝 맵. 오른쪽 위가 전채아">
+<span class="ax" style="left:50%;top:1.5%;transform:translateX(-50%)">사람의 말</span>
+<span class="ax" style="left:50%;bottom:1.5%;transform:translateX(-50%)">기술의 말</span>
+<span class="ax" style="left:1.5%;top:50%;transform:translateY(-50%)">말로 기획</span>
+<span class="ax" style="right:1.5%;top:50%;transform:translateY(-50%)">만들어 검증</span>
+<div class="pt" style="left:27%;top:26%"><i></i>문서 중심 PM</div>
+<div class="pt" style="left:24%;top:64%"><i></i>스펙 작성형 기획</div>
+<div class="pt" style="left:72%;top:70%"><i></i>개발자 출신 PM</div>
+<div class="pt" style="left:70%;top:86%"><i></i>AI 데모 빌더</div>
+<div class="pt me" style="left:72%;top:24%"><i></i>전채아</div>
+</div>
+</div></section>
+
+<section class="band" id="concept"><div class="in">
+<div class="lab">콘셉트</div>
+<p class="big">깨알 같은 글에 <span class="hl">불을 켜고,</span> 근거를 단다.<sup>4</sup></p>
+<div class="g2">
+<p>사람들은 약관, 기술문서, 규정처럼 빽빽한 글 앞에서 멈춰요. 전채아는 그 글에 빛을 비춰 중요한 한 줄을 찾고, 그 줄에 표시를 하고, 어디서 나왔는지 번호를 달아 믿고 쓸 수 있게 만들어요.</p>
+<p>AI가 답을 쉽게 내놓는 시대에 필요한 건 답보다 근거예요. 그래서 이 브랜드는 빛으로 시작해서 각주로 끝나요. 빛은 발견이고, 각주는 책임이에요.</p>
+</div>
+<div class="kw"><span>빛 · 발견</span><span>형광펜 · 핵심 한 줄</span><span>각주 · 근거</span></div>
+<p class="fn"><b>4</b>근거가 되는 작업: fineprint(약관을 읽어 주는 서비스), 항공·국방·원자력 기술문서용 폐쇄망 AI 어시스턴트, 근거 링크를 붙여 답하는 portfolio-2026의 AI 데모.</p>
+</div></section>
+
+<section class="band" id="motif"><div class="in">
+<div class="lab">모티프가 나오는 과정</div>
+<h2>흩어진 글자에 빛이 닿으면, 한 줄이 떠오른다<sup>5</sup></h2>
+<p class="mu">라운드랩이 물방울 파동에서 클라드니 도형을 끌어냈듯, 이 브랜드의 모양은 모두 이 네 장면에서 나와요. 로고, 아이콘, 패턴, 페이지 전환 움직임이 같은 순서를 따라요.</p>
+<div class="g4" style="margin-top:28px" id="stages"></div>
+<p class="fn"><b>5</b>라운드랩 리브랜딩 릴스는 소리 없이 장면만 보고, 콘셉트에서 모티프를 끌어내는 순서만 참고했어요. 모양과 색은 가져오지 않았어요.</p>
+</div></section>
+
+<section class="band" id="logo"><div class="in">
+<div class="lab">로고</div>
+<h2>이름에 각주를 단다</h2>
+<div class="g2" style="margin-top:28px">
+<div class="grid"><div class="wm"><span class="hl">전채아</span><sup>1</sup></div></div>
+<div>
+<p>워드마크는 이름 한 단어예요. 아래쪽 절반에 형광펜을 깔고, 끝에 각주 번호 ¹을 달아요. 번호가 가리키는 각주에는 늘 한 줄 소개가 들어가요.</p>
+<ul class="notes">
+<li><b>형광펜</b>글자 높이의 아래 35%만 칠해요. 글자를 덮지 않고 받쳐 줘요.</li>
+<li><b>번호</b>글자 높이의 약 40%, 코발트. 실제 각주가 함께 있을 때만 달아요.</li>
+<li><b>여백</b>점선 바깥으로 글자 높이의 4분의 1만큼은 비워 둬요.</li>
+<li><b>최소 크기</b>화면 24px, 인쇄 8mm. 그보다 작으면 심볼을 써요.</li>
+</ul>
+</div>
+</div>
+<div class="vars">
+<div class="var"><div class="w"><span class="hl">전채아</span><sup>1</sup></div><small>기본 · 국문</small></div>
+<div class="var"><div class="w"><span class="hl">Chaea Jeon</span><sup>1</sup></div><small>영문 · 해외 지원서, GitHub</small></div>
+<div class="var"><div class="sym">¹</div><small>심볼 · 파비콘, 프로필 사진</small></div>
+<div class="var dk"><div class="w"><span class="hl">전채아</span><sup>1</sup></div><small>어두운 바탕</small></div>
+</div>
+</div></section>
+
+<section class="band" id="system"><div class="in">
+<div class="lab">점 · 선 · 면</div>
+<h2>세 가지 표시로 모든 화면을 그린다</h2>
+<div class="sys" style="margin-top:28px" id="sys"></div>
+<div class="flow">
+<div><div class="k">케이스 1단계</div><div class="t">문제</div><p class="mu">면. 어디에 빛을 비출지 정해요.</p></div>
+<div><div class="k">케이스 2단계</div><div class="t">근거</div><p class="mu">점. 데이터와 인터뷰에 번호를 달아요.</p></div>
+<div><div class="k">케이스 3단계</div><div class="t">만들기</div><p class="mu">선. 무엇을 긋기로 했는지, 결정 한 줄.</p></div>
+<div><div class="k">케이스 4단계</div><div class="t">검증</div><p class="mu">선 + 점. 번호가 달린 밑줄은 확인된 것.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="colour"><div class="in">
+<div class="lab">색</div>
+<h2>종이, 잉크, 그리고 한 줄기 빛<sup>6</sup></h2>
+<div class="g4" style="margin-top:28px" id="sw"></div>
+<div class="ratio" aria-label="색 비율">
+<div style="flex:62;background:#F7F6F3;color:#585862">Paper 62</div>
+<div style="flex:24;background:#121318;color:#F2F1EC">Ink 24</div>
+<div style="flex:8;background:#585862;color:#F2F1EC">Muted 8</div>
+<div style="flex:4;background:#1E3A8C;color:#F2F1EC">4</div>
+<div style="flex:2;background:#FDD04F"></div>
+</div>
+<p class="note">비율은 한 화면 기준 대략값이에요. 노랑은 가장 적게, 한 곳에만.</p>
+<p class="fn"><b>6</b>portfolio-2026의 docs/DESIGN.md에 정해 둔 값을 그대로 써요. 노랑은 2024년 사이트부터 이어 온 램프 색이에요.</p>
+</div></section>
+
+<section class="band" id="type"><div class="in">
+<div class="lab">글꼴</div>
+<h2>읽히는 게 먼저인 글자</h2>
+<div style="margin-top:28px">
+<div class="spec"><div><b>Wanted Sans</b><div class="mu" style="font-size:14px">제목 800 · 본문 400</div></div><div style="font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.2">긴 약관에서 꼭 알아야 할 한 줄</div></div>
+<div class="spec"><div><b>Wanted Sans</b><div class="mu" style="font-size:14px">본문 17px · 행간 1.65</div></div><div style="font-size:17px">빽빽한 문서는 사람을 멈추게 해요. 무엇을 먼저 읽어야 하는지, 그 판단이 어디서 나왔는지 함께 보여 주면 다시 움직이게 돼요.</div></div>
+<div class="spec"><div><b>JetBrains Mono</b><div class="mu" style="font-size:14px">번호, 날짜, 코드</div></div><div style="font-family:var(--mono);font-size:16px">¹ 2026.12 · v0.3 · src/lib/profile.ts</div></div>
+<div class="spec"><div><b>투사회보체</b><div class="mu" style="font-size:14px">첫 화면 한 줄, 이미지로만</div></div><div class="tusa">I turn ideas on.</div></div>
+</div>
+<p class="note">투사회보체는 웹폰트로 쓰지 않고 첫 화면 한 줄만 이미지로 넣어요. 이 페이지에서는 굵은 글자로 자리만 보여 줘요.</p>
+</div></section>
+
+<section class="band" id="voice"><div class="in">
+<div class="lab">말투</div>
+<h2>꾸미지 않고, 출처를 말한다</h2>
+<div class="vo" style="margin-top:28px">
+<div class="card yes"><div class="mu" style="font-size:14px">이렇게 써요</div><p>긴 약관에서 사용자가 꼭 알아야 할 줄을 먼저 보여 줘요.</p></div>
+<div class="card no"><div style="font-size:14px">이렇게 쓰지 않아요</div><p>AI로 혁신적인 약관 분석 경험을 제공합니다.</p></div>
+<div class="card yes"><div class="mu" style="font-size:14px">이렇게 써요</div><p>팀 4명이 하루 만에 만들었고, 저는 기획과 발표를 맡았어요.</p></div>
+<div class="card no"><div style="font-size:14px">이렇게 쓰지 않아요</div><p>압도적인 실행력으로 프로젝트를 성공으로 이끌었습니다.</p></div>
+<div class="card yes"><div class="mu" style="font-size:14px">이렇게 써요</div><p>이 숫자는 2주 동안 직접 써 본 기록에서 나왔어요.¹</p></div>
+<div class="card no"><div style="font-size:14px">이렇게 쓰지 않아요</div><p>사용자 만족도가 크게 향상되었습니다.</p></div>
+</div>
+<p class="note">위 문장은 말투를 보여 주는 예시예요. 실제 케이스 글에서는 확인된 사실과 숫자만 써요.</p>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<div class="lab">쓰는 규칙</div>
+<h2>빛은 귀해야 눈에 띈다</h2>
+<ol class="rules" style="margin-top:28px">
+<li><b>노랑은 한 화면에 한 곳</b>형광펜이든 빛이든, 가장 중요한 한 군데에만.</li>
+<li><b>번호는 근거가 있을 때만</b>장식용 각주 번호는 쓰지 않아요. 번호를 달면 아래에 출처가 있어야 해요.</li>
+<li><b>빛은 왼쪽 위에서</b>램프 위치를 하나로 고정해요. 그림자와 빛 방향이 모든 화면에서 같아요.</li>
+<li><b>코발트는 누를 것과 근거에만</b>링크, 버튼, 각주 번호 말고는 쓰지 않아요.</li>
+</ol>
+</div></section>
+
+<section class="band" id="apps"><div class="in">
+<div class="lab">적용물</div>
+<h2>명함부터 README까지, 같은 한 줄</h2>
+<div class="apps" style="margin-top:28px">
+<div><div class="pair">
+<div class="bc f"><div class="n"><span class="hl">전채아</span><sup>1</sup></div><div class="r">AI Product Manager</div></div>
+<div class="bc b"><svg viewBox="0 0 180 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><polygon points="0,0 40,0 120,100 0,100" fill="#FDD04F" opacity=".14"/></svg><div class="q" style="position:relative"><b>1</b>깨알 같은 글에 불을 켜는 AI 프로덕트 매니저</div><div class="r" style="position:relative">github.com/Jeon-ChaeA</div></div>
+</div><div class="mk-lab">명함 · 앞면은 이름과 ¹, 뒷면은 각주 한 줄</div></div>
+
+<div><div class="pair">
+<div class="cv"><div><div class="h">전채아<sup>1</sup></div><div class="s">AI 프로덕트 매니저</div></div>
+<div class="row"><b>fineprint</b><span class="hl">긴 약관에서 꼭 알아야 할 줄을 먼저</span> 보여 주는 서비스<sup style="font-size:.8em">2</sup></div>
+<div class="row"><b>폐쇄망 기술문서 AI 어시스턴트</b>항공·국방·원자력 문서에 근거를 달아 답해요</div>
+<div class="row"><b>Thank-you Note</b>사내 롤링페이퍼·투표 웹앱, 기획부터 배포까지</div>
+<div class="ft">¹ 깨알 같은 글에 불을 켜는 AI PM<br>² github.com/Jeon-ChaeA</div></div>
+<div class="cv"><div class="s">일하는 방식</div><div class="row"><b>문서 먼저</b>PRD와 설계 문서를 먼저 쓰고 만들어요</div><div class="row"><b>AI를 팀처럼</b>역할을 나눠 맡기고, 결과는 구조로 검증해요</div><div class="row"><b>끝까지</b>기획, 디자인, 구현, 배포를 한 사람이 이어요</div><div class="ft">이력서 2쪽 · 예시 배치</div></div>
+</div><div class="mk-lab">이력서 · 케이스마다 형광펜 한 줄과 각주 번호</div></div>
+
+<div><div class="site"><div class="bar"><i></i><i></i><i></i></div><div class="body"><svg id="sitetex" aria-hidden="true"></svg><div class="t"><div>깨알 같은 글에<br><span class="hl">불을 켜는</span> AI PM<sup>1</sup></div><small>¹ 기획하고, 직접 만들어, 근거로 검증해요.</small></div></div></div><div class="mk-lab">포트폴리오 첫 화면 · portfolio-2026의 램프가 빛 부채꼴을 켜요</div></div>
+
+<div><div class="cs"><svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><polygon points="8,0 26,0 120,90 30,90" fill="#FDD04F" opacity=".16"/></svg><div class="t"><small>케이스 01 · 문제</small><div>약관은 왜<br>아무도 안 읽을까<sup>1</sup></div></div></div><div class="mk-lab">케이스 표지 · 문제 단계는 면(빛)으로 시작</div></div>
+
+<div><div class="rb"><div class="n"><span class="hl">Chaea Jeon</span><sup>1</sup></div><code>¹ AI Product Manager</code></div><div class="mk-lab">GitHub 프로필 README 배너</div></div>
+
+<div><div class="cs" style="background:#F7F6F3;color:#121318;border:1px solid #E6E4DE"><svg viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><polygon points="8,0 26,0 120,90 30,90" fill="#FDD04F" opacity=".22"/></svg><div class="t"><small style="color:#585862">발표 · 2027</small><div>근거가 있는<br><span class="hl">AI 기능</span> 만들기<sup style="color:#1E3A8C">1</sup></div></div></div><div class="mk-lab">발표 템플릿 표지</div></div>
+</div>
+<p class="note">적용물의 문구와 배치는 예시예요. 연락처는 실제 인쇄 전에 채워요.</p>
+</div></section>
+
+<footer class="band end" id="notes"><div class="in">
+<div class="lab" style="color:inherit;opacity:.7">각주</div>
+<h2 style="margin-bottom:24px">다음에 만들 것</h2>
+<ol>
+<li>로고 워드마크를 실제 글꼴로 그려 커닝과 형광펜 위치를 맞추기</li>
+<li>portfolio-2026의 profile.ts를 새 포지셔닝과 케이스로 바꾸기</li>
+<li>fineprint를 첫 케이스로, 문제·근거·만들기·검증 네 단계 글 쓰기</li>
+<li>명함과 이력서를 인쇄용 크기로 만들기</li>
+</ol>
+<p class="fn">이 브랜드북은 공개하지 않은 개인 페이지예요. 브랜드 정의서의 내용을 한 권으로 넘겨 보도록 옮겼어요.</p>
+</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const rnd=(s=>()=>(s=(s*9301+49297)%233280)/233280)(7);
+function tex(svg,{rows=40,gap=14,lit=[],beam=true,lampX=.12}={}){
+  const r=svg.getBoundingClientRect(),W=Math.max(320,r.width),H=Math.max(240,r.height);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let s='';
+  if(beam)s+=`<polygon class="beam" points="${W*lampX},0 ${W*lampX+W*.08},0 ${W*.92},${H} ${W*.28},${H}" fill="#FDD04F" opacity=".2"/>`;
+  const n=Math.floor(H/gap);
+  for(let i=1;i<n;i++){
+    let x=16;const y=i*gap;
+    while(x<W-16){const w=8+rnd()*46;const e=Math.min(x+w,W-16);
+      s+=`<line x1="${x}" y1="${y}" x2="${e}" y2="${y}" stroke="var(--tx)" stroke-width="3" stroke-linecap="round"/>`;x=e+6+rnd()*6}
+  }
+  svg.innerHTML=s;
+}
+const draw=()=>{tex(document.getElementById('tex'),{gap:16});tex(document.getElementById('sitetex'),{gap:11,lampX:.55})};
+draw();const ro=new ResizeObserver(draw);ro.observe(document.getElementById('tex'));
+
+const stage=k=>{
+  let s=`<svg viewBox="0 0 240 180" role="img" aria-label="모티프 ${k+1}단계">`;
+  if(k>0)s+=`<polygon points="30,0 62,0 228,170 96,170" fill="#FDD04F" opacity=".28"/>`;
+  if(k>1)s+=`<rect x="20" y="94" width="${k>2?176:196}" height="9" fill="#FDD04F"/>`;
+  const L=[200,184,200,160,196,0,200,150,196,172,0];
+  for(let i=0;i<11;i++){const y=22+i*13;if(i===10&&k===3)continue;
+    const dark=(i===5&&k>0);const w=i===5?(k>2?176:196):L[i];if(!w)continue;
+    s+=`<line x1="20" y1="${y}" x2="${20+w}" y2="${y}" stroke="${dark?'var(--ink)':'var(--tx)'}" stroke-width="${dark?4:3}" stroke-linecap="round"/>`}
+  if(k===3)s+=`<circle cx="206" cy="85" r="5" fill="var(--co)"/><path d="M206 92 V158 H64" fill="none" stroke="var(--co)" stroke-width="1.2" stroke-dasharray="3 4"/><line x1="20" y1="158" x2="52" y2="158" stroke="var(--co)" stroke-width="4" stroke-linecap="round"/>`;
+  return s+'</svg>'};
+const ST=[['깨알 글','옅은 회색 글자가 페이지를 덮어요. 흩어진 입자.'],['빛을 비춘다','램프 빛이 닿은 곳의 한 줄만 진해져요. 면.'],['한 줄을 긋는다','진해진 줄에 노랑 형광펜이 생겨요. 선.'],['근거를 단다','코발트 번호가 붙고 아래 각주로 이어져요. 점.']];
+document.getElementById('stages').innerHTML=ST.map((t,i)=>`<div class="stage">${stage(i)}<div class="cap"><b>${t[0]}</b><span>${t[1]}</span></div></div>`).join('');
+
+const SY=[
+ ['바탕 · 깨알 글','복잡한 현실. 표지와 섹션 배경에 아주 옅게.',`<g stroke="var(--tx)" stroke-width="3" stroke-linecap="round"><line x1="10" y1="20" x2="190" y2="20"/><line x1="10" y1="34" x2="160" y2="34"/><line x1="10" y1="48" x2="190" y2="48"/><line x1="10" y1="62" x2="140" y2="62"/></g>`],
+ ['면 · 빛','발견. 히어로, 표지, 케이스의 문제 단계.',`<polygon points="20,0 50,0 190,84 70,84" fill="#FDD04F" opacity=".45"/>`],
+ ['선 · 형광펜','핵심 한 줄. 문제 정의와 결정.',`<rect x="10" y="44" width="170" height="14" fill="#FDD04F"/><line x1="10" y1="42" x2="180" y2="42" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`],
+ ['점 · 각주','근거. 출처, 데이터, 링크.',`<circle cx="30" cy="30" r="8" fill="var(--co)"/><path d="M30 40 V70 H150" fill="none" stroke="var(--co)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="60" y="34" font-size="22" font-weight="700" fill="var(--co)" font-family="JetBrains Mono,monospace">¹ ² ³</text>`]];
+document.getElementById('sys').innerHTML=SY.map(t=>`<div class="card"><svg viewBox="0 0 200 84" aria-hidden="true">${t[2]}</svg><h3>${t[0]}</h3><p class="mu" style="margin:4px 0 0;font-size:15px">${t[1]}</p></div>`).join('');
+
+const SW=[['Paper','#F7F6F3','바탕. 종이.'],['Ink','#121318','글자와 어두운 바탕.'],['Muted','#585862','보조 글, 깨알 텍스처.'],['Cobalt','#1E3A8C','각주 번호, 링크, 버튼.'],['Lamp','#FDD04F','빛과 형광펜. 한 곳에만.'],['Paper elevated','#FFFFFF','카드와 인쇄물 바탕.']];
+document.getElementById('sw').innerHTML=SW.map(c=>`<div class="sw"><div class="c" style="background:${c[1]}"></div><div class="d"><b>${c[0]}</b><code>${c[1]}</code><div class="mu" style="font-size:14px;margin-top:4px">${c[2]}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
